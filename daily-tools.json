@@ -5,7 +5,7 @@
   "items": [
     {
       "title": "DeepSeek",
-      "subtitle": "V4-Pro 0813 免费强，长文推理与写代码日常首选",
+      "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
       "link": "https://chat.deepseek.com/",
       "avatar": "icon/DeepSeek.png"
     },
@@ -23,19 +23,19 @@
     },
     {
       "title": "ChatGPT",
-      "subtitle": "GPT-6 Sol / Luna，对话、深度研究与 Agent",
+      "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
       "link": "https://chatgpt.com/",
       "avatar": "icon/ChatGPT.png"
     },
     {
       "title": "Claude",
-      "subtitle": "Opus / Sonnet / Haiku 5.5，写作、推理与 Claude Code（10/21核对）",
+      "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
       "link": "https://claude.ai/",
       "avatar": "icon/Claude.png"
     },
     {
       "title": "Gemini",
-      "subtitle": "Gemini 4 Argon / 3.8 Flash，多模态与工程 Agent（10/21核对）",
+      "subtitle": "Google 多模态助手；美国 AI Pro 含 Gemini 4 Neon 与 5 TB 存储",
       "link": "https://gemini.google.com/",
       "avatar": "icon/Google Bard.png"
     },
@@ -47,7 +47,7 @@
     },
     {
       "title": "Cursor",
-      "subtitle": "AI IDE + Agent；订阅与第三方模型按量费用分开核对（10/21核对）",
+      "subtitle": "AI 编程 IDE；Free $0、Plus $8/月，Premium $30/月起可另付费调用第三方模型",
       "link": "https://cursor.com/",
       "avatar": "icon/Cursor.png"
     },
@@ -65,7 +65,7 @@
     },
     {
       "title": "Perplexity",
-      "subtitle": "带引用网页的搜索问答，GPT-6 / Claude / Gemini",
+      "subtitle": "带引用的 AI 搜索；Pro $20/月，Max $200/月，模型权限按档位",
       "link": "https://www.perplexity.ai/",
       "avatar": "icon/Perplexity.png"
     },

@@ -1202,10 +1202,12 @@ const html = `<!DOCTYPE html>
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
-      max-width: 52rem;
+      max-width: 68rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
+      gap: 0.35rem 1rem;
     }
     .top-promo-head {
       display: flex;
@@ -2084,9 +2086,15 @@ const html = `<!DOCTYPE html>
     <div class="top-plans">
       ${buildHomeTopPlansHtml(esc)}
     </div>
-    <div class="top-promo" aria-label="合作推广：多模型 API" data-i18n-aria="promoAria">
+    <div class="top-promo" role="group" aria-label="AI 代充与 API 服务" data-i18n-aria="promoAria">
+      <div class="top-promo-head">
+        <span class="top-promo-badge" data-i18n="promoOwnBadge">自营</span>
+        <strong class="top-promo-title" data-i18n="promoTopUpTitle">Token2ROI · AI 代充</strong>
+        <a class="top-promo-cta" href="https://token2roi.com/" target="_blank" rel="noopener noreferrer" data-i18n="promoTopUpCta">查看代充</a>
+      </div>
       <div class="top-promo-head">
         <span class="top-promo-badge" data-i18n="promoBadge">合作推广</span>
+        <strong class="top-promo-title" data-i18n="promoApiTitle">OfoxAI · 多模型 API</strong>
         <span class="top-promo-models" data-i18n-html="promoModels">
           <span>GPT / Claude / Gemini</span><span>100+ 模型</span><span>文本 / 图像 / 视频</span><span>支持缓存</span><span>不留存对话</span>
         </span>
@@ -2697,8 +2705,12 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
         themeSystem: "System",
         themeLight: "Light",
         themeDark: "Dark",
-        promoBadge: "Recommended",
-        promoAria: "Recommended: multi-model API",
+        promoBadge: "Sponsored",
+        promoAria: "AI top-up and API services",
+        promoOwnBadge: "Our service",
+        promoTopUpTitle: "Token2ROI · AI top-up service",
+        promoTopUpCta: "View top-up options",
+        promoApiTitle: "OfoxAI · Multi-model API",
         promoModels: '<span>GPT / Claude / Gemini</span><span>100+ models</span><span>Text / image / video</span><span>Caching</span><span>No conversation retention</span>',
         promoTitle: '<strong style="color:var(--accent2)">Extra $3 on first top-up</strong>',
         promoCta: "Sign up",
@@ -2818,7 +2830,11 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
         themeLight: "浅色",
         themeDark: "深色",
         promoBadge: "合作推广",
-        promoAria: "合作推广：多模型 API",
+        promoAria: "AI 代充与 API 服务",
+        promoOwnBadge: "自营",
+        promoTopUpTitle: "Token2ROI · AI 代充",
+        promoTopUpCta: "查看代充",
+        promoApiTitle: "OfoxAI · 多模型 API",
         promoModels: '<span>GPT / Claude / Gemini</span><span>100+ 模型</span><span>文本 / 图像 / 视频</span><span>支持缓存</span><span>不留存对话</span>',
         promoTitle: '<strong style="color:var(--accent2)">首充赠 $3</strong>',
         promoCta: "立即注册",

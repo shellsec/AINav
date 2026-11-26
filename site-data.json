@@ -8,7 +8,7 @@
         {
           "key": "daily-0",
           "title": "DeepSeek",
-          "subtitle": "V4-Pro 0813 免费强，长文推理与写代码日常首选",
+          "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
           "avatar": "icon/DeepSeek.png",
           "link": "https://chat.deepseek.com/",
           "path": "",
@@ -35,7 +35,7 @@
         {
           "key": "daily-3",
           "title": "ChatGPT",
-          "subtitle": "GPT-6 Sol / Luna，对话、深度研究与 Agent",
+          "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
           "avatar": "icon/ChatGPT.png",
           "link": "https://chatgpt.com/",
           "path": "",
@@ -44,7 +44,7 @@
         {
           "key": "daily-4",
           "title": "Claude",
-          "subtitle": "Opus / Sonnet / Haiku 5.5，写作、推理与 Claude Code（10/21核对）",
+          "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
           "avatar": "icon/Claude.png",
           "link": "https://claude.ai/",
           "path": "",
@@ -53,7 +53,7 @@
         {
           "key": "daily-5",
           "title": "Gemini",
-          "subtitle": "Gemini 4 Argon / 3.8 Flash，多模态与工程 Agent（10/21核对）",
+          "subtitle": "Google 多模态助手；美国 AI Pro 含 Gemini 4 Neon 与 5 TB 存储",
           "avatar": "icon/Google Bard.png",
           "link": "https://gemini.google.com/",
           "path": "",
@@ -71,7 +71,7 @@
         {
           "key": "daily-7",
           "title": "Cursor",
-          "subtitle": "AI IDE + Agent；订阅与第三方模型按量费用分开核对（10/21核对）",
+          "subtitle": "AI 编程 IDE；Free $0、Plus $8/月，Premium $30/月起可另付费调用第三方模型",
           "avatar": "icon/Cursor.png",
           "link": "https://cursor.com/",
           "path": "",
@@ -98,7 +98,7 @@
         {
           "key": "daily-10",
           "title": "Perplexity",
-          "subtitle": "带引用网页的搜索问答，GPT-6 / Claude / Gemini",
+          "subtitle": "带引用的 AI 搜索；Pro $20/月，Max $200/月，模型权限按档位",
           "avatar": "icon/Perplexity.png",
           "link": "https://www.perplexity.ai/",
           "path": "",
@@ -123,7 +123,7 @@
         {
           "key": "Claude",
           "title": "Claude",
-          "subtitle": "Anthropic开发的大语言模型",
+          "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
           "avatar": "icon/Claude.png",
           "link": "https://claude.ai/",
           "path": ""
@@ -131,7 +131,7 @@
         {
           "key": "DeepSeek",
           "title": "DeepSeek",
-          "subtitle": "全新体验，无限可能；DeepSeek-V4-Pro/Flash 开源旗舰，1M 上下文 Agent 场景标杆",
+          "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
           "avatar": "icon/DeepSeek.png",
           "link": "https://chat.deepseek.com/",
           "path": "/detail/deepseek"
@@ -163,7 +163,7 @@
         {
           "key": "ChatGPT",
           "title": "ChatGPT",
-          "subtitle": "OpenAI旗下AI对话工具",
+          "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
           "avatar": "icon/ChatGPT.png",
           "link": "https://chatgpt.com/",
           "path": "/detail/chatgpt"
@@ -418,7 +418,7 @@
         {
           "key": "Perplexity",
           "title": "Perplexity",
-          "subtitle": "强大的对话式AI搜索引擎",
+          "subtitle": "带引用的 AI 搜索；Pro $20/月，Max $200/月，模型权限按档位",
           "avatar": "icon/Perplexity.png",
           "link": "https://www.perplexity.ai/",
           "path": ""
@@ -613,8 +613,8 @@
             },
             {
               "key": "NotebookLM",
-              "title": "NotebookLM",
-              "subtitle": "谷歌推出的AI笔记应用，5分钟生成一段对话播客",
+              "title": "Gemini Notebook（原 NotebookLM）",
+              "subtitle": "基于资料问答，生成学习概览、音视频摘要与测验",
               "avatar": "icon/NotebookLM.png",
               "link": "https://notebooklm.google/",
               "path": ""
@@ -2054,7 +2054,7 @@
         {
           "key": "Cursor",
           "title": "Cursor",
-          "subtitle": "AI代码编辑器，快速进行编程和软件开发",
+          "subtitle": "AI 编程 IDE；Free $0、Plus $8/月，Premium $30/月起可另付费调用第三方模型",
           "avatar": "icon/Cursor.png",
           "link": "https://cursor.com/",
           "path": ""
@@ -2182,7 +2182,7 @@
         {
           "key": "Devin",
           "title": "Devin",
-          "subtitle": "首个全自主的AI软件工程师智能体",
+          "subtitle": "桌面与云端编程 Agent；Free $0、Pro $20/月、Max $200/月",
           "avatar": "icon/Devin.png",
           "link": "https://preview.devin.ai/",
           "path": ""
@@ -3081,10 +3081,10 @@
         },
         {
           "key": "Sora",
-          "title": "Sora",
-          "subtitle": "OpenAI推出的AI文本到视频生成模型",
+          "title": "Sora（已停服）",
+          "subtitle": "OpenAI 视频生成服务；网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服",
           "avatar": "icon/Sora.png",
-          "link": "https://sora.com/",
+          "link": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
           "path": "/detail/sora"
         },
         {
@@ -3409,7 +3409,7 @@
         {
           "key": "Suno AI",
           "title": "Suno AI",
-          "subtitle": "音乐创作辅助平台，让每个人都能制作音乐",
+          "subtitle": "v6 AI 音乐生成；免费每日 50 歌曲积分，支持歌曲视频 Visuals",
           "avatar": "icon/Suno AI.png",
           "link": "https://suno.com",
           "path": "/detail/suno"
@@ -3744,7 +3744,7 @@
         {
           "key": "ext-AI-音乐--唱歌与配乐-0",
           "title": "Suno",
-          "subtitle": "词曲与人声完整歌曲生成",
+          "subtitle": "v6 AI 音乐生成；免费每日 50 歌曲积分，支持歌曲视频 Visuals",
           "avatar": "",
           "link": "https://suno.com/",
           "path": ""
@@ -3752,7 +3752,7 @@
         {
           "key": "ext-AI-音乐--唱歌与配乐-1",
           "title": "Udio",
-          "subtitle": "多风格音乐生成与人声段落",
+          "subtitle": "AI 音乐生成与混音，免费档每日 10 积分并另有每月 100 积分",
           "avatar": "",
           "link": "https://www.udio.com/",
           "path": ""
@@ -4952,7 +4952,7 @@
         {
           "key": "DeepSeek",
           "title": "DeepSeek",
-          "subtitle": "全新体验，无限可能；DeepSeek-V4-Pro/Flash 开源旗舰，1M 上下文 Agent 场景标杆",
+          "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
           "avatar": "icon/DeepSeek.png",
           "link": "https://chat.deepseek.com/",
           "path": "/detail/deepseek"
@@ -4991,10 +4991,10 @@
         },
         {
           "key": "Sora",
-          "title": "Sora",
-          "subtitle": "OpenAI推出的AI文本到视频生成模型",
+          "title": "Sora（已停服）",
+          "subtitle": "OpenAI 视频生成服务；网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服",
           "avatar": "icon/Sora.png",
-          "link": "https://sora.com/",
+          "link": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
           "path": "/detail/sora"
         },
         {
@@ -6738,7 +6738,7 @@
         {
           "key": "ext-MCP--模型上下文协议与工具生态-4",
           "title": "Cursor",
-          "subtitle": "编辑器内置 MCP 接入，连接本地/远程工具",
+          "subtitle": "AI 编程 IDE；Free $0、Plus $8/月，Premium $30/月起可另付费调用第三方模型",
           "avatar": "",
           "link": "https://cursor.com/",
           "path": ""
@@ -6871,8 +6871,8 @@
       "tools": [
         {
           "key": "ext-AI-知识库--笔记与企业检索-0",
-          "title": "Google NotebookLM",
-          "subtitle": "上传资料生成摘要、问答与音频概览，偏个人/研究知识库",
+          "title": "Gemini Notebook（原 NotebookLM）",
+          "subtitle": "基于资料问答，生成学习概览、音视频摘要与测验",
           "avatar": "",
           "link": "https://notebooklm.google/",
           "path": ""
@@ -9179,10 +9179,10 @@
         },
         {
           "key": "ext-AI-视频生成--动效与数字人-1",
-          "title": "Sora",
-          "subtitle": "OpenAI 视频生成模型，文生视频与图生视频",
+          "title": "Sora（已停服）",
+          "subtitle": "OpenAI 视频生成服务；网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服",
           "avatar": "",
-          "link": "https://sora.com/",
+          "link": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
           "path": "",
           "added": ""
         },
@@ -9246,6 +9246,15 @@
           "subtitle": "国产多模态视频生成，文/图/参考视频驱动",
           "avatar": "",
           "link": "https://hailuoai.com/video",
+          "path": "",
+          "added": ""
+        },
+        {
+          "key": "ext-AI-视频生成--动效与数字人-1",
+          "title": "Sora（已停服）",
+          "subtitle": "OpenAI 视频生成服务；网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服",
+          "avatar": "",
+          "link": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
           "path": "",
           "added": ""
         }
@@ -9705,7 +9714,7 @@
     },
     "DeepSeek": {
       "title": "DeepSeek",
-      "subtitle": "全新体验，无限可能，DeepSeek-V3 在开源模型中位列榜首",
+      "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
       "avatar": "icon/DeepSeek.png",
       "link": "https://chat.deepseek.com/",
       "path": "/detail/deepseek"
@@ -9719,14 +9728,14 @@
     },
     "Claude": {
       "title": "Claude",
-      "subtitle": "Anthropic开发的大语言模型",
+      "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
       "avatar": "icon/Claude.png",
       "link": "https://claude.ai/",
       "path": ""
     },
     "ChatGPT": {
       "title": "ChatGPT",
-      "subtitle": "OpenAI旗下AI对话工具",
+      "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
       "avatar": "icon/ChatGPT.png",
       "link": "https://chatgpt.com/",
       "path": "/detail/chatgpt"
@@ -9781,15 +9790,15 @@
       "path": "/detail/midjourney"
     },
     "Sora": {
-      "title": "Sora",
-      "subtitle": "OpenAI推出的AI文本到视频生成模型",
+      "title": "Sora（已停服）",
+      "subtitle": "OpenAI 视频生成服务；网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服",
       "avatar": "icon/Sora.png",
-      "link": "https://sora.com/",
+      "link": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
       "path": "/detail/sora"
     },
     "Suno AI": {
       "title": "Suno AI",
-      "subtitle": "音乐创作辅助平台，让每个人都能制作音乐",
+      "subtitle": "v6 AI 音乐生成；免费每日 50 歌曲积分，支持歌曲视频 Visuals",
       "avatar": "icon/Suno AI.png",
       "link": "https://suno.com",
       "path": "/detail/suno"
@@ -10327,8 +10336,8 @@
       "path": ""
     },
     "NotebookLM": {
-      "title": "NotebookLM",
-      "subtitle": "谷歌推出的AI笔记应用，5分钟生成一段对话播客",
+      "title": "Gemini Notebook（原 NotebookLM）",
+      "subtitle": "基于资料问答，生成学习概览、音视频摘要与测验",
       "avatar": "icon/NotebookLM.png",
       "link": "https://notebooklm.google/",
       "path": ""
@@ -10979,7 +10988,7 @@
     },
     "Perplexity": {
       "title": "Perplexity",
-      "subtitle": "强大的对话式AI搜索引擎",
+      "subtitle": "带引用的 AI 搜索；Pro $20/月，Max $200/月，模型权限按档位",
       "avatar": "icon/Perplexity.png",
       "link": "https://www.perplexity.ai/",
       "path": ""
@@ -11127,7 +11136,7 @@
     },
     "Cursor": {
       "title": "Cursor",
-      "subtitle": "AI代码编辑器，快速进行编程和软件开发",
+      "subtitle": "AI 编程 IDE；Free $0、Plus $8/月，Premium $30/月起可另付费调用第三方模型",
       "avatar": "icon/Cursor.png",
       "link": "https://cursor.com/",
       "path": ""
@@ -11239,7 +11248,7 @@
     },
     "Devin": {
       "title": "Devin",
-      "subtitle": "首个全自主的AI软件工程师智能体",
+      "subtitle": "桌面与云端编程 Agent；Free $0、Pro $20/月、Max $200/月",
       "avatar": "icon/Devin.png",
       "link": "https://preview.devin.ai/",
       "path": ""
@@ -13885,5 +13894,5 @@
     }
   },
   "builtFrom": "local",
-  "generatedAt": "2026-10-21T07:48:18.176Z"
+  "generatedAt": "2026-11-26T13:26:02.877Z"
 }

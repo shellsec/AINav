@@ -1,32 +1,21 @@
 {
-  "total": 334,
+  "total": 514,
   "labelCount": {
-    "AI Agent": 30,
-    "AI Coding": 73,
-    "AI Workflow": 5,
-    "AI安全对齐": 5,
-    "Claude": 18,
-    "DeepSeek": 13,
-    "Gemma": 7,
-    "Kimi": 2,
-    "LLM Tools": 38,
-    "LangChain": 22,
-    "Llama": 6,
-    "MCP-Server": 13,
-    "MiMo": 2,
-    "MiniMax": 7,
-    "Mistral": 5,
-    "Model Inference": 1,
-    "Phi": 4,
-    "Qwen": 5,
-    "RAG": 68,
-    "多模态": 5,
-    "模型推理": 5
+    "通用工具": 243,
+    "编程开发": 128,
+    "设计与前端": 13,
+    "文档处理": 19,
+    "自动化工作流": 39,
+    "数据与表格": 3,
+    "部署与运维": 8,
+    "写作与媒体": 38,
+    "搜索与研究": 15,
+    "安全检查": 4,
+    "产品与商业": 4
   },
   "typeCount": {
-    "keyword": 252,
-    "skill": 82
+    "skill": 162,
+    "keyword": 352
   },
-  "avgStars": 1857,
-  "lastUpdated": "2026-06-22 17:30:26"
+  "lastUpdated": "2026-10-21T07:30:08Z"
 }

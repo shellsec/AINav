@@ -1,172 +1,46 @@
 [
   {
-    "Name": "AI Coding",
-    "Count": 73,
-    "Source": 0
+    "name": "产品与商业",
+    "count": 4
   },
   {
-    "Name": "RAG",
-    "Count": 68,
-    "Source": 0
+    "name": "写作与媒体",
+    "count": 38
   },
   {
-    "Name": "LLM Tools",
-    "Count": 38,
-    "Source": 0
+    "name": "安全检查",
+    "count": 4
   },
   {
-    "Name": "AI Agent",
-    "Count": 30,
-    "Source": 0
+    "name": "搜索与研究",
+    "count": 15
   },
   {
-    "Name": "LangChain",
-    "Count": 22,
-    "Source": 0
+    "name": "数据与表格",
+    "count": 3
   },
   {
-    "Name": "Claude",
-    "Count": 18,
-    "Source": 0
+    "name": "文档处理",
+    "count": 19
   },
   {
-    "Name": "MCP-Server",
-    "Count": 13,
-    "Source": 0
+    "name": "编程开发",
+    "count": 128
   },
   {
-    "Name": "DeepSeek",
-    "Count": 13,
-    "Source": 0
+    "name": "自动化工作流",
+    "count": 39
   },
   {
-    "Name": "MiniMax",
-    "Count": 7,
-    "Source": 0
+    "name": "设计与前端",
+    "count": 13
   },
   {
-    "Name": "Gemma",
-    "Count": 7,
-    "Source": 0
+    "name": "通用工具",
+    "count": 243
   },
   {
-    "Name": "Llama",
-    "Count": 6,
-    "Source": 0
-  },
-  {
-    "Name": "AI Workflow",
-    "Count": 5,
-    "Source": 0
-  },
-  {
-    "Name": "Mistral",
-    "Count": 5,
-    "Source": 0
-  },
-  {
-    "Name": "Qwen",
-    "Count": 5,
-    "Source": 0
-  },
-  {
-    "Name": "Phi",
-    "Count": 4,
-    "Source": 0
-  },
-  {
-    "Name": "Kimi",
-    "Count": 2,
-    "Source": 0
-  },
-  {
-    "Name": "Model Inference",
-    "Count": 1,
-    "Source": 0
-  },
-  {
-    "Name": "Hermes",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "Fine-tuning",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "Claude-Skill",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "AI Safety",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "Embodied AI",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "AI Speech",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "GLM",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "AI Memory",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "AI Eval",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "AIGC",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "Multimodal",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "Vector DB",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "AI Search",
-    "Count": 0,
-    "Source": 0
-  },
-  {
-    "Name": "模型推理",
-    "Count": 5,
-    "Source": 1
-  },
-  {
-    "Name": "AI安全对齐",
-    "Count": 5,
-    "Source": 1
-  },
-  {
-    "Name": "多模态",
-    "Count": 5,
-    "Source": 1
-  },
-  {
-    "Name": "MiMo",
-    "Count": 2,
-    "Source": 1
+    "name": "部署与运维",
+    "count": 8
   }
 ]

@@ -1,102 +1,101 @@
 [
   {
     "repoType": "model",
-    "fullName": "zai-org/GLM-5.2",
-    "description": "text-generation",
-    "url": "https://huggingface.co/models/zai-org/GLM-5.2",
-    "likes": 1917,
-    "downloads": 33589,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
-  },
-  {
-    "repoType": "model",
-    "fullName": "yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF",
-    "description": "text-generation",
-    "url": "https://huggingface.co/models/yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF",
-    "likes": 2123,
-    "downloads": 414734,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
-  },
-  {
-    "repoType": "model",
-    "fullName": "WeiboAI/VibeThinker-3B",
-    "description": "text-generation",
-    "url": "https://huggingface.co/models/WeiboAI/VibeThinker-3B",
-    "likes": 582,
-    "downloads": 32385,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
-  },
-  {
-    "repoType": "model",
-    "fullName": "MiniMaxAI/MiniMax-M3",
+    "fullName": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "description": "image-text-to-text",
-    "url": "https://huggingface.co/models/MiniMaxAI/MiniMax-M3",
-    "likes": 1187,
-    "downloads": 119967,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
+    "likes": 2029,
+    "downloads": 27737,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
   },
   {
     "repoType": "model",
-    "fullName": "yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF",
-    "description": "text-generation",
-    "url": "https://huggingface.co/models/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF",
-    "likes": 315,
-    "downloads": 50314,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
+    "fullName": "black-forest-labs/flux-3-image-klein-comfy",
+    "description": "image-to-image",
+    "likes": 1113,
+    "downloads": 439528,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy"
   },
   {
     "repoType": "model",
-    "fullName": "microsoft/FastContext-1.0-4B-SFT",
-    "description": "text-generation",
-    "url": "https://huggingface.co/models/microsoft/FastContext-1.0-4B-SFT",
-    "likes": 276,
-    "downloads": 3498,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
+    "fullName": "fishaudio/drama-3",
+    "description": "text-to-speech",
+    "likes": 850,
+    "downloads": 13495,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/fishaudio/drama-3"
   },
   {
     "repoType": "model",
-    "fullName": "moonshotai/Kimi-K2.7-Code",
+    "fullName": "meta-models/Muse-Spark-Open-816B-A42B",
     "description": "image-text-to-text",
-    "url": "https://huggingface.co/models/moonshotai/Kimi-K2.7-Code",
-    "likes": 949,
-    "downloads": 412778,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
+    "likes": 613,
+    "downloads": 2592,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
   },
   {
     "repoType": "model",
-    "fullName": "unsloth/GLM-5.2-GGUF",
+    "fullName": "black-forest-labs/flux-3-image-klein",
+    "description": "image-to-image",
+    "likes": 574,
+    "downloads": 78897,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein"
+  },
+  {
+    "repoType": "model",
+    "fullName": "google/embeddinggemma-2",
+    "description": "feature-extraction",
+    "likes": 2777,
+    "downloads": 172474,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/google/embeddinggemma-2"
+  },
+  {
+    "repoType": "model",
+    "fullName": "OpenMOSS-Team/MOSS-Image-SFT",
+    "description": "text-to-image",
+    "likes": 506,
+    "downloads": 4547,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT"
+  },
+  {
+    "repoType": "model",
+    "fullName": "Lightricks/LTX-2.5",
+    "description": "image-to-video",
+    "likes": 8654,
+    "downloads": 2039447,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/Lightricks/LTX-2.5"
+  },
+  {
+    "repoType": "model",
+    "fullName": "jialinyyzz/humanizer",
     "description": "text-generation",
-    "url": "https://huggingface.co/models/unsloth/GLM-5.2-GGUF",
-    "likes": 236,
-    "downloads": 41846,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
+    "likes": 2034,
+    "downloads": 115341,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/jialinyyzz/humanizer"
   },
   {
     "repoType": "model",
-    "fullName": "nvidia/LocateAnything-3B",
-    "description": "image-text-to-text",
-    "url": "https://huggingface.co/models/nvidia/LocateAnything-3B",
-    "likes": 2267,
-    "downloads": 247517,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
+    "fullName": "OpenMOSS-Team/MOSS-Image-Base",
+    "description": "text-to-image",
+    "likes": 440,
+    "downloads": 3558,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base"
   },
   {
-    "repoType": "model",
-    "fullName": "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
-    "description": "image-text-to-text",
-    "url": "https://huggingface.co/models/HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
-    "likes": 2090,
-    "downloads": 4078305,
-    "tags": null,
-    "crawledAt": "2026-06-22 17:29:53"
+    "repoType": "space",
+    "fullName": "fishaudio/Drama-3",
+    "description": "gradio",
+    "likes": 110,
+    "downloads": 0,
+    "crawledAt": "2026-10-21 15:34:03",
+    "url": "https://huggingface.co/spaces/fishaudio/Drama-3"
   }
 ]

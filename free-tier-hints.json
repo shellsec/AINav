@@ -2,27 +2,27 @@
   "_readme": "键名请与导航里该产品的 link 完全一致（或与本页表格中的链接一致）。构建时会做规范化匹配。未列出的产品在页面显示为「未标注」。",
   "https://chat.deepseek.com/": {
     "freeLevel": "部分免费",
-    "quota": "Free 可用 V4/V3.2/R1；API 按 token 计费：V4-Pro 输入¥1~12/输出¥24，V4-Flash 输入¥0.2~1/输出¥2，V3.2 输入¥0.5/输出¥2，R1 输入¥1/输出¥4（每百万Token）",
-    "dailyCycle": "免费策略随官方调整，不承诺「每日固定刷新」",
-    "firstBonus": "视官网活动/邀请规则而定",
-    "note": "V4-Pro 吞吐有限，预计下半年950超节点上市后大幅降价；V4-Flash 性价比极高",
-    "updated": "2026-04"
+    "quota": "网页对话免费。API：Flash 谷/峰 $0.15/$0.60、$0.30/$1.20；Pro $0.66/$1.98、$1.32/$3.96（每百万未缓存输入/输出 Token）",
+    "dailyCycle": "API 按峰谷时段计费",
+    "firstBonus": "—",
+    "note": "现行 ID：deepseek-flash（V4.1-Flash-1017）、deepseek-v4-pro（V4-Pro-0813）",
+    "updated": "2026-11-26"
   },
   "https://www.deepseek.com": {
     "freeLevel": "部分免费",
-    "quota": "Free 可用 V4/V3.2/R1；API 按 token 计费：V4-Pro 输入¥1~12/输出¥24，V4-Flash 输入¥0.2~1/输出¥2，V3.2 输入¥0.5/输出¥2，R1 输入¥1/输出¥4（每百万Token）",
-    "dailyCycle": "免费策略随官方调整，不承诺「每日固定刷新」",
-    "firstBonus": "视官网活动/邀请规则而定",
-    "note": "V4-Pro 吞吐有限，预计下半年950超节点上市后大幅降价；V4-Flash 性价比极高",
-    "updated": "2026-04"
+    "quota": "网页对话免费。API：Flash 谷/峰 $0.15/$0.60、$0.30/$1.20；Pro $0.66/$1.98、$1.32/$3.96（每百万未缓存输入/输出 Token）",
+    "dailyCycle": "API 按峰谷时段计费",
+    "firstBonus": "—",
+    "note": "现行 ID：deepseek-flash（V4.1-Flash-1017）、deepseek-v4-pro（V4-Pro-0813）",
+    "updated": "2026-11-26"
   },
   "https://chatgpt.com/": {
     "freeLevel": "部分免费",
-    "quota": "免费账号可用基础对话能力；高级模型与更高限额需 Plus 等订阅",
-    "dailyCycle": "免费档可能存在速率/高峰限制，以 OpenAI 当前策略为准",
+    "quota": "免费档可用 GPT-5.6 Luna、搜索、文件上传与 Images 2.6；Plus $20/月，Pro $100 / $200 / $500/月",
+    "dailyCycle": "图片、文件、语音等各自有限额",
     "firstBonus": "—",
-    "note": "与 ChatGPT Team/Enterprise 计费分离",
-    "updated": "2026-04"
+    "note": "Plus 和 Pro 含分档 Codex 额度；API 单独按量计费，符合条件的 Pro 用户可领取 API 赠送额度",
+    "updated": "2026-11-26"
   },
   "https://www.doubao.com/chat": {
     "freeLevel": "部分免费",
@@ -66,11 +66,11 @@
   },
   "https://www.perplexity.ai/": {
     "freeLevel": "部分免费",
-    "quota": "免费档可用基础搜索问答；Pro 等解锁更强模型与次数",
-    "dailyCycle": "免费提问次数/模型以官网为准",
+    "quota": "基础搜索免费；Pro $20/月可用 GPT-6.2 Sol 和 Gemini 4 Neon；Max $200/月另含 Astra、Carbon 和 Fable 5.2",
+    "dailyCycle": "免费档适合有限日常使用；以账户额度为准",
     "firstBonus": "—",
-    "note": "",
-    "updated": "2026-04"
+    "note": "支持引用；更高用量按方案分配",
+    "updated": "2026-11-26"
   },
   "https://metaso.cn/": {
     "freeLevel": "部分免费",
@@ -82,27 +82,27 @@
   },
   "https://claude.ai/": {
     "freeLevel": "部分免费",
-    "quota": "Claude 网页版免费档因地区/账户而异；API 按量计费",
+    "quota": "官方 Haiku 5.5 页面列明 Free 等计划可选择该模型；具体用量以账号为准，API 另行计费",
     "dailyCycle": "网页免费限额以 Anthropic 当前政策为准",
     "firstBonus": "—",
     "note": "Pro 订阅与 API 为不同产品线",
-    "updated": "2026-04"
+    "updated": "2026-10-21"
   },
   "https://www.anthropic.com/claude": {
     "freeLevel": "部分免费",
-    "quota": "Claude 网页版免费档因地区/账户而异；API 按量计费",
+    "quota": "官方 Haiku 5.5 页面列明 Free 等计划可选择该模型；具体用量以账号为准，API 另行计费",
     "dailyCycle": "网页免费限额以 Anthropic 当前政策为准",
     "firstBonus": "—",
     "note": "Pro 订阅与 API 为不同产品线",
-    "updated": "2026-04"
+    "updated": "2026-10-21"
   },
   "https://gemini.google.com/": {
     "freeLevel": "部分免费",
-    "quota": "Gemini 网页/APP 常有免费层；高级模型与 Google AI Pro 等另计",
-    "dailyCycle": "与 Google 账户、地区策略相关",
+    "quota": "免费基础模式；美国 AI Plus $9.99/月（2 TB），AI Pro $19.99/月（5 TB、Gemini 4 Neon）",
+    "dailyCycle": "模型与账户额度因地区和套餐而异",
     "firstBonus": "—",
-    "note": "",
-    "updated": "2026-04"
+    "note": "美国价格，详见 Google One",
+    "updated": "2026-11-26"
   },
   "https://grok.com/": {
     "freeLevel": "部分免费",
@@ -146,11 +146,11 @@
   },
   "https://cursor.com/": {
     "freeLevel": "部分免费",
-    "quota": "Hobby 免费档含有限 Agent/补全；Pro 等订阅含用量池",
-    "dailyCycle": "免费档限额以 Cursor 当前政策为准",
-    "firstBonus": "新用户试用以官网为准",
-    "note": "详见站内 Token 优化与编程套餐横评",
-    "updated": "2026-07"
+    "quota": "Free 含有限 Agent / Chat；Plus $8/月限自有模型；Premium $30/月起第三方模型按 API 额外计费",
+    "dailyCycle": "付费自有模型额度按周刷新",
+    "firstBonus": "—",
+    "note": "旧 Cursor Pro / Pro+ 可由现有订户继续使用",
+    "updated": "2026-11-26"
   },
   "https://chatglm.cn/": {
     "freeLevel": "部分免费",
@@ -175,5 +175,45 @@
     "firstBonus": "新用户赠送以活动页为准",
     "note": "通用 Agent，额度变化快，务必以官网为准",
     "updated": "2026-07"
+  },
+  "https://notebooklm.google/": {
+    "freeLevel": "部分免费",
+    "quota": "Gemini Notebook 基础档免费；AI Plus 为基础额度 2 倍，AI Pro 为 4 倍",
+    "dailyCycle": "按计算用量；每 5 小时刷新，另有周限额",
+    "firstBonus": "—",
+    "note": "支持资料问答和学习概览",
+    "updated": "2026-11-26"
+  },
+  "https://suno.com/": {
+    "freeLevel": "部分免费",
+    "quota": "免费每日 50 歌曲积分，使用 v6-mini；Pro 每月 2,500，Premier 10,000，Platinum 15,000 歌曲积分",
+    "dailyCycle": "免费积分按日刷新；付费积分按月",
+    "firstBonus": "—",
+    "note": "免费版无商用授权和月度下载配额",
+    "updated": "2026-11-26"
+  },
+  "https://www.udio.com/": {
+    "freeLevel": "部分免费",
+    "quota": "免费每日 10 积分，另有每月 100 积分；Standard 每月 2,400，Pro 每月 6,000",
+    "dailyCycle": "免费档每日最多生成 3 首 130 秒歌曲",
+    "firstBonus": "—",
+    "note": "Udio 官方说明音频、视频和分轨下载暂停",
+    "updated": "2026-11-26"
+  },
+  "https://devin.ai/": {
+    "freeLevel": "部分免费",
+    "quota": "Devin Free 含轻量 Agent 额度和 Tab 补全；Pro $20/月，Max $200/月",
+    "dailyCycle": "按方案额度",
+    "firstBonus": "—",
+    "note": "Pro 开放 Devin Cloud，Max 提高额度并开放 Devin Bots",
+    "updated": "2026-11-26"
+  },
+  "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation": {
+    "freeLevel": "已停服",
+    "quota": "网页 / App 及 API 均已停止服务",
+    "dailyCycle": "—",
+    "firstBonus": "—",
+    "note": "网页和 App 于 2026-04-26 停服；API 于 2026-09-24 停服",
+    "updated": "2026-11-26"
   }
 }

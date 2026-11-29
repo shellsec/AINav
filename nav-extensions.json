@@ -5,6 +5,18 @@
       "name": "AI 模型 API · 路由聚合 · 推理云",
       "tools": [
         {
+          "title": "Jev (TypeSafe AI)",
+          "subtitle": "决策专用 System One：闭源云 API；也可走 OpenRouter typesafe/jev",
+          "link": "https://typesafe.ai/",
+          "added": "2026-09-23"
+        },
+        {
+          "title": "Laya (Convai)",
+          "subtitle": "开源决策模型：Apache 2.0 权重，Choice/Score/Noul，可自托管",
+          "link": "https://huggingface.co/convaiinnovations/laya",
+          "added": "2026-09-23"
+        },
+        {
           "title": "OpenRouter",
           "subtitle": "统一接入数百个商业/开源模型，OpenAI 兼容 API，按调用计费",
           "link": "https://openrouter.ai/"
@@ -502,7 +514,7 @@
         },
         {
           "title": "Cursor",
-          "subtitle": "编辑器内置 MCP 接入，连接本地/远程工具",
+          "subtitle": "AI 编程 IDE；Free $0、Plus $8/月，Premium $30/月起可另付费调用第三方模型",
           "link": "https://cursor.com/"
         },
         {
@@ -579,7 +591,7 @@
         {
           "title": "Skill Monitor（AINav）",
           "subtitle": "GitHub AI 项目动态监控：Trending / HuggingFace / HackerNews 多源聚合",
-          "link": "https://skill.aiv123.com/",
+          "link": "https://aiv123.com/skill/",
           "alias": "skill monitor,github ai监控,skill.aiv123"
         },
         {
@@ -751,8 +763,8 @@
       "name": "AI 知识库 · 笔记与企业检索",
       "tools": [
         {
-          "title": "Google NotebookLM",
-          "subtitle": "上传资料生成摘要、问答与音频概览，偏个人/研究知识库",
+          "title": "Gemini Notebook（原 NotebookLM）",
+          "subtitle": "基于资料问答，生成学习概览、音视频摘要与测验",
           "link": "https://notebooklm.google/"
         },
         {
@@ -969,12 +981,12 @@
       "tools": [
         {
           "title": "Suno",
-          "subtitle": "词曲与人声完整歌曲生成",
+          "subtitle": "v6 AI 音乐生成；免费每日 50 歌曲积分，支持歌曲视频 Visuals",
           "link": "https://suno.com/"
         },
         {
           "title": "Udio",
-          "subtitle": "多风格音乐生成与人声段落",
+          "subtitle": "AI 音乐生成与混音，免费档每日 10 积分并另有每月 100 积分",
           "link": "https://www.udio.com/"
         },
         {
@@ -1561,9 +1573,9 @@
           "alias": "runway,gen4,视频生成"
         },
         {
-          "title": "Sora",
-          "subtitle": "OpenAI 视频生成模型，文生视频与图生视频",
-          "link": "https://sora.com/",
+          "title": "Sora（已停服）",
+          "subtitle": "OpenAI 视频生成服务；网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服",
+          "link": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
           "alias": "sora,openai视频"
         },
         {

@@ -1,29 +1,65 @@
 [
   {
-    "fullName": "tursodatabase/turso",
+    "fullName": "cloudflare/security-audit-skill",
     "description": "",
-    "language": "Rust",
+    "language": "JavaScript",
     "stars": 0,
-    "todayStars": "548 stars today",
-    "url": "https://github.com/tursodatabase/turso",
-    "crawledAt": "2026-06-22 17:29:52"
+    "todayStars": "1,712 stars today",
+    "crawledAt": "2026-10-21 15:34:02",
+    "url": "https://github.com/cloudflare/security-audit-skill"
   },
   {
-    "fullName": "ZhuLinsen/daily_stock_analysis",
+    "fullName": "stablyai/orca",
+    "description": "",
+    "language": "TypeScript",
+    "stars": 0,
+    "todayStars": "1,565 stars today",
+    "crawledAt": "2026-10-21 15:34:02",
+    "url": "https://github.com/stablyai/orca"
+  },
+  {
+    "fullName": "sponsors/DietrichGebert",
+    "description": "",
+    "language": "JavaScript",
+    "stars": 0,
+    "todayStars": "1,208 stars today",
+    "crawledAt": "2026-10-21 15:34:02",
+    "url": "https://github.com/sponsors/DietrichGebert"
+  },
+  {
+    "fullName": "Comfy-Org/ComfyUI",
     "description": "",
     "language": "Python",
     "stars": 0,
-    "todayStars": "568 stars today",
-    "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
-    "crawledAt": "2026-06-22 17:29:52"
+    "todayStars": "1,206 stars today",
+    "crawledAt": "2026-10-21 15:34:02",
+    "url": "https://github.com/Comfy-Org/ComfyUI"
   },
   {
-    "fullName": "DeusData/codebase-memory-mcp",
+    "fullName": "headroomlabs-ai/headroom",
     "description": "",
-    "language": "C",
+    "language": "Python",
     "stars": 0,
-    "todayStars": "1,032 stars today",
-    "url": "https://github.com/DeusData/codebase-memory-mcp",
-    "crawledAt": "2026-06-22 17:29:52"
+    "todayStars": "549 stars today",
+    "crawledAt": "2026-10-21 15:34:02",
+    "url": "https://github.com/headroomlabs-ai/headroom"
+  },
+  {
+    "fullName": "anthropics/knowledge-work-plugins",
+    "description": "",
+    "language": "Python",
+    "stars": 0,
+    "todayStars": "267 stars today",
+    "crawledAt": "2026-10-21 15:34:02",
+    "url": "https://github.com/anthropics/knowledge-work-plugins"
+  },
+  {
+    "fullName": "sponsors/vllm-project",
+    "description": "",
+    "language": "Python",
+    "stars": 0,
+    "todayStars": "128 stars today",
+    "crawledAt": "2026-10-21 15:34:02",
+    "url": "https://github.com/sponsors/vllm-project"
   }
 ]

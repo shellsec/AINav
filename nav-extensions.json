@@ -166,6 +166,12 @@
           "title": "Azure AI Foundry",
           "subtitle": "企业侧 Azure OpenAI 与多模型服务入口",
           "link": "https://ai.azure.com/"
+        },
+        {
+          "title": "MixAI",
+          "subtitle": "通过 OpenAI 兼容接口调用多家模型，可按分组比较同一模型的价格",
+          "link": "https://imixai.xyz/",
+          "added": "2026-12-21"
         }
       ]
     },

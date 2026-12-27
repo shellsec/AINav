@@ -312,10 +312,10 @@ if (fs.existsSync(manifestPath)) {
 
 function iconSrc(avatar) {
   if (!avatar) return "";
-  if (iconManifest[avatar]) return iconManifest[avatar];
-  if (avatar.startsWith("http://") || avatar.startsWith("https://")) return avatar;
-  // 本地路径：直接用作相对路径
-  return avatar.replace(/^\//, "");
+  const src = iconManifest[avatar] || avatar;
+  if (/^https?:\/\//.test(src)) return src;
+  const local = src.replace(/^\//, "");
+  return fs.existsSync(path.join(ROOT, local)) ? local : "";
 }
 
 function esc(s) {
@@ -329,6 +329,7 @@ function esc(s) {
 function normalizeHintLink(link) {
   try {
     const u = new URL(link);
+    if (u.hostname === "kimi.moonshot.cn" && u.pathname === "/") return "https://www.kimi.com";
     return u.origin + u.pathname.replace(/\/+$/, "");
   } catch {
     return String(link || "").replace(/\/+$/, "");
@@ -484,45 +485,9 @@ function buildAiEncyclopediaPage() {
   validRows.forEach((cells) => { if (cells[0]) catSet.add(cells[0]); });
   const categories = [...catSet];
 
-  const bodyRows = validRows
-    .map((cells) => {
-      const official = hideOfficial ? cells[OFFICIAL_I] || "" : "";
-      const product = cells[PRODUCT_I] || "";
-      const cat = cells[0] || "";
-      const isTpl = isTemplateRow(cells);
-      if (isTpl) templateCount++;
-      const rowClasses = [];
-      if (isTpl) rowClasses.push("ec-template");
-      // data-search: all visible cell text joined for full-text search
-      const searchText = cells
-        .filter((_, idx) => !(hideOfficial && idx === OFFICIAL_I) && !(hideUpdate && idx === UPDATE_I))
-        .join(" ")
-        .toLowerCase();
-      const tds = cells
-        .map((cell, idx) => {
-          if (hideOfficial && idx === OFFICIAL_I) return null;
-          if (hideUpdate && idx === UPDATE_I) return null;
-          if (idx === PRODUCT_I && isHttpUrlForEncyclopedia(official)) {
-            return `<td class="ec-name"><a href="${esc(official.trim())}" target="_blank" rel="noopener noreferrer">${esc(product)}</a></td>`;
-          }
-          return `<td>${esc(cell)}</td>`;
-        })
-        .filter(Boolean)
-        .join("");
-      return `<tr data-cat="${esc(cat)}" data-title="${esc(product)}" data-search="${esc(searchText)}" class="${rowClasses.join(" ")}">${tds}</tr>`;
-    })
-    .join("\n");
-
-  const catAnchors = categories.map((c) => {
-    const id = "cat-" + c.replace(/[^a-zA-Z0-9\u4e00-\u9fff]/g, "-").replace(/-+/g, "-");
-    return `<a class="ec-cat-chip" href="#${esc(id)}">${esc(c)}</a>`;
+  const catAnchors = ["", ...categories].map((c) => {
+    return `<button class="ec-cat-chip" data-category="${esc(c)}" type="button" aria-pressed="${!c}">${esc(c || "全部分类")}</button>`;
   }).join("");
-
-  const catHeadings = categories.map((c) => {
-    const id = "cat-" + c.replace(/[^a-zA-Z0-9\u4e00-\u9fff]/g, "-").replace(/-+/g, "-");
-    const count = validRows.filter(r => r[0] === c).length;
-    return `<tr class="ec-cat-heading" id="${esc(id)}"><td colspan="99">${esc(c)} (${count})</td></tr>`;
-  }).join("\n");
 
   // interleave rows with category headings
   const catRowMap = {};
@@ -533,7 +498,10 @@ function buildAiEncyclopediaPage() {
     const product = cells[PRODUCT_I] || "";
     const isTpl = isTemplateRow(cells);
     const rowClasses = [];
-    if (isTpl) rowClasses.push("ec-template");
+    if (isTpl) {
+      templateCount++;
+      rowClasses.push("ec-template");
+    }
     const searchText = cells
       .filter((_, idx) => !(hideOfficial && idx === OFFICIAL_I) && !(hideUpdate && idx === UPDATE_I))
       .join(" ")
@@ -550,13 +518,14 @@ function buildAiEncyclopediaPage() {
       .filter(Boolean)
       .join("");
     if (catRowMap[cat]) {
-      catRowMap[cat].push(`<tr data-cat="${esc(cat)}" data-title="${esc(product)}" data-search="${esc(searchText)}" class="${rowClasses.join(" ")}">${tds}</tr>`);
+      const freeAttr = (cells[2] || "").includes("完全免费") ? " data-free" : "";
+      catRowMap[cat].push(`<tr data-cat="${esc(cat)}" data-title="${esc(product)}" data-search="${esc(searchText)}"${freeAttr} class="${rowClasses.join(" ")}">${tds}</tr>`);
     }
   });
   const groupedRows = categories.map((c) => {
     const id = "cat-" + c.replace(/[^a-zA-Z0-9\u4e00-\u9fff]/g, "-").replace(/-+/g, "-");
     const count = (catRowMap[c] || []).length;
-    return `<tr class="ec-cat-heading" id="${esc(id)}"><td colspan="99">${esc(c)} (${count})</td></tr>\n${(catRowMap[c] || []).join("\n")}`;
+    return `<tr class="ec-cat-heading" id="${esc(id)}"><td colspan="${tab.nCol - Number(hideOfficial) - Number(hideUpdate)}"><span>${esc(c)} (${count})</span></td></tr>\n${(catRowMap[c] || []).join("\n")}`;
   }).join("\n");
 
   const freeCount = validRows.filter(r => (r[2] || "").includes("完全免费")).length;
@@ -569,11 +538,11 @@ function buildAiEncyclopediaPage() {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
   <title>${esc(dynamicTitle)} — 网页版</title>
-  <meta name="description" content="AINav 百科：${toolCountLabel} AI 工具全量索引，含免费额度、产品分类与官网链接，支持搜索与筛选。">
+  <meta name="description" content="AINav 百科收录 ${totalCount} 条 AI 工具资料，含免费额度、产品分类与官网链接，支持搜索与筛选。">
   <link rel="canonical" href="https://aiv123.com/ai-encyclopedia-2026.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(dynamicTitle)}">
-  <meta property="og:description" content="${toolCountLabel} AI 工具全量百科索引，含免费额度、产品分类与官网链接。">
+  <meta property="og:description" content="${totalCount} 条 AI 工具百科资料，含免费额度、产品分类与官网链接。">
   <meta property="og:url" content="https://aiv123.com/ai-encyclopedia-2026.html">
   <meta property="og:site_name" content="AINav">
   <meta name="twitter:card" content="summary">
@@ -624,16 +593,24 @@ function buildAiEncyclopediaPage() {
     .ec-stats { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.65rem; }
     .ec-stats span { margin-right: 0.8rem; }
     .ec-stats .ec-warn { color: var(--warn); }
-    .ec-filter-wrap { max-width: 28rem; position: relative; margin-bottom: 0.75rem; }
+    .ec-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.85rem; margin-bottom: 0.65rem; font-size: 0.82rem; }
+    .ec-controls label { display: inline-flex; gap: 0.3rem; align-items: center; cursor: pointer; }
+    .ec-controls input[type=checkbox] { margin: 0; accent-color: var(--accent); }
+    .ec-filter-wrap { flex: 1 1 22rem; min-width: 0; max-width: 28rem; position: relative; }
     .ec-filter { width: 100%; padding: 0.45rem 0.65rem 0.45rem 2rem; border-radius: 6px; border: 1px solid var(--border);
       background: var(--panel); color: var(--text); font-size: 0.9rem; outline: none; transition: border-color 0.15s; }
     .ec-filter:focus { border-color: var(--accent); }
     .ec-filter-icon { position: absolute; left: 0.6rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; pointer-events: none; }
-    .ec-filter-count { position: absolute; right: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.72rem; }
+    .ec-filter-count { color: var(--muted); font-size: 0.8rem; }
+    .ec-reset { background: var(--panel); color: var(--accent); border: 1px solid var(--border); border-radius: 5px; padding: 0.4rem 0.65rem; font: inherit; cursor: pointer; }
+    .ec-reset:disabled { color: var(--muted); cursor: default; }
+    .ec-empty { text-align: center; border: 1px dashed var(--border); padding: 1rem; border-radius: 8px; color: var(--muted); font-size: 0.9rem; }
     .ec-cats { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.75rem; }
     .ec-cat-chip { font-size: 0.68rem; padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid var(--border);
       background: var(--card); color: var(--muted); text-decoration: none; white-space: nowrap; }
-    .ec-cat-chip:hover { color: var(--accent); border-color: var(--accent); }
+    .ec-cat-chip { cursor: pointer; font-family: inherit; line-height: 1.6; }
+    .ec-cat-chip:hover, .ec-cat-chip[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+    .ec-cat-chip[aria-pressed=true] { font-weight: bold; background: var(--panel); }
     .ec-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--card); max-height: 85vh; }
     table.ec-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
     .ec-table th, .ec-table td { padding: 0.4rem 0.45rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -685,8 +662,21 @@ function buildAiEncyclopediaPage() {
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
     @media (max-width: 768px) {
-      .ec-cats { max-height: 6rem; overflow-y: auto; }
-      .ec-table { font-size: 0.65rem; }
+      .ec-top-inner { flex-wrap: nowrap; align-items: stretch; }
+      .ec-nav { min-width: 0; max-width: 100%; }
+      .ec-filter-wrap { flex-basis: 100%; max-width: none; }
+      .ec-controls { gap: 0.25rem 0.65rem; }
+      .ec-controls label, .ec-filter, .ec-reset { min-height: 44px; }
+      .ec-cats { flex-wrap: nowrap; overflow-x: auto; }
+      .ec-stats { margin-bottom: 0.45rem; }
+      .ec-cat-chip { font-size: 0.8rem; }
+      .ec-table-wrap { max-height: 70vh; }
+      table.ec-table { min-width: 76rem; }
+      .ec-table th:first-child, .ec-table tr[data-cat] td:first-child { display: none; }
+      .ec-table th:nth-child(2), .ec-table tr[data-cat] td:nth-child(2) { position: sticky; left: 0; background: var(--panel); width: 6rem; white-space: normal; overflow-wrap: anywhere; }
+      .ec-table th:nth-child(2) { z-index: 2; }
+      .ec-cat-heading span { position: sticky; left: 0.65rem; }
+      .ec-table tr[data-cat] td:nth-child(3) { width: 5rem; }
     }
   </style>
 </head>
@@ -717,13 +707,22 @@ function buildAiEncyclopediaPage() {
     <div class="ec-stats">
       <span>共 ${totalCount} 条</span><span>完全免费 ${freeCount}</span>${templateCount ? `<span class="ec-warn">模板占位 ${templateCount}</span>` : ""}
     </div>
-    <div class="ec-filter-wrap">
-      <span class="ec-filter-icon">🔍</span>
-      <input type="search" id="ecFilter" class="ec-filter" placeholder="搜索分类、产品名、免费额度、备注等…" autocomplete="off" spellcheck="false">
-      <span class="ec-filter-count" id="ecFilterCount"></span>
+    <div class="ec-controls" role="search" aria-label="筛选百科">
+      <div class="ec-filter-wrap">
+        <span class="ec-filter-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="ecFilter" class="ec-filter" aria-label="搜索百科，多个关键词用空格分隔" placeholder="搜产品、额度、备注，空格分词" autocomplete="off" spellcheck="false">
+      </div>
+      <label><input id="ecNameOnly" type="checkbox">只搜产品名</label>
+      <label><input id="ecFreeOnly" type="checkbox">完全免费</label>
+      <button id="ecReset" class="ec-reset" type="button" disabled>重置</button>
+      <span class="ec-filter-count" id="ecFilterCount" role="status"></span>
     </div>
-    <div class="ec-cats" id="ecCats">${catAnchors}</div>
-    <div class="ec-table-wrap">
+    <div class="ec-cats" id="ecCats" role="group" aria-label="产品分类">${catAnchors}</div>
+    <div class="ec-empty" id="ecEmpty" hidden>
+      <p>没有符合条件的产品，试试减少关键词或放宽筛选条件。</p>
+      <button class="ec-reset" id="ecShowAll" type="button">查看全部产品</button>
+    </div>
+    <div class="ec-table-wrap" role="region" tabindex="0" aria-label="百科结果表，可横向滚动">
       <table class="ec-table">
         <thead><tr>${thead}</tr></thead>
         <tbody id="ecTbody">
@@ -768,54 +767,99 @@ ${groupedRows}
   var catChips = document.querySelectorAll(".ec-cat-chip");
   var allDataRows = tbody.querySelectorAll("tr[data-cat]");
   var catHeadings = tbody.querySelectorAll("tr.ec-cat-heading");
-  if (inp && tbody) {
-    var filterTimer;
-    function runEcFilter() {
-      var q = (inp.value || "").trim().toLowerCase();
-      var visible = 0;
-      for (var i = 0; i < allDataRows.length; i++) {
-        var tr = allDataRows[i];
-        var search = (tr.getAttribute("data-search") || "").toLowerCase();
-        var show = !q || search.indexOf(q) >= 0;
-        tr.hidden = !show;
-        if (show) visible++;
+  var nameOnly = document.getElementById("ecNameOnly");
+  var freeOnly = document.getElementById("ecFreeOnly");
+  var reset = document.getElementById("ecReset");
+  var empty = document.getElementById("ecEmpty");
+  var tableWrap = tbody.closest(".ec-table-wrap");
+  var category = "";
+  var filterTimer;
+  function runEcFilter(updateUrl) {
+    clearTimeout(filterTimer);
+    var q = inp.value.trim();
+    var terms = q ? q.toLowerCase().split(/\\s+/) : [];
+    var counts = new Map();
+    var visible = 0;
+    allDataRows.forEach(function (row) {
+      var cat = row.dataset.cat;
+      var text = nameOnly.checked ? row.dataset.title.toLowerCase() : row.dataset.search;
+      var show = (!category || cat === category) && (!freeOnly.checked || row.hasAttribute("data-free"))
+        && terms.every(function (term) { return text.includes(term); });
+      row.hidden = !show;
+      if (show) {
+        visible++;
+        counts.set(cat, (counts.get(cat) || 0) + 1);
       }
-      // show/hide category headings based on visible rows in that category
-      for (var j = 0; j < catHeadings.length; j++) {
-        var ch = catHeadings[j];
-        var catId = ch.id;
-        var next = ch.nextElementSibling;
-        var hasVisible = false;
-        while (next && !next.classList.contains("ec-cat-heading")) {
-          if (!next.hidden) { hasVisible = true; break; }
-          next = next.nextElementSibling;
-        }
-        ch.hidden = q ? !hasVisible : false;
-      }
-      if (countEl) countEl.textContent = q ? (visible + " 项") : "";
-    }
-    inp.addEventListener("input", function () {
-      clearTimeout(filterTimer);
-      filterTimer = setTimeout(runEcFilter, 100);
     });
-    inp.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { inp.value = ""; runEcFilter(); inp.blur(); }
+    catHeadings.forEach(function (heading) {
+      var cat = heading.nextElementSibling.dataset.cat;
+      var count = counts.get(cat);
+      heading.hidden = !count;
+      if (count) heading.querySelector("span").textContent = cat + " (" + count + ")";
     });
+    catChips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed", String(chip.dataset.category === category));
+    });
+    countEl.textContent = (category ? category + " · " : "") + visible + " / " + allDataRows.length + " 项";
+    reset.disabled = !(q || category || nameOnly.checked || freeOnly.checked);
+    empty.hidden = visible > 0;
+    tableWrap.hidden = !visible;
+    if (!updateUrl) return;
+    tableWrap.scrollTop = tableWrap.scrollLeft = 0;
+    var url = new URL(location.href);
+    var params = { q: q, cat: category, scope: nameOnly.checked ? "title" : "", free: freeOnly.checked ? "1" : "" };
+    Object.keys(params).forEach(function (key) {
+      if (params[key]) url.searchParams.set(key, params[key]);
+      else url.searchParams.delete(key);
+    });
+    if (url.hash.startsWith("#cat-")) url.hash = "";
+    try { history.replaceState(history.state, "", url); } catch (e) {}
   }
-  // category chip: scroll to heading + filter to that category
-  catChips.forEach(function (chip) {
-    chip.addEventListener("click", function (e) {
-      var href = chip.getAttribute("href");
-      if (!href || !href.startsWith("#")) return;
-      var target = document.getElementById(href.slice(1));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        // optionally set filter to category name
-        if (inp) { inp.value = ""; runEcFilter(); }
+  function restoreEcFilter() {
+    var params = new URLSearchParams(location.search);
+    inp.value = params.get("q") || "";
+    freeOnly.checked = params.get("free") === "1";
+    nameOnly.checked = params.get("scope") === "title";
+    category = "";
+    catChips.forEach(function (chip) {
+      if (chip.dataset.category === params.get("cat")) {
+        category = chip.dataset.category;
+        chip.parentElement.scrollLeft = chip.offsetLeft - chip.parentElement.offsetLeft;
       }
+    });
+    runEcFilter(false);
+  }
+  function resetEcFilter() {
+    inp.value = category = "";
+    freeOnly.checked = nameOnly.checked = false;
+    document.getElementById("ecCats").scrollLeft = 0;
+    runEcFilter(true);
+    inp.focus();
+  }
+  inp.addEventListener("input", function () {
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(function () { runEcFilter(true); }, 100);
+  });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !e.isComposing) {
+      e.preventDefault();
+      inp.value = "";
+      runEcFilter(true);
+    }
+  });
+  [freeOnly, nameOnly].forEach(function (option) {
+    option.addEventListener("change", function () { runEcFilter(true); });
+  });
+  catChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      category = category === chip.dataset.category ? "" : chip.dataset.category;
+      runEcFilter(true);
     });
   });
+  reset.addEventListener("click", resetEcFilter);
+  document.getElementById("ecShowAll").addEventListener("click", resetEcFilter);
+  window.addEventListener("popstate", restoreEcFilter);
+  restoreEcFilter();
 
   // back to top button
   var btt = document.getElementById("ecBackToTop");
@@ -1016,6 +1060,8 @@ function inferCardTags(catName, tool) {
   return [...tags];
 }
 
+// The quota dashboard keeps only the first card per URL, even for renamed tools.
+const quotaTitles = new Map();
 function renderTools(tools, catName) {
   const now = Date.now();
   const NEW_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -1028,7 +1074,9 @@ function renderTools(tools, catName) {
       const newBadge = isNew ? `<span class="card-new-badge">🆕</span>` : "";
       const tags = inferCardTags(catName, t);
       const tagsAttr = tags.length ? ` data-tags="${esc(tags.join(" "))}"` : "";
-      const hint = pricingHintMap[normalizeHintLink(t.link)];
+      const quotaKey = normalizeHintLink(t.link);
+      if (!quotaTitles.has(quotaKey)) quotaTitles.set(quotaKey, t.title);
+      const hint = pricingHintMap[quotaKey];
       const freeLevel = hint && hint.freeLevel ? String(hint.freeLevel) : "";
       const freeAttr = freeLevel ? ` data-free="${esc(freeLevel)}"` : "";
       const priceBadge = freeLevel
@@ -1039,7 +1087,7 @@ function renderTools(tools, catName) {
         ? `<span class="card-region-badge">${esc(regionLabel)}</span>`
         : "";
       const ftLink = freeLevel
-        ? `<a class="card-meta" href="free-tier.html?q=${esc(encodeURIComponent(t.title))}" data-i18n="cardFreeTier">免费额度</a>`
+        ? `<a class="card-meta" href="free-tier.html?q=${esc(encodeURIComponent(quotaTitles.get(quotaKey)))}&amp;exact=1" data-i18n="cardFreeTier">免费额度</a>`
         : "";
       return `<article class="card${isNew ? " is-new" : ""}" data-link="${esc(t.link)}" data-title="${esc(t.title)}" data-subtitle="${esc(t.subtitle || "")}" data-avatar="${esc(t.avatar || "")}"${addedDate ? ` data-added="${esc(addedDate)}"` : ""}${tagsAttr}${freeAttr}>
 <button type="button" class="card-star" aria-label="加入常用收藏" title="常用收藏" data-i18n-title="favTitle">☆</button>
@@ -1452,8 +1500,10 @@ const html = `<!DOCTYPE html>
       justify-content: flex-end;
       align-items: center;
       gap: 0.3rem 0.4rem;
-      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
     }
+    .top-shortcuts { display: contents; }
     .global-search-wrap {
       flex: 1;
       min-width: 12rem;
@@ -1483,10 +1533,6 @@ const html = `<!DOCTYPE html>
       pointer-events: none;
     }
     .global-search-count {
-      position: absolute;
-      right: 0.65rem;
-      top: 50%;
-      transform: translateY(-50%);
       color: var(--muted);
       font-size: 0.72rem;
     }
@@ -1556,7 +1602,7 @@ const html = `<!DOCTYPE html>
     .github-link svg { width: 100%; height: 100%; fill: currentColor; }
     .layout {
       display: grid;
-      grid-template-columns: minmax(200px, 260px) 1fr;
+      grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
       max-width: 1400px;
       margin: 0 auto;
       min-height: calc(100vh - 100px);
@@ -1598,11 +1644,11 @@ const html = `<!DOCTYPE html>
     .block-guide a { font-weight: 600; color: var(--accent); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
       gap: 0.75rem;
     }
     #热门工具-0 .grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .card {
       position: relative;
@@ -1804,7 +1850,8 @@ const html = `<!DOCTYPE html>
       justify-content: center;
     }
     .card-body { min-width: 0; }
-    .card-title { margin: 0; font-size: 0.95rem; font-weight: 600; }
+    .card-title { margin: 0; padding-right: 3.6rem; font-size: 0.95rem; font-weight: 600; overflow-wrap: anywhere; }
+    .fav-card .card-title { padding-right: 1.6rem; }
     .card-desc {
       margin: 0.25rem 0 0;
       font-size: 0.78rem;
@@ -1826,10 +1873,20 @@ const html = `<!DOCTYPE html>
       color: var(--muted);
     }
     @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
-      #热门工具-0 .grid { grid-template-columns: repeat(2, 1fr); }
+      .layout { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      main { padding: .5rem .85rem 2rem; min-width: 0; overflow-wrap: anywhere; }
+      #热门工具-0 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .top-header { flex-wrap: wrap; }
-      .global-search-wrap { min-width: 10rem; }
+      .top-toolbar { width: 100%; justify-content: center; font-size: .8rem; gap: .25rem .35rem; }
+      .top-shortcuts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; width: 100%; gap: .15rem .65rem; }
+      .top-toolbar a { display: inline-flex; align-items: center; min-height: 2rem; }
+      .top-header .global-search-wrap { min-width: 0; flex: 1 1 100%; max-width: none; order: 2; }
+      .tag-filters .tag-chip { min-height: 2rem; font-size: .8rem; }
+      body .lang-float { display: none; }
+      .layout aside { padding: .45rem .85rem; min-width: 0; }
+      .layout .sidebar-toggle { margin: 0; vertical-align: middle; }
+      .mobile-links { display: inline-flex; flex-wrap: wrap; gap: .85rem; margin-left: .85rem; vertical-align: middle; }
+      .mobile-links a { padding: .6rem 0; color: var(--accent); }
       aside {
         position: relative;
         max-height: none;
@@ -1855,8 +1912,16 @@ const html = `<!DOCTYPE html>
       }
       .sidebar-toggle:hover { color: var(--text); border-color: var(--accent); }
     }
+    @media (max-width: 600px) {
+      #热门工具-0 .grid { grid-template-columns: minmax(0, 1fr); }
+      .top { padding-inline: .6rem; }
+      .top-toolbar .theme-btn { min-width: 2rem; padding-inline: .35rem; font-size: .76rem; }
+      .top-toolbar .lang-btn, .top-toolbar .github-link { margin-left: 0; }
+      .top-shortcuts { font-size: .72rem; column-gap: .38rem; }
+      .top-promo-head + .top-promo-head { border-top: 1px solid var(--border); padding-top: .35rem; }
+    }
     @media (min-width: 861px) {
-      .sidebar-toggle { display: none; }
+      .sidebar-toggle, .mobile-links { display: none; }
     }
     .back-to-top {
       position: fixed;
@@ -2066,14 +2131,15 @@ const html = `<!DOCTYPE html>
     <div class="top-header">
       <div class="global-search-wrap">
         <span class="global-search-icon">🔍</span>
-        <input type="search" id="globalSearch" class="global-search" placeholder="搜索工具名称或描述… ( / 或 Ctrl+K )" data-i18n-placeholder="searchPlaceholder" autocomplete="off" spellcheck="false">
-        <span class="global-search-count" id="searchCount"></span>
+        <input type="search" id="globalSearch" class="global-search" aria-label="搜索工具" data-i18n-aria="searchLabel" aria-keyshortcuts="/ Control+k Meta+k" placeholder="搜索工具名称或描述… ( / 或 Ctrl+K )" data-i18n-placeholder="searchPlaceholder" autocomplete="off" spellcheck="false">
       </div>
       <div class="top-toolbar" role="group" aria-label="外观" data-i18n-aria="toolbarLabel">
+        <div class="top-shortcuts">
         <a href="free-tier.html" title="AI工具免费额度一览" data-i18n="freeTier" data-i18n-title="freeTierTitle">🆓 免费额度</a>
         <a href="ai-encyclopedia-2026.html" title="AI工具百科全书免费额度与产品说明" data-i18n="encyclopedia" data-i18n-title="encyclopediaTitle">AI工具百科</a>
         <a href="https://monkeycode-ai.com/?ic=019dd772-4515-776b-a158-a20e0ecbc25c" target="_blank" rel="noopener noreferrer sponsored" title="MonkeyCode 在线 AI 编程：免安装、云端环境、多模型" data-i18n="monkeyCode" data-i18n-title="monkeyCodeTitle">MonkeyCode</a>
-        <a href="https://aiv123.com/chrome/" title="Chrome 插件" data-i18n="chromeExt" data-i18n-title="chromeExtTitle">Chrome插件</a>
+        <a href="chrome/" title="Chrome 插件" data-i18n="chromeExt" data-i18n-title="chromeExtTitle">Chrome插件</a>
+        </div>
         <button type="button" class="theme-btn" data-theme-set="system" data-i18n="themeSystem">跟随系统</button>
         <button type="button" class="theme-btn" data-theme-set="light" data-i18n="themeLight">浅色</button>
         <button type="button" class="theme-btn" data-theme-set="dark" data-i18n="themeDark">深色</button>
@@ -2104,7 +2170,11 @@ const html = `<!DOCTYPE html>
     </div>
   </header>
   <div class="layout">
-    <aside><button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="展开/收起导航" data-i18n-aria="sidebarToggleAria" data-i18n="sidebarToggle">☰ 导航</button>${navHtml}</aside>
+    <aside>
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-label="展开/收起导航" data-i18n-aria="sidebarToggleAria" data-i18n="sidebarToggle">☰ 导航</button>
+      <div class="mobile-links"><a href="ainews/index.html" data-i18n="newsLink">资讯</a><a href="skill/index.html" data-i18n="skillsLink">技能</a><a href="tools/index.html" data-i18n="toolsLink">工具详情</a></div>
+      ${navHtml}
+    </aside>
     <main>
       <div class="tag-filters" id="tagFilters" role="group" aria-label="场景筛选" data-i18n-aria="tagFiltersAria">
         <span class="tag-filters-label" data-i18n="tagFiltersLabel">筛选</span>
@@ -2117,6 +2187,8 @@ const html = `<!DOCTYPE html>
         <button type="button" class="tag-chip" data-tag="cn" data-i18n="tagCn">国内</button>
         <button type="button" class="tag-chip" data-tag="intl" data-i18n="tagIntl">国际</button>
         <button type="button" class="tag-chip" data-tag="build" data-i18n="tagBuild">Agent/RAG</button>
+        <span class="global-search-count" id="searchCount" role="status"></span>
+        <button type="button" class="tag-chip" id="clearSearch" data-i18n="clearSearch" hidden>清空搜索与筛选</button>
       </div>
       <section class="block fav-block is-empty" id="fav-block">
         <h2 class="block-title" data-i18n="catFav">常用收藏 <span class="fav-hint" data-i18n="favHint">点击各卡片右上角星标固定到此处</span><span class="fav-actions"><button type="button" class="fav-action-btn" id="favExport" data-i18n="favExport">导出</button><button type="button" class="fav-action-btn" id="favImport" data-i18n="favImport">导入</button></span></h2>
@@ -2140,7 +2212,7 @@ const html = `<!DOCTYPE html>
   <div class="lang-float">
     <a class="lang-btn site-link" href="ainews/index.html" title="AI资讯公开快照" style="text-decoration:none;font-size:0.72rem;">资讯</a>
     <a class="lang-btn site-link" href="skill/index.html" title="AI技能与生态动态" style="text-decoration:none;font-size:0.72rem;">技能</a>
-    <a class="lang-btn site-link" href="https://chrome.aiv123.com/" target="_blank" title="Chrome插件" style="text-decoration:none;font-size:0.72rem;">插件</a>
+    <a class="lang-btn site-link" href="chrome/" target="_blank" title="Chrome插件" style="text-decoration:none;font-size:0.72rem;">插件</a>
     <button type="button" class="lang-btn" data-lang-set="en">EN</button>
     <button type="button" class="lang-btn" data-lang-set="zh">中</button>
   </div>
@@ -2539,9 +2611,13 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
   /* ---- Global Search + Tag Filters ---- */
   var searchInput = document.getElementById("globalSearch");
   var searchCountEl = document.getElementById("searchCount");
+  var clearSearch = document.getElementById("clearSearch");
+  var tagChips = document.querySelectorAll("#tagFilters [data-tag]");
   var allBlocks = document.querySelectorAll("main > .block, main .block.group > .block");
   var allCards = document.querySelectorAll("main article.card:not(.fav-card)");
   var activeTag = "";
+  var englishTitles = {};
+  var englishDescs = {};
   var searchTimer;
   if (searchInput) {
     searchInput.addEventListener("input", function () {
@@ -2549,44 +2625,67 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
       searchTimer = setTimeout(runGlobalSearch, 120);
     });
     searchInput.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { searchInput.value = ""; runGlobalSearch(); searchInput.blur(); }
+      if (e.key === "Escape" && !e.isComposing) {
+        e.preventDefault();
+        searchInput.value = "";
+        runGlobalSearch();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.defaultPrevented || e.isComposing || e.altKey || e.shiftKey) return;
+      var shortcut = e.ctrlKey || e.metaKey ? e.key.toLowerCase() === "k" : e.key === "/";
+      if (!shortcut || e.target.isContentEditable || e.target.closest("input, textarea, select")) return;
+      if (document.querySelector("#comparePanel:not([hidden])")) return;
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
     });
   }
-  document.querySelectorAll("#tagFilters .tag-chip").forEach(function (chip) {
+  clearSearch.addEventListener("click", function () {
+    searchInput.value = "";
+    activeTag = "";
+    runGlobalSearch();
+    searchInput.focus();
+  });
+  document.addEventListener("ainav:language", function (event) {
+    englishTitles = event.detail._toolTitles || {};
+    englishDescs = event.detail._toolDescs || {};
+    runGlobalSearch();
+  });
+  tagChips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       activeTag = chip.getAttribute("data-tag") || "";
-      document.querySelectorAll("#tagFilters .tag-chip").forEach(function (c) {
-        c.classList.toggle("is-active", c === chip);
-      });
       runGlobalSearch();
     });
   });
   function runGlobalSearch() {
+    clearTimeout(searchTimer);
     var q = (searchInput && searchInput.value || "").trim().toLowerCase();
+    var filtering = Boolean(q || activeTag);
+    clearSearch.hidden = !filtering;
+    tagChips.forEach(function (chip) {
+      var active = chip.getAttribute("data-tag") === activeTag;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    });
     var visible = 0;
     allCards.forEach(function (c) {
       if (c.closest("#favGrid")) return;
-      var title = (c.getAttribute("data-title") || "").toLowerCase();
-      var sub = (c.getAttribute("data-subtitle") || "").toLowerCase();
-      var tags = (c.getAttribute("data-tags") || "").toLowerCase().split(/\s+/);
-      var matchQ = !q || title.indexOf(q) >= 0 || sub.indexOf(q) >= 0;
-      var matchTag = !activeTag || tags.indexOf(activeTag) >= 0;
+      var title = c.getAttribute("data-title") || "";
+      var matchQ = !q || [title, c.getAttribute("data-subtitle"), englishTitles[title], englishDescs[title]]
+        .some(function (text) { return text && text.toLowerCase().includes(q); });
+      var matchTag = !activeTag || (c.getAttribute("data-tags") || "").split(" ").includes(activeTag);
       var show = matchQ && matchTag;
       c.classList.toggle("is-search-hidden", !show);
       if (show) visible++;
     });
     allBlocks.forEach(function (b) {
-      var hasCards = b.querySelectorAll("article.card:not(.fav-card):not(.is-search-hidden)");
-      b.classList.toggle("is-search-hidden", hasCards.length === 0);
+      b.classList.toggle("is-search-hidden", filtering && !b.querySelector("article.card:not(.fav-card):not(.is-search-hidden)"));
     });
-    if (!searchCountEl) return;
-    var curLang = (function(){ try { return localStorage.getItem("ainav-lang") || "zh"; } catch(e){ return "zh"; } })();
-    if (!q && !activeTag) {
+    if (!filtering) {
       searchCountEl.textContent = "";
-      return;
-    }
-    if (curLang === "en") {
-      searchCountEl.textContent = visible ? visible + " items" : "No results";
+    } else if (document.documentElement.lang === "en") {
+      searchCountEl.textContent = visible ? visible + (visible === 1 ? " result" : " results") : "No results";
     } else {
       searchCountEl.textContent = visible ? visible + " 项" : "无结果";
     }
@@ -2598,6 +2697,7 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
   if (sidebarToggle && asideEl) {
     sidebarToggle.addEventListener("click", function () {
       asideEl.classList.toggle("is-collapsed");
+      this.setAttribute("aria-expanded", String(!asideEl.classList.contains("is-collapsed")));
       var lang = (function(){ try { return localStorage.getItem("ainav-lang")||"zh"; }catch(e){return"zh";} })();
       this.textContent = asideEl.classList.contains("is-collapsed")
         ? (lang === "en" ? "☰ Menu" : "☰ 导航")
@@ -2666,6 +2766,8 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
       en: {
         /* -- top bar -- */
         searchPlaceholder: "Search tools… ( / or Ctrl+K )",
+        searchLabel: "Search tools",
+        clearSearch: "Clear search and filters",
         tagFiltersAria: "Scenario filters",
         tagFiltersLabel: "Filter",
         tagAll: "All",
@@ -2718,6 +2820,7 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
         mailToTitle: "Contact Email",
         /* -- sidebar & fav -- */
         sidebarToggle: "☰ Menu",
+        newsLink: "News", skillsLink: "Skills", toolsLink: "Tools",
         sidebarToggleAria: "Toggle navigation",
         catFav: "★ Favorites",
         favHint: "Star a card to pin it here",
@@ -2790,6 +2893,8 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
       zh: {
         /* -- top bar -- */
         searchPlaceholder: "搜索工具名称或描述… ( / 或 Ctrl+K )",
+        searchLabel: "搜索工具",
+        clearSearch: "清空搜索与筛选",
         tagFiltersAria: "场景筛选",
         tagFiltersLabel: "筛选",
         tagAll: "全部",
@@ -2842,6 +2947,7 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
         mailToTitle: "联系邮箱",
         /* -- sidebar & fav -- */
         sidebarToggle: "☰ 导航",
+        newsLink: "资讯", skillsLink: "技能", toolsLink: "工具详情",
         sidebarToggleAria: "展开/收起导航",
         catFav: "★ 常用收藏",
         favHint: "点击各卡片右上角星标固定到此处",
@@ -2962,21 +3068,7 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
         if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
       });
 
-      /* Update search count text language */
-      if (typeof searchCountEl !== "undefined" && searchCountEl) {
-        var txt = searchCountEl.textContent;
-        if (txt.indexOf("项") >= 0 || txt === "无结果") {
-          if (lang === "en") {
-            var n = parseInt(txt, 10);
-            searchCountEl.textContent = isNaN(n) ? "No results" : n + " items";
-          }
-        } else if (txt.indexOf("items") >= 0 || txt === "No results") {
-          if (lang === "zh") {
-            var n2 = parseInt(txt, 10);
-            searchCountEl.textContent = isNaN(n2) ? "无结果" : n2 + " 项";
-          }
-        }
-      }
+      document.dispatchEvent(new CustomEvent("ainav:language", { detail: i18nDict.en }));
 
       /* Highlight active lang button */
       document.querySelectorAll(".lang-btn[data-lang-set]").forEach(function (b) {
@@ -3090,21 +3182,6 @@ function buildFreeTierDashboard() {
   // Load inferPricingHint from free-tier-infer.js
   const { inferPricingHint, mergePricingHint } = require(path.join(ROOT, "free-tier-infer.js"));
 
-  // Normalize link for matching
-  function normalizeLink(link) {
-    try {
-      const u = new URL(link);
-      return u.origin + u.pathname.replace(/\/+$/, "");
-    } catch { return link.replace(/\/+$/, ""); }
-  }
-
-  // Build lookup: normalized link → hint data
-  const hintMap = {};
-  for (const [rawLink, data] of Object.entries(hints)) {
-    if (rawLink === "_readme") continue;
-    hintMap[normalizeLink(rawLink)] = data;
-  }
-
   // Collect all tools with their categories
   const toolEntries = [];
   const seenLinks = new Set();
@@ -3114,10 +3191,10 @@ function buildFreeTierDashboard() {
       const cat = n.name || parentCat;
       if (n.type === "leaf" && n.tools) {
         for (const t of n.tools) {
-          if (!t.link || seenLinks.has(normalizeLink(t.link))) continue;
-          seenLinks.add(normalizeLink(t.link));
-          const nl = normalizeLink(t.link);
-          const explicitHint = hintMap[nl] || null;
+          const nl = normalizeHintLink(t.link);
+          if (!t.link || seenLinks.has(nl)) continue;
+          seenLinks.add(nl);
+          const explicitHint = pricingHintMap[nl] || null;
           // Use inferPricingHint for tools without explicit hints, then merge if any
           const inferred = inferPricingHint(t.link, t.title, cat);
           const hint = explicitHint ? mergePricingHint(inferred, explicitHint) : inferred;
@@ -3134,7 +3211,7 @@ function buildFreeTierDashboard() {
   // Also include hint-only entries (tools not in nav but in hints)
   for (const [rawLink, data] of Object.entries(hints)) {
     if (rawLink === "_readme") continue;
-    const nl = normalizeLink(rawLink);
+    const nl = normalizeHintLink(rawLink);
     if (!seenLinks.has(nl)) {
       seenLinks.add(nl);
       let title = "";
@@ -3171,8 +3248,8 @@ function buildFreeTierDashboard() {
     const priPath = path.join(ROOT, "free-tier-priority.json");
     if (fs.existsSync(priPath)) {
       const pri = JSON.parse(fs.readFileSync(priPath, "utf8"));
-      const priLinks = (pri.links || []).map((l) => normalizeLink(l));
-      const ok = priLinks.filter((l) => hintMap[l]).length;
+      const priLinks = (pri.links || []).map(normalizeHintLink);
+      const ok = priLinks.filter((l) => pricingHintMap[l]).length;
       priorityCoverage = `优先清单已核实 <strong>${ok}/${priLinks.length}</strong>`;
     }
   } catch (e) {}
@@ -3202,6 +3279,7 @@ ${h && h.quota ? `<p class="ft-card-quota">${esc(h.quota)}</p>` : ""}
 ${h && h.dailyCycle && h.dailyCycle !== "—" ? `<p class="ft-card-cycle"><span class="ft-card-label">刷新周期</span>${esc(h.dailyCycle)}</p>` : ""}
 ${h && h.firstBonus && h.firstBonus !== "—" ? `<p class="ft-card-bonus"><span class="ft-card-label">新用户礼</span>${esc(h.firstBonus)}</p>` : ""}
 ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
+${t.source === "manual" && h.updated ? `<p class="ft-card-updated">核实时间 ${esc(h.updated)}</p>` : ""}
 </div>
 </a>
 </article>`;
@@ -3209,16 +3287,16 @@ ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
 
   const cardsHtml = toolEntries.map(renderFtCard).join("\n");
 
-  // Level filter chips
+  // Use native selects for the long lists so narrow screens can reach every option.
   const levelChipEntries = Object.entries(levelCounts).sort((a,b) => levelSort(a[0]) - levelSort(b[0]));
-  const levelChipsHtml = levelChipEntries.map(([lv, cnt]) =>
-    `<button type="button" class="ft-chip" data-filter-level="${esc(lv)}">${esc(lv)} <span class="ft-chip-count">${cnt}</span></button>`
+  const levelOptions = levelChipEntries.map(([lv, cnt]) =>
+    `<option value="${esc(lv)}">${esc(lv)} (${cnt})</option>`
   ).join("");
 
   // Category filter
   const catSet = new Set(toolEntries.map(t => t.category).filter(Boolean));
-  const catChipsHtml = [...catSet].sort((a,b) => a.localeCompare(b, "zh")).map(c =>
-    `<button type="button" class="ft-chip" data-filter-cat="${esc(c)}">${esc(c)}</button>`
+  const catOptions = [...catSet].sort((a,b) => a.localeCompare(b, "zh")).map(c =>
+    `<option value="${esc(c)}">${esc(c)}</option>`
   ).join("");
 
   const totalCount = toolEntries.length;
@@ -3290,28 +3368,33 @@ ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
     .ft-wrap h1 { font-size: 1.4rem; margin: 0 0 0.3rem; }
     .ft-subtitle { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem; }
     .ft-updated { font-size: 0.76rem; color: var(--muted); margin-bottom: 1rem; }
-    .ft-stats { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; font-size: 0.85rem; }
+    .ft-stats { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; margin-top: 0.5rem; font-size: 0.85rem; }
     .ft-stats span { color: var(--muted); }
     .ft-stats strong { color: var(--accent2); }
 
     /* ---- Search ---- */
-    .ft-search-wrap { max-width: 32rem; position: relative; margin-bottom: 0.75rem; }
+    .ft-filter-fields { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr); gap: 0.5rem; }
+    .ft-search-wrap { position: relative; }
     .ft-search { width: 100%; padding: 0.5rem 0.65rem 0.5rem 2rem; border-radius: 8px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 0.9rem; outline: none; transition: border-color 0.15s; }
     .ft-search:focus { border-color: var(--accent); }
     .ft-search-icon { position: absolute; left: 0.6rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; pointer-events: none; }
-    .ft-search-count { position: absolute; right: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.72rem; }
+    .ft-filter-fields select { padding-left: 0.5rem; }
+    .ft-filter-fields .ft-search { min-width: 0; min-height: 44px; }
+    .ft-search-count { color: var(--muted); font-size: 0.83rem; }
+    .ft-results-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.85rem; }
+    .ft-result-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+    .ft-result-actions .ft-chip { padding: 0.45rem 0.7rem; font-size: 0.8rem; color: var(--accent); }
+    .ft-results-bar .ft-search { padding-left: 0.5rem; }
+    .ft-results-bar .ft-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ---- Filter chips ---- */
-    .ft-filter-section { margin-bottom: 0.6rem; }
-    .ft-filter-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
-    .ft-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.5rem; }
+    .ft-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .ft-chip { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 5px; border: 1px solid var(--border);
       background: var(--card); color: var(--muted); cursor: pointer; font-family: inherit; white-space: nowrap;
       transition: color 0.15s, border-color 0.15s, background 0.15s; }
     .ft-chip:hover { color: var(--text); border-color: var(--accent); }
     .ft-chip.is-active { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 600; }
-    .ft-chip-count { font-size: 0.65rem; opacity: 0.7; margin-left: 0.15rem; }
 
     /* ---- Card grid ---- */
     .ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0.75rem; }
@@ -3324,7 +3407,7 @@ ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
     .ft-card-icon { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--panel); }
     .ft-card-icon-ph { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
       background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem; }
-    .ft-card-body { min-width: 0; flex: 1; }
+    .ft-card-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
     .ft-card-head { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; flex-wrap: wrap; }
     .ft-card-title { margin: 0; font-size: 0.92rem; font-weight: 600; }
     .ft-badge { font-size: 0.62rem; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em; }
@@ -3338,7 +3421,7 @@ ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
     .ft-card-cycle, .ft-card-bonus { margin: 0.1rem 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
     .ft-card-label { font-weight: 600; margin-right: 0.25rem; color: var(--text); font-size: 0.72rem; }
     .ft-card-note { margin: 0.2rem 0 0; font-size: 0.7rem; color: var(--muted); line-height: 1.35; font-style: italic; }
-    .ft-card-updated { font-size: 0.65rem; color: var(--muted); margin-top: 0.15rem; opacity: 0.7; }
+    .ft-card-updated { font-size: 0.7rem; color: var(--muted); margin: 0.25rem 0 0; }
     .ft-source { font-size: 0.58rem; padding: 0.05rem 0.32rem; border-radius: 3px; font-weight: 600; white-space: nowrap; margin-left: 0.25rem; vertical-align: middle; }
     .ft-source-manual { background: rgba(63,185,80,0.12); color: var(--accent2); border: 1px solid rgba(63,185,80,0.25); }
     .ft-source-inferred { background: rgba(139,156,179,0.1); color: var(--muted); border: 1px solid rgba(139,156,179,0.2); }
@@ -3348,6 +3431,7 @@ ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
       background: rgba(63,185,80,0.06); color: var(--text); font-size: 0.82rem; line-height: 1.55;
     }
     .ft-trust strong { color: var(--accent2); }
+    .ft-trust summary { cursor: pointer; }
 
     .ft-no-results { text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 0.95rem; }
 
@@ -3370,7 +3454,14 @@ ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
 
     @media (max-width: 768px) {
       .ft-grid { grid-template-columns: 1fr; }
-      .ft-top-inner { justify-content: center; }
+      .ft-top-inner { justify-content: center; flex-wrap: nowrap; }
+      .ft-nav, .ft-toolbar { min-width: 0; max-width: 100%; }
+      .ft-filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ft-search-wrap { grid-column: 1 / -1; }
+      .ft-results-bar .ft-chips { padding-bottom: 0; }
+      .ft-search-count { width: 100%; }
+      .ft-result-actions { margin-left: 0; }
+      .ft-result-actions .ft-chip { padding-inline: 0.5rem; }
     }
     @media (min-width: 769px) and (max-width: 1100px) {
       .ft-grid { grid-template-columns: repeat(2, 1fr); }
@@ -3401,53 +3492,48 @@ ${h && h.note ? `<p class="ft-card-note">${esc(h.note)}</p>` : ""}
   </header>
   <div class="ft-wrap">
     <h1>🆓 AI工具免费额度一览</h1>
-    <p class="ft-subtitle">哪个AI免费？DeepSeek、ChatGPT、Claude、Gemini免费额度全收录，一键筛选比价</p>
-    <div class="ft-trust">
-      <strong>可信度说明：</strong>标「已核实」的条目来自手工维护的 hints；其余为规则推断，仅供参考，务必以官网计费为准。
-      当前已核实 <strong>${manualCount}</strong> / 共 <strong>${toolEntries.length}</strong>
-      ${priorityCoverage ? " · " + priorityCoverage : ""}
-      · 构建时间 ${esc(generatedAtLabel)}
-    </div>
-    <div class="ft-stats">
-      <span>已收录 <strong>${totalCount}</strong> 款工具</span>
-      <span>已核实 <strong>${manualCount}</strong></span>
-      <span>推断 <strong>${inferredCount}</strong></span>
-      ${Object.entries(levelCounts).sort((a,b)=>levelSort(a[0])-levelSort(b[0])).map(([lv,c])=>`<span>${lv} <strong>${c}</strong></span>`).join("")}
-    </div>
-    <div class="ft-search-wrap">
-      <span class="ft-search-icon">🔍</span>
-      <input type="search" id="ftSearch" class="ft-search" placeholder="搜索工具名、免费额度、分类…" autocomplete="off" spellcheck="false">
-      <span class="ft-search-count" id="ftSearchCount"></span>
-    </div>
+    <p class="ft-subtitle">查工具的免费额度、刷新周期和新用户福利。</p>
+    <details class="ft-trust">
+      <summary>共 <strong>${totalCount}</strong> 款 · 已核实 <strong>${manualCount}</strong> · 推断 ${inferredCount} · 统计与说明</summary>
+      已核实的条目由人工维护，推断结果仅供参考，实际额度以官网为准。
+      ${priorityCoverage ? priorityCoverage + " · " : ""}构建时间 ${esc(generatedAtLabel)}
+      <div class="ft-stats">
+        ${levelChipEntries.map(([lv,c])=>`<span>${esc(lv)} <strong>${c}</strong></span>`).join("")}
+      </div>
+    </details>
     <div class="ad-slot ad-mid" id="ad-freetier-mid">
       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6321431447511882" data-ad-slot="XXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
-    <div class="ft-filter-section">
-      <div class="ft-filter-label">免费等级</div>
-      <div class="ft-chips" id="ftLevelChips">
-        <button type="button" class="ft-chip is-active" data-filter-level="">全部</button>
-        ${levelChipsHtml}
+    <div class="ft-filter-fields" role="search" aria-label="筛选工具">
+      <div class="ft-search-wrap">
+        <span class="ft-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="ftSearch" class="ft-search" aria-label="搜索工具名、免费额度或分类" placeholder="搜索工具名、免费额度、分类…" autocomplete="off" spellcheck="false">
       </div>
+      <select id="ftLevel" class="ft-search" aria-label="免费等级">
+        <option value="">全部免费等级</option>${levelOptions}
+      </select>
+      <select id="ftCat" class="ft-search" aria-label="工具分类">
+        <option value="">全部分类</option>${catOptions}
+      </select>
     </div>
-    <div class="ft-filter-section">
-      <div class="ft-filter-label">分类</div>
-      <div class="ft-chips" id="ftCatChips">
-        <button type="button" class="ft-chip is-active" data-filter-cat="">全部</button>
-        ${catChipsHtml}
-      </div>
-    </div>
-    <div class="ft-filter-section">
-      <div class="ft-filter-label">数据来源</div>
-      <div class="ft-chips" id="ftSourceChips">
+    <div class="ft-results-bar">
+      <div class="ft-chips" id="ftSourceChips" role="group" aria-label="数据来源">
         <button type="button" class="ft-chip is-active" data-filter-source="">全部</button>
-        <button type="button" class="ft-chip" data-filter-source="manual">✅ 已核实</button>
-        <button type="button" class="ft-chip" data-filter-source="inferred">🤖 推断</button>
+        <button type="button" class="ft-chip" data-filter-source="manual">已核实</button>
+        <button type="button" class="ft-chip" data-filter-source="inferred">推断</button>
       </div>
+      <span class="ft-search-count" id="ftSearchCount" role="status" aria-atomic="true"></span>
+      <div class="ft-result-actions">
+        <button type="button" class="ft-chip" id="ftExpand" hidden>扩大搜索</button>
+        <button type="button" class="ft-chip" id="ftClear" hidden>清空筛选</button>
+        <button type="button" class="ft-chip" id="ftShare" aria-live="polite">复制筛选链接</button>
+      </div>
+      <input id="ftShareUrl" class="ft-search" readonly hidden aria-label="手动复制筛选链接">
     </div>
     <div class="ft-grid" id="ftGrid">
 ${cardsHtml}
     </div>
-    <div class="ft-no-results" id="ftNoResults" hidden>没有找到匹配的工具，试试其他关键词？</div>
+    <div class="ft-no-results" id="ftNoResults" hidden>没有匹配的工具，请更换关键词或清空筛选。</div>
     <div class="ad-slot ad-bottom" id="ad-freetier-bottom">
       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6321431447511882" data-ad-slot="XXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
@@ -3484,73 +3570,121 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
   var noResults=document.getElementById("ftNoResults");
   var searchInput=document.getElementById("ftSearch");
   var searchCount=document.getElementById("ftSearchCount");
-  var activeLevel="";
-  var activeCat="";
-  var activeSource="";
+  var level=document.getElementById("ftLevel");
+  var cat=document.getElementById("ftCat");
+  var sourceChips=document.querySelectorAll("#ftSourceChips .ft-chip");
+  var expand=document.getElementById("ftExpand");
+  var reset=document.getElementById("ftClear");
+  var share=document.getElementById("ftShare");
+  var shareUrl=document.getElementById("ftShareUrl");
+  var activeSource="", exact=false, timer, shareTimer;
+
+  function filterUrl(){
+    var url=new URL(location.href);
+    var state={q:searchInput.value.trim(), exact:exact?"1":"", level:level.value, cat:cat.value, source:activeSource};
+    Object.keys(state).forEach(function(key){
+      if(state[key]) url.searchParams.set(key,state[key]);
+      else url.searchParams.delete(key);
+    });
+    return url.href;
+  }
 
   function runFilter(){
-    var q=(searchInput?searchInput.value:"").trim().toLowerCase();
-    var visible=0;
-    for(var i=0;i<cards.length;i++){
-      var c=cards[i];
-      var search=(c.getAttribute("data-search")||"").toLowerCase();
-      var level=c.getAttribute("data-level")||"";
-      var cat=c.getAttribute("data-category")||"";
-      var source=c.getAttribute("data-source")||"";
-      var matchSearch=!q||search.indexOf(q)>=0;
-      var matchLevel=!activeLevel||level===activeLevel;
-      var matchCat=!activeCat||cat===activeCat;
-      var matchSource=!activeSource||source===activeSource;
-      var show=matchSearch&&matchLevel&&matchCat&&matchSource;
+    clearTimeout(timer);
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0, verified=0;
+    cards.forEach(function(c){
+      var data=c.dataset;
+      var match=exact ? data.title.trim().toLowerCase()===q : data.search.includes(q);
+      var show=match && (!level.value || data.level===level.value)
+        && (!cat.value || data.category===cat.value) && (!activeSource || data.source===activeSource);
       c.hidden=!show;
-      if(show)visible++;
+      if(show){
+        visible++;
+        if(data.source==="manual") verified++;
+      }
+    });
+    sourceChips.forEach(function(chip){
+      var on=chip.dataset.filterSource===activeSource;
+      chip.classList.toggle("is-active",on);
+      chip.setAttribute("aria-pressed",String(on));
+    });
+    noResults.hidden=visible>0;
+    reset.hidden=!(q || level.value || cat.value || activeSource);
+    expand.hidden=!exact;
+    searchCount.textContent=(exact?"名称匹配 · ":"")+visible+" 项（已核实 "+verified+"，推断 "+(visible-verified)+"）";
+    shareUrl.hidden=true;
+    share.textContent="复制筛选链接";
+    var url=filterUrl();
+    if(url!==location.href){
+      try { history.replaceState(history.state,"",url); } catch(e) { /* Local file preview */ }
     }
-    if(noResults)noResults.hidden=visible>0;
-    if(searchCount)searchCount.textContent=q?(visible+" 项"):"";
   }
 
-  if(searchInput){
-    var timer;
-    searchInput.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(runFilter,100);});
-    searchInput.addEventListener("keydown",function(e){if(e.key==="Escape"){searchInput.value="";runFilter();searchInput.blur();}});
-    try{
-      var q0=new URLSearchParams(location.search).get("q");
-      if(q0) searchInput.value=q0;
-    }catch(e){}
+  function restore(params){
+    searchInput.value=params.get("q")||"";
+    var q=searchInput.value.trim().toLowerCase();
+    exact=!!q && params.get("exact")==="1" && Array.prototype.some.call(cards,function(c){
+      return c.dataset.title.trim().toLowerCase()===q;
+    });
+    level.value=params.get("level")||"";
+    cat.value=params.get("cat")||"";
+    if(level.selectedIndex<0) level.selectedIndex=0;
+    if(cat.selectedIndex<0) cat.selectedIndex=0;
+    var source=params.get("source");
+    activeSource=source==="manual" || source==="inferred" ? source : "";
+    runFilter();
   }
-  runFilter();
 
-  // Level chips
-  var levelChips=document.querySelectorAll("#ftLevelChips .ft-chip");
-  levelChips.forEach(function(chip){
-    chip.addEventListener("click",function(){
-      activeLevel=chip.getAttribute("data-filter-level")||"";
-      levelChips.forEach(function(c){c.classList.remove("is-active");});
-      chip.classList.add("is-active");
-      runFilter();
-    });
+  function restoreUrl(){ restore(new URLSearchParams(location.search)); }
+  window.addEventListener("popstate",restoreUrl);
+  restoreUrl();
+  searchInput.addEventListener("input",function(){
+    exact=false;
+    clearTimeout(timer);
+    timer=setTimeout(runFilter,100);
   });
-
-  // Cat chips
-  var catChips=document.querySelectorAll("#ftCatChips .ft-chip");
-  catChips.forEach(function(chip){
-    chip.addEventListener("click",function(){
-      activeCat=chip.getAttribute("data-filter-cat")||"";
-      catChips.forEach(function(c){c.classList.remove("is-active");});
-      chip.classList.add("is-active");
+  searchInput.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && !e.isComposing){
+      e.preventDefault();
+      searchInput.value="";
+      exact=false;
       runFilter();
-    });
+    }
   });
-
-  // Source chips
-  var sourceChips=document.querySelectorAll("#ftSourceChips .ft-chip");
+  level.addEventListener("change",runFilter);
+  cat.addEventListener("change",runFilter);
   sourceChips.forEach(function(chip){
     chip.addEventListener("click",function(){
-      activeSource=chip.getAttribute("data-filter-source")||"";
-      sourceChips.forEach(function(c){c.classList.remove("is-active");});
-      chip.classList.add("is-active");
+      activeSource=chip.dataset.filterSource;
       runFilter();
     });
+  });
+  expand.addEventListener("click",function(){
+    exact=false;
+    runFilter();
+    searchInput.focus();
+  });
+  reset.addEventListener("click",function(){
+    restore(new URLSearchParams());
+    searchInput.focus();
+  });
+  share.addEventListener("click",async function(){
+    runFilter();
+    var url=filterUrl();
+    clearTimeout(shareTimer);
+    try {
+      await navigator.clipboard.writeText(url);
+      if(url!==filterUrl()) return;
+      share.textContent="链接已复制";
+      shareTimer=setTimeout(function(){share.textContent="复制筛选链接";},2000);
+    } catch(e) {
+      if(url!==filterUrl()) return;
+      share.textContent="请手动复制";
+      shareUrl.value=url;
+      shareUrl.hidden=false;
+      shareUrl.select();
+    }
   });
 
   // Back to top

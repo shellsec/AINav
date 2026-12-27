@@ -1,6 +1,6 @@
 {
   "_readme": "模型推荐器数据源。改完后同步到 model-finder.html 内嵌 DATA（file:// 可用）。评分 1–10，越高越好；cost 越高越便宜。",
-  "updated": "2026-09-23",
+  "updated": "2026-11-26",
   "scenarios": [
     {
       "id": "coding",
@@ -57,6 +57,13 @@
       "en": "On-device",
       "hint": "本地部署、IoT、无云",
       "related": "edge-model-plan.html"
+    },
+    {
+      "id": "decision",
+      "zh": "结构化决策",
+      "en": "Decision making",
+      "hint": "选择工具、路由、打分、判断分支",
+      "related": "decision-model-plan.html"
     }
   ],
   "constraints": [
@@ -78,7 +85,8 @@
     {
       "id": "free",
       "zh": "想先免费试用",
-      "en": "Free tier"
+      "en": "Free tier",
+      "hint": "含可自托管的开放权重，部署和 API 可能收费"
     },
     {
       "id": "edge",
@@ -209,7 +217,7 @@
       "plan": "model-plan.html"
     },
     {
-      "id": "glm-5-2",
+      "id": "glm-5-3",
       "name": "GLM-5.3",
       "vendor": "智谱",
       "region": "cn",
@@ -407,8 +415,8 @@
       "plan": "edge-model-plan.html"
     },
     {
-      "id": "gpt-6-sol",
-      "name": "GPT-6 Sol / Luna",
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
       "vendor": "OpenAI",
       "region": "intl",
       "badge": "通用旗舰",
@@ -430,13 +438,13 @@
         "support": 6,
         "edge": 1
       },
-      "blurb": "2026-09-23 发布；Astra 仍为无妥协旗舰。API 价以 OpenAI 价表为准（报道称较 5.6 促销约降 50%）。",
+      "blurb": "Work 与 Codex 可选；API Standard 短上下文 $2/$10（每百万输入/输出 Token）。",
       "why": [
-        "Sol/Luna 日常工作降本",
-        "极限仍选 Astra",
-        "国内需网关/梯子"
+        "支持 Responses API 与 Chat Completions",
+        "工具调用通过 Responses API",
+        "复杂推理可选 Astra"
       ],
-      "link": "https://chatgpt.com",
+      "link": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "plan": "model-plan.html"
     },
     {
@@ -463,18 +471,18 @@
         "support": 4,
         "edge": 1
       },
-      "blurb": "2026-09-23：官方称多数任务近 Fable 5.1，成本较 Opus 5 约降 40%、速度约 +30%。刊例以 Anthropic 为准。",
+      "blurb": "适合编码和知识工作；标准价 $4/$20，缓存读取 $0.20（每百万 Token）。",
       "why": [
-        "日常 Coding 主力",
-        "近 Fable、更省",
-        "中文略弱 · 需梯子"
+        "Claude Code 复杂工程",
+        "日常轻量任务可选 Sonnet 5.5",
+        "支持 API"
       ],
-      "link": "https://claude.ai/",
+      "link": "https://www.anthropic.com/claude-opus-5-5",
       "plan": "coding-plan.html"
     },
     {
-      "id": "claude-fable-5-1",
-      "name": "Claude Fable 5.1",
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
       "vendor": "Anthropic",
       "region": "intl",
       "badge": "长程 Agent",
@@ -496,13 +504,13 @@
         "support": 3,
         "edge": 1
       },
-      "blurb": "9/1 接档 Fable 5。刊例 $10/$50，缓存读 $0.25。Arena Agent #1。",
+      "blurb": "11 月 9 日发布，用于复杂编码和长程任务。标准价 $8/$40，缓存读取 $0.20（每百万 Token）。",
       "why": [
-        "长程 Agent 最强公开档",
-        "缓存更便宜，日常仍先用 Opus 5.5",
-        "需梯子"
+        "复杂编码",
+        "长程任务",
+        "常规编码可选 Opus 5.5"
       ],
-      "link": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+      "link": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "plan": "agent-plan.html"
     },
     {
@@ -562,7 +570,7 @@
         "support": 5,
         "edge": 1
       },
-      "blurb": "2026-09-21/22 上线；~.1T；/；长任务 coding/agent。",
+      "blurb": "2026 年 9 月发布，适合长时间运行的编程和多步 Agent 任务。",
       "why": [
         "长跑 Agent 更强",
         "高性价比第二梯队",
@@ -586,14 +594,15 @@
       "speed": 10,
       "context": 5,
       "fit": {
-        "coding": 3,
-        "agent": 9,
-        "rag": 4,
+        "coding": 1,
+        "agent": 1,
+        "rag": 1,
         "chat": 1,
         "vision": 1,
         "writing": 1,
-        "support": 8,
-        "edge": 1
+        "support": 1,
+        "edge": 1,
+        "decision": 9
       },
       "blurb": "不聊天的决策模型；输入约 $0.042/MTok，输出免费。可走 typesafe.ai / OpenRouter typesafe/jev。详见决策模型专题。",
       "why": [
@@ -619,14 +628,15 @@
       "speed": 10,
       "context": 4,
       "fit": {
-        "coding": 2,
-        "agent": 8,
-        "rag": 3,
+        "coding": 1,
+        "agent": 1,
+        "rag": 1,
         "chat": 1,
         "vision": 1,
         "writing": 1,
-        "support": 8,
-        "edge": 7
+        "support": 1,
+        "edge": 1,
+        "decision": 8
       },
       "blurb": "Apache 2.0 开源决策权重；Choice/Score/Noul；自托管。详见决策模型专题。",
       "why": [
@@ -661,11 +671,11 @@
         "support": 7,
         "edge": 2
       },
-      "blurb": "2026-09-22 开源 Pro/Flash；AA 智能指数约 46，报道称登顶开源。",
+      "blurb": "2026 年 9 月 22 日开源 Pro / Flash，支持多模态任务。",
       "why": [
-        "最强开源全模态报道",
-        "非 24GB 单卡默认",
-        "套餐刊例仍看 V2.5"
+        "适合多模态理解",
+        "不建议默认按 24GB 单卡部署",
+        "选购前核对套餐内的具体模型版本"
       ],
       "link": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
       "plan": "model-plan.html"

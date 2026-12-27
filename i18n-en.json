@@ -243,7 +243,7 @@
     "title": "Timely",
     "desc": "AI时间管理跟踪软件"
   },
-  "NotebookLM": {
+  "Gemini Notebook（原 NotebookLM）": {
     "title": "Gemini Notebook (formerly NotebookLM)",
     "desc": "Research and study with your own sources, learning overviews, and audio and video summaries"
   },
@@ -913,7 +913,7 @@
   },
   "Trae": {
     "title": "Trae",
-    "desc": "字节跳动旗下的免费IDE，基于Clade大模型"
+    "desc": "ByteDance coding assistant. The global Free plan includes limited Auto usage and 5,000 completions per month."
   },
   "Cursor": {
     "title": "Cursor",
@@ -921,11 +921,11 @@
   },
   "Windsurf": {
     "title": "Windsurf",
-    "desc": "Codeium推出的AI代码编辑器，支持多种编程语言"
+    "desc": "Now Devin Desktop, with multi-file edits, terminal tasks and Tab completions."
   },
   "GitHub Copilot": {
     "title": "GitHub Copilot",
-    "desc": "GitHub推出的AI编程工具"
+    "desc": "Code completion, CLI and agents. Free includes 2,000 completions per month."
   },
   "Comate": {
     "title": "Comate",
@@ -1379,7 +1379,7 @@
     "title": "Cococlip.AI",
     "desc": "使用 AI 视频编辑器创建从文本到视频并在社交媒体上赚钱"
   },
-  "Sora": {
+  "Sora（已停服）": {
     "title": "Sora (discontinued)",
     "desc": "OpenAI video service discontinued: web and app on April 26, 2026; API on September 24, 2026"
   },
@@ -2305,11 +2305,11 @@
   },
   "DALL·E 3": {
     "title": "DALL·E 3",
-    "desc": "OpenAI旗下最新的图像生成模型"
+    "desc": "Legacy OpenAI image model. The DALL·E 3 API was retired on May 12, 2026."
   },
   "Codex": {
     "title": "Codex",
-    "desc": "OpenAI旗下AI代码生成训练模型"
+    "desc": "OpenAI coding agent for the terminal, IDE and cloud. Subscription usage is capped. API usage is billed separately."
   },
   "文心大模型": {
     "title": "Ernie LLM",

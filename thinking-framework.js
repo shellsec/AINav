@@ -25,6 +25,13 @@
 .tf-pill-prompt{background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.18);color:#a78bfa}\
 .tf-link{font-size:.78rem;color:var(--muted);white-space:nowrap}\
 .tf-link a{color:var(--accent);font-weight:600}\
+@media(max-width:48rem){\
+  #tf-root{padding:0 .75rem}\
+  .tf-bar{flex-direction:column;padding:.8rem;gap:.45rem;text-align:center}\
+  .tf-bar-title{white-space:normal;text-wrap:balance}\
+  .tf-pill-wrap{width:100%}\
+  .tf-pill,.tf-link a{display:inline-flex;align-items:center;min-height:2.5rem}\
+}\
 ';
 
   var html = '\
@@ -52,5 +59,12 @@
     document.body.insertAdjacentHTML('beforeend', html);
   } else {
     footer.insertAdjacentHTML('beforebegin', html);
+  }
+  // Resolve the links from the script directory on nested pages such as /chrome/.
+  var script = document.currentScript;
+  if (script && script.src) {
+    document.querySelectorAll('#tf-root a[href]').forEach(function (link) {
+      link.href = new URL(link.getAttribute('href'), script.src).href;
+    });
   }
 })();

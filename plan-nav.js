@@ -41,6 +41,51 @@
   var GROUP_ORDER = ["tools", "models", "plans", "landing", "method"];
 
   var activePage = script.getAttribute("data-active") || location.pathname.split("/").pop() || "";
+  var mount = document.querySelector("[data-plan-nav]") || document.querySelector(".cp-nav");
+  if (!mount) return;
+  var jump = document.createElement("select");
+  jump.className = "cp-nav-jump";
+  var strip = document.createElement("div");
+  strip.className = "cp-nav-strip";
+  mount.parentNode.insertBefore(strip, mount);
+  strip.appendChild(jump);
+  strip.appendChild(mount);
+  if (mount.tagName !== "NAV") mount.setAttribute("role", "navigation");
+
+  jump.addEventListener("change", function () {
+    var href = jump.value;
+    jump.selectedIndex = 0;
+    if (href) location.assign(href);
+  });
+
+  // Scroll only the link strip, preserving the page position and URL fragment.
+  function revealLink(link) {
+    if (!link || mount.scrollWidth <= mount.clientWidth) return;
+    var rect = link.getBoundingClientRect();
+    mount.scrollLeft += rect.left - mount.getBoundingClientRect().left +
+      (rect.width - mount.clientWidth) / 2;
+  }
+
+  function revealCurrent() {
+    revealLink(mount.querySelector("a:focus") || mount.querySelector(".is-active"));
+  }
+
+  mount.addEventListener("keydown", function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    var links = mount.querySelectorAll("a");
+    var index = Array.prototype.indexOf.call(links, event.target);
+    if (index < 0) return;
+    switch (event.key) {
+      case "ArrowLeft": index = Math.max(0, index - 1); break;
+      case "ArrowRight": index = Math.min(links.length - 1, index + 1); break;
+      case "Home": index = 0; break;
+      case "End": index = links.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    links[index].focus();
+    revealLink(links[index]);
+  });
 
   function getLang() {
     try {
@@ -57,8 +102,12 @@
 
   function renderNav(lang) {
     var useEn = lang === "en";
-    var mount = document.querySelector("[data-plan-nav]") || document.querySelector(".cp-nav");
-    if (!mount) return;
+    mount.setAttribute("aria-label", useEn ? "AINav topics" : "AINav 专题导航");
+    jump.setAttribute("aria-label", useEn ? "Go to topic" : "跳转到专题");
+    jump.options.length = 0;
+    var placeholder = new Option(useEn ? "Topics" : "专题", "", true, true);
+    placeholder.disabled = true;
+    jump.add(placeholder);
 
     var byGroup = {};
     LINKS.forEach(function (item) {
@@ -74,8 +123,11 @@
       if (parts.length) parts.push('<span class="cp-nav-sep" aria-hidden="true"></span>');
       items.forEach(function (item) {
         var text = useEn ? item.en : item.zh;
-        if (isActive(item)) {
-          parts.push('<a href="' + item.href + '" class="is-active">' + text + "</a>");
+        var active = isActive(item);
+        jump.add(new Option((active ? "✓ " : "") + text, item.href));
+        if (active) {
+          var current = item.href === activePage ? "page" : "location";
+          parts.push('<a href="' + item.href + '" class="is-active" aria-current="' + current + '">' + text + "</a>");
         } else {
           parts.push('<a href="' + item.href + '">' + text + "</a>");
         }
@@ -85,6 +137,7 @@
     mount.innerHTML = parts.join("");
     mount.classList.add("cp-nav--compact");
     mount.classList.remove("cp-nav--grouped");
+    requestAnimationFrame(revealCurrent);
   }
 
   function ensureLangButtons() {
@@ -102,19 +155,6 @@
     enBtn.textContent = "EN";
     toolbar.appendChild(zhBtn);
     toolbar.appendChild(enBtn);
-    if (!document.querySelector("style[data-plan-nav-css]")) {
-      var st = document.createElement("style");
-      st.setAttribute("data-plan-nav-css", "1");
-      st.textContent =
-        ".lang-btn{margin-left:.35rem}" +
-        ".cp-nav--compact{display:flex;flex-wrap:wrap;align-items:center;gap:.12rem .28rem;flex:1;min-width:0}" +
-        ".cp-nav-sep{flex:0 0 auto;width:1px;height:.85em;margin:0 .1rem;background:var(--border);opacity:.85}" +
-        ".cp-nav a{font-weight:600;margin-right:0;font-size:.82rem;line-height:1.35;display:inline-block;padding:.1rem .38rem;border-radius:5px;border:1px solid transparent}" +
-        ".cp-nav a.is-active{color:var(--accent2);font-weight:700}" +
-        ".cp-nav a:hover{background:rgba(88,166,255,.08);text-decoration:none}" +
-        "@media (max-width:768px){.cp-nav--compact{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cp-nav--compact::-webkit-scrollbar{display:none}.cp-nav a{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center}}";
-      document.head.appendChild(st);
-    }
     if (!document.querySelector('link[href*="site-mobile.css"]')) {
       var mob = document.createElement("link");
       mob.rel = "stylesheet";
@@ -123,9 +163,33 @@
     }
   }
 
+  function ensureNavStyles() {
+    if (!document.querySelector("style[data-plan-nav-css]")) {
+      var st = document.createElement("style");
+      st.setAttribute("data-plan-nav-css", "1");
+      st.textContent =
+        ".lang-btn{margin-left:.35rem}" +
+        ".cp-nav-strip{display:contents}.cp-nav-jump{display:none}" +
+        ".cp-nav--compact{display:flex;flex-wrap:wrap;align-items:center;gap:.12rem .28rem;flex:1;min-width:0}" +
+        ".cp-nav-sep{flex:0 0 auto;width:1px;height:.85em;margin:0 .1rem;background:var(--border);opacity:.85}" +
+        ".cp-nav a{font-weight:600;margin-right:0;font-size:.82rem;line-height:1.35;display:inline-block;padding:.1rem .38rem;border-radius:5px;border:1px solid transparent}" +
+        ".cp-nav a.is-active{color:var(--accent2,var(--accent));font-weight:700;background:rgba(88,166,255,.12);border-color:currentColor}" +
+        ".cp-nav a:focus-visible,.cp-nav-jump:focus-visible{outline:2px solid currentColor;outline-offset:-3px}" +
+        ".cp-nav a:hover{background:rgba(88,166,255,.08);text-decoration:none}" +
+        "@media (max-width:768px){" +
+        ".cp-nav-strip{display:flex;align-items:center;gap:.35rem;width:100%;min-width:0}" +
+        ".cp-nav-jump{display:block;flex:none;width:4.8rem;min-height:40px;padding:0 .35rem;border:1px solid var(--border,var(--line));border-radius:6px;background-color:var(--card);color:var(--text);font:inherit;font-size:.88rem}" +
+        ".cp-nav.cp-nav--compact{margin:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}" +
+        ".cp-nav--compact::-webkit-scrollbar{display:none}.cp-nav a{flex:0 0 auto;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}}";
+      document.head.appendChild(st);
+    }
+  }
+
   function syncLangButtons(lang) {
     document.querySelectorAll(".lang-btn").forEach(function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-lang-set") === lang);
+      var selected = b.getAttribute("data-lang-set") === lang;
+      b.classList.toggle("is-active", selected);
+      b.setAttribute("aria-pressed", String(selected));
     });
   }
 
@@ -133,12 +197,51 @@
     try {
       localStorage.setItem("ainav-lang", lang);
     } catch (e) {}
-    renderNav(lang);
-    syncLangButtons(lang);
     document.dispatchEvent(new CustomEvent("ainav-lang-change", { detail: { lang: lang } }));
   }
 
+  function enhanceFaq() {
+    var questions = document.querySelectorAll(".cp-faq-item > div.cp-faq-q");
+    if (!questions.length) return;
+    var style = document.createElement("style");
+    style.textContent =
+      ".cp-faq-q:focus-visible{outline:2px solid currentColor;outline-offset:-3px}" +
+      ".cp-faq-item.is-open .cp-faq-a{max-height:none;overflow-wrap:anywhere}";
+    document.head.appendChild(style);
+
+    questions.forEach(function (question, index) {
+      var item = question.parentElement;
+      var answer = question.nextElementSibling;
+      if (!answer || !answer.classList.contains("cp-faq-a")) return;
+      if (!answer.id) answer.id = "cp-faq-answer-" + (index + 1);
+      question.tabIndex = 0;
+      question.setAttribute("role", "button");
+      question.setAttribute("aria-controls", answer.id);
+      var arrow = question.querySelector(".cp-faq-arrow");
+      if (arrow) arrow.setAttribute("aria-hidden", "true");
+      question.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) question.click();
+      });
+
+      // Page-specific click handlers also close siblings in single-open accordions.
+      function sync() {
+        var open = item.classList.contains("is-open");
+        question.setAttribute("aria-expanded", String(open));
+        answer.hidden = !open;
+      }
+      sync();
+      new MutationObserver(sync).observe(item, { attributeFilter: ["class"] });
+    });
+  }
+
+  enhanceFaq();
+  ensureNavStyles();
   renderNav(getLang());
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(revealCurrent).observe(mount);
+  }
   if (script.getAttribute("data-lang") !== "false") {
     ensureLangButtons();
     syncLangButtons(getLang());
@@ -150,6 +253,9 @@
   }
 
   document.addEventListener("ainav-lang-change", function (e) {
-    if (e.detail && e.detail.lang) renderNav(e.detail.lang);
+    if (e.detail && e.detail.lang) {
+      renderNav(e.detail.lang);
+      syncLangButtons(e.detail.lang);
+    }
   });
 })();

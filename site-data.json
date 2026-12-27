@@ -2037,7 +2037,7 @@
         {
           "key": "Trae",
           "title": "Trae",
-          "subtitle": "字节跳动旗下的免费IDE，基于Clade大模型",
+          "subtitle": "字节跳动 AI 编程工具，国际版 Free 含限量 Auto 和每月 5,000 次补全，付费档可选模型",
           "avatar": "icon/Trae.png",
           "link": "https://www.trae.ai/",
           "path": ""
@@ -2062,15 +2062,15 @@
         {
           "key": "Windsurf",
           "title": "Windsurf",
-          "subtitle": "Codeium推出的AI代码编辑器，支持多种编程语言",
+          "subtitle": "现名 Devin Desktop，支持多文件编辑、终端任务和 Tab 补全",
           "avatar": "icon/Windsurf.png",
-          "link": "https://codeium.com/windsurf",
+          "link": "https://devin.ai/desktop",
           "path": ""
         },
         {
           "key": "GitHub Copilot",
           "title": "GitHub Copilot",
-          "subtitle": "GitHub推出的AI编程工具",
+          "subtitle": "代码补全、CLI 与 Agent，Free 每月含 2,000 次补全",
           "avatar": "icon/GitHub Copilot.png",
           "link": "https://github.com/copilot",
           "path": "/code/detail/github_copilot"
@@ -5096,17 +5096,17 @@
         {
           "key": "DALL·E 3",
           "title": "DALL·E 3",
-          "subtitle": "OpenAI旗下最新的图像生成模型",
+          "subtitle": "OpenAI 历史图像模型，DALL·E 3 API 已于 2026-05-12 下线",
           "avatar": "icon/DALL·E 3.png",
-          "link": "https://chatgpt.com/",
+          "link": "https://developers.openai.com/api/docs/changelog",
           "path": ""
         },
         {
           "key": "Codex",
           "title": "Codex",
-          "subtitle": "OpenAI旗下AI代码生成训练模型",
+          "subtitle": "OpenAI 编程助手，支持终端、IDE 和云端任务，订阅含额度，API 单独计费",
           "avatar": "icon/Codex.png",
-          "link": "https://chatgpt.com/",
+          "link": "https://openai.com/codex/",
           "path": ""
         },
         {
@@ -8382,22 +8382,6 @@
           "path": ""
         },
         {
-          "key": "ext-GEO--AEO--AI-搜索优化-4",
-          "title": "Profound",
-          "subtitle": "AI 搜索优化平台，追踪品牌在 ChatGPT/Perplexity 中的表现",
-          "avatar": "",
-          "link": "https://www.getprofound.ai/",
-          "path": ""
-        },
-        {
-          "key": "ext-GEO--AEO--AI-搜索优化-5",
-          "title": "Peec AI",
-          "subtitle": "监控品牌在 AI 搜索引擎中的出现频率与排名",
-          "avatar": "",
-          "link": "https://www.peec.ai/",
-          "path": ""
-        },
-        {
           "key": "ext-GEO--AEO--AI-搜索优化-6",
           "title": "Ahrefs AI Search",
           "subtitle": "Ahrefs 推出的 AI 搜索可见度分析与 GEO 策略",
@@ -9246,15 +9230,6 @@
           "subtitle": "国产多模态视频生成，文/图/参考视频驱动",
           "avatar": "",
           "link": "https://hailuoai.com/video",
-          "path": "",
-          "added": ""
-        },
-        {
-          "key": "ext-AI-视频生成--动效与数字人-1",
-          "title": "Sora（已停服）",
-          "subtitle": "OpenAI 视频生成服务；网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服",
-          "avatar": "",
-          "link": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
           "path": "",
           "added": ""
         }
@@ -11121,7 +11096,7 @@
     },
     "Trae": {
       "title": "Trae",
-      "subtitle": "字节跳动旗下的免费IDE，基于Clade大模型",
+      "subtitle": "字节跳动 AI 编程工具，国际版 Free 含限量 Auto 和每月 5,000 次补全，付费档可选模型",
       "avatar": "icon/Trae.png",
       "link": "https://www.trae.ai/",
       "path": ""
@@ -11143,14 +11118,14 @@
     },
     "Windsurf": {
       "title": "Windsurf",
-      "subtitle": "Codeium推出的AI代码编辑器，支持多种编程语言",
+      "subtitle": "现名 Devin Desktop，支持多文件编辑、终端任务和 Tab 补全",
       "avatar": "icon/Windsurf.png",
-      "link": "https://codeium.com/windsurf",
+      "link": "https://devin.ai/desktop",
       "path": ""
     },
     "GitHub Copilot": {
       "title": "GitHub Copilot",
-      "subtitle": "GitHub推出的AI编程工具",
+      "subtitle": "代码补全、CLI 与 Agent，Free 每月含 2,000 次补全",
       "avatar": "icon/GitHub Copilot.png",
       "link": "https://github.com/copilot",
       "path": "/code/detail/github_copilot"
@@ -13488,16 +13463,16 @@
     },
     "DALL·E 3": {
       "title": "DALL·E 3",
-      "subtitle": "OpenAI旗下最新的图像生成模型",
+      "subtitle": "OpenAI 历史图像模型，DALL·E 3 API 已于 2026-05-12 下线",
       "avatar": "icon/DALL·E 3.png",
-      "link": "https://chatgpt.com/",
+      "link": "https://developers.openai.com/api/docs/changelog",
       "path": ""
     },
     "Codex": {
       "title": "Codex",
-      "subtitle": "OpenAI旗下AI代码生成训练模型",
+      "subtitle": "OpenAI 编程助手，支持终端、IDE 和云端任务，订阅含额度，API 单独计费",
       "avatar": "icon/Codex.png",
-      "link": "https://chatgpt.com/",
+      "link": "https://openai.com/codex/",
       "path": ""
     },
     "文心大模型": {
@@ -13894,5 +13869,5 @@
     }
   },
   "builtFrom": "local",
-  "generatedAt": "2026-11-26T13:26:02.877Z"
+  "generatedAt": "2026-12-27T08:28:37.420Z"
 }

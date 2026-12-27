@@ -73,9 +73,29 @@
     .badge-rec { background: rgba(88,166,255,0.15); color: var(--accent); border: 1px solid rgba(88,166,255,0.3); }
     .badge-overseas { background: rgba(167,139,250,0.15); color: var(--overseas); border: 1px solid rgba(167,139,250,0.3); }
 
-    /* ---- Platform cards ---- */
-    .cp-platforms { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
-    @media (min-width: 52rem) { .cp-platforms { grid-template-columns: 1fr 1fr; } }
+    /* ---- Platform cards and comparison controls ---- */
+    .cp-filter:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .85rem; margin-top: .8rem; }
+    .cp-filter label { font-weight: 600; }
+    .cp-filter input, .cp-filter button { font: inherit; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); padding: .5rem .65rem; min-height: 2.5rem; }
+    .cp-filter input { flex: 1; min-width: 0; color: var(--text); }
+    .cp-filter input::placeholder, .cp-filter output { color: var(--muted); }
+    .cp-filter button { cursor: pointer; color: var(--accent); }
+    .cp-filter button:disabled { cursor: default; color: var(--muted); }
+    .cp-filter :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cp-wrap > [id] { scroll-margin-top: 9rem; }
+    @media (min-width: 76rem) { .cp-wrap > [id] { scroll-margin-top: 7rem; } }
+    .cp-platforms, .cp-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    @media (min-width: 52rem) { .cp-platforms, .cp-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 51.99rem) {
+      .cp-section-hd { flex-wrap: wrap; }
+      .cp-section-hd .cp-sponsor { flex-basis: 100%; }
+      .cp-filter label, .cp-filter output { flex-basis: 100%; }
+      .cp-filter input, .cp-filter button { min-height: 44px; }
+      .cp-filter output { font-size: .8rem; }
+    }
+    .cp-platform-body, .cp-value-rank-body, .cp-trend-card-body, .cp-rank-body { overflow-x: auto; }
+    .cp-rank-body .cp-table { min-width: 0; }
+    .cp-rank-body .cp-table .plan-name { white-space: normal; overflow-wrap: anywhere; }
 
     .cp-platform { border: 1px solid var(--border); border-radius: 10px; background: var(--card); overflow: hidden; }
     .cp-platform.overseas { border-color: rgba(167,139,250,0.3); }
@@ -150,7 +170,7 @@
     .cp-notice-body code { font-size: 0.78rem; padding: 0.1rem 0.35rem; border-radius: 4px; background: rgba(210,153,34,0.1); border: 1px solid rgba(210,153,34,0.2); color: var(--warn); font-family: inherit; }
 
     /* ---- FAQ accordion ---- */
-    .cp-faq { margin-top: 2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); overflow: hidden; }
+    .cp-faq { margin-top: 2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); overflow: clip; }
     .cp-faq-head { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 1rem; }
     .cp-faq-item { border-bottom: 1px solid var(--border); }
     .cp-faq-item:last-child { border-bottom: none; }
@@ -163,7 +183,7 @@
     .cp-faq-a strong { color: var(--text); }
 
     /* ---- Value rank ---- */
-    .cp-value-rank { margin-top: 2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); overflow: hidden; }
+    .cp-value-rank { margin-top: 2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); overflow: clip; }
     .cp-value-rank-head { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 1rem; }
     .cp-value-rank-body { padding: 0.75rem 1rem; }
     .cp-value-rank .cp-table .val-high { color: var(--accent2); font-weight: 700; }
@@ -177,20 +197,16 @@
     .cp-tips li { margin-bottom: 0.3rem; }
     .cp-tips strong { color: var(--warn); }
 
-    /* ---- Countdown ---- */
+    /* ---- Restock schedule ---- */
     .cp-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.5rem; }
     .cp-title-row h1 { margin: 0; }
     .cp-countdown-box { display: inline-flex; flex-direction: column; gap: 0.25rem; padding: 0.45rem 0.85rem; border-radius: 8px; background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.25); font-size: 0.82rem; }
-    .cd-row { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+    .cd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
     .cd-row .cd-label { color: var(--hot); font-weight: 700; font-size: 0.72rem; }
     .cd-row .cd-name { color: var(--text); font-weight: 600; font-size: 0.78rem; }
-    .cd-row .cd-time { color: var(--hot); font-weight: 700; font-size: 0.92rem; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
     .cd-row .cd-clock { color: var(--warn); font-size: 0.72rem; font-weight: 600; }
     .cd-row a { color: var(--accent); font-size: 0.7rem; font-weight: 600; padding: 0.1rem 0.35rem; border-radius: 4px; background: rgba(88,166,255,0.1); border: 1px solid rgba(88,166,255,0.25); }
     .cd-row a:hover { text-decoration: none; background: rgba(88,166,255,0.2); }
-    .cd-row-next { opacity: 0.7; }
-    .cd-row-next .cd-label { color: var(--warn); }
-    .cd-row-next .cd-time { color: var(--warn); font-size: 0.78rem; }
     .cp-rush-time { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(210,153,34,0.12); border: 1px solid rgba(210,153,34,0.25); font-size: 0.72rem; color: var(--warn); font-weight: 600; }
 
     /* ---- Footer ---- */
@@ -227,24 +243,20 @@
   <div class="cp-wrap">
     <div style="margin-bottom:1rem;padding:.55rem .85rem;border-radius:8px;border:1px solid var(--border);background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .6rem;font-size:.84rem;line-height:1.5;">
       <span style="color:var(--muted)"><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-inline-end:1rem"><strong style="color:var(--accent2)">自营</strong> <span style="color:var(--text)">Token2ROI · AI 代充</span> <a href="https://token2roi.com/" target="_blank" rel="noopener noreferrer">查看代充</a></span><strong style="color:var(--accent2)">合作推广 · OfoxAI API</strong> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">GPT / Claude / Gemini</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">100+ 模型</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">文本 / 图像 / 视频</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">支持缓存</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">不留存对话</span> <span style="color:var(--muted)">·</span> <span style="color:var(--accent2);font-weight:600">首充赠 $3</span> <a href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer sponsored" style="display:inline-flex;align-items:center;font-size:.78rem;font-weight:600;color:var(--accent2);padding:.2rem .55rem;border-radius:5px;border:1px solid rgba(63,185,80,.4);background:rgba(63,185,80,.1);text-decoration:none;white-space:nowrap;">立即注册</a>
+      </span>
     </div>
-        <div class="cp-title-row">
+    <div class="cp-title-row">
       <h1 data-i18n="title">💰 AI Coding Plan 横评</h1>
       <div class="cp-countdown-box" id="countdownBox">
         <div class="cd-row">
-          <span class="cd-label">⏰ 抢购中</span>
-          <span class="cd-name" id="cdName">阿里云 Pro</span>
-          <span class="cd-clock" id="cdClock">每日 9:30</span>
-          <span class="cd-time" id="cdTime">--:--:--</span>
-          <a id="cdLink" href="https://www.aliyun.com/benefit/scene/codingplan" target="_blank" rel="noopener noreferrer">去抢</a>
-        </div>
-        <div class="cd-row cd-row-next">
-          <span class="cd-label">⏰ 下一场</span>
-          <span class="cd-name" id="cdNext">—</span>
+          <span class="cd-label" data-i18n="cdLabel">⏰ 补货时间</span>
+          <span class="cd-name" data-i18n="cdName">阿里云 Pro</span>
+          <span class="cd-clock" data-i18n="cdClock">每日 9:30</span>
+          <a data-i18n="cdGo" href="https://www.aliyun.com/benefit/scene/codingplan" target="_blank" rel="noopener noreferrer">查看库存</a>
         </div>
       </div>
     </div>
-    <p class="cp-updated-line"><span class="cp-updated">最后更新：2026-09-23</span> · <a href="token-optimization.html">Token 优化指南</a> · <a href="thinking-framework.html">AI第一思考</a></p>
+    <p class="cp-updated-line"><span class="cp-updated">最后更新：2026-12-27</span> · <a href="token-optimization.html">Token 优化指南</a> · <a href="thinking-framework.html">AI第一思考</a></p>
     <p class="cp-subtitle" data-i18n="subtitle">国内 AI 厂商 Coding Plan 套餐横评：价格、模型、额度、兼容性一站式对比，帮你选对 Coding Plan。</p>
 
 
@@ -257,16 +269,28 @@
       <div class="cp-legend-item"><span class="cp-badge badge-overseas">海外</span> 需科学上网</div>
     </div>
 
-    <nav class="page-toc" aria-label="本页目录">
-      <div class="page-toc-hd">📑 本页目录</div>
+    <nav class="page-toc" aria-labelledby="plan-toc-title">
+      <div class="page-toc-hd" id="plan-toc-title" data-i18n="toc">📑 本页目录</div>
       <ul class="page-toc-list">
-        <li><a href="#domestic">国内 Coding Plan</a></li>
-        <li><a href="#overseas">海外 Coding Plan</a></li>
-        </ul>
+        <li><a href="#domestic" data-i18n="sectionDomestic">国内 Coding Plan</a></li>
+        <li><a href="#overseas" data-i18n="sectionOverseas">海外 Coding Plan</a></li>
+        <li><a href="#compatibility" data-i18n="tocMatrix">兼容矩阵</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#value" data-i18n="tocValue">性价比排名</a></li>
+        <li><a href="#trends" data-i18n="tocTrends">价格趋势</a></li>
+        <li><a href="#scenarios" data-i18n="tocScenarios">场景推荐</a></li>
+      </ul>
+      <div class="cp-filter" role="search" hidden>
+        <label for="plan-search" data-i18n="filterLabel">筛选平台</label>
+        <input type="search" id="plan-search" maxlength="100" autocomplete="off" aria-controls="domestic overseas">
+        <button type="button" id="plan-reset" data-i18n="filterReset">重置</button>
+        <output for="plan-search" id="plan-count" aria-live="polite"></output>
+      </div>
     </nav>
 
     <!-- ==================== 国内 Coding Plan ==================== -->
-    <div class="cp-section-hd" id="domestic"><span class="cp-flag">🇨🇳</span> 国内 Coding Plan</div>
+    <section id="domestic">
+    <h2 class="cp-section-hd"><span class="cp-flag">🇨🇳</span> <span data-i18n="sectionDomestic">国内 Coding Plan</span></h2>
     <p style="font-size:.78rem;color:var(--muted);margin:0 0 .85rem;line-height:1.6">刊例价核对截至 <strong>2026-08-20</strong>。首购/秒杀/抢购活动变动快，下单前以各官网实时页为准。智谱 Coding Plan 已切 GLM-5.3 并改积分制。</p>
 
     <div class="cp-platforms">
@@ -688,9 +712,11 @@
       </div>
 
     </div><!-- /cp-platforms (国内) -->
+    </section>
 
     <!-- ==================== 海外 Coding Plan ==================== -->
-    <div class="cp-section-hd overseas-hd" id="overseas"><span class="cp-flag">🌍</span> 海外 Coding Plan <a class="cp-sponsor" href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer"><span class="sp-tag">赞助</span> GPT / Claude / Gemini · OfoxAI 一个 API Key 直连 100+ 模型，OpenAI 兼容格式 →</a></div>
+    <section id="overseas">
+    <h2 class="cp-section-hd overseas-hd"><span class="cp-flag">🌍</span> <span data-i18n="sectionOverseas">海外 Coding Plan</span> <a class="cp-sponsor" href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer"><span class="sp-tag">赞助</span> GPT / Claude / Gemini · OfoxAI 一个 API Key 直连 100+ 模型，OpenAI 兼容格式 →</a></h2>
 
     <div class="cp-platforms">
 
@@ -741,7 +767,7 @@
       <!-- GitHub Copilot -->
       <div class="cp-platform overseas">
         <div class="cp-platform-head">
-          <span class="cp-platform-name"><a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">GitHub Copilot</a></span>
+          <span class="cp-platform-name"><a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer">GitHub Copilot</a></span>
           <span class="cp-badge badge-overseas">海外</span>
         </div>
         <div class="cp-platform-body">
@@ -751,20 +777,26 @@
               <tr>
                 <td class="plan-name">Free</td>
                 <td class="plan-price">$0</td>
-                <td class="plan-models">有限补全与 Agent试用</td>
-                <td class="plan-limit"></td>
+                <td class="plan-models">每月 2,000 次补全，CLI 与 Agent 有限额</td>
+                <td class="plan-limit">含 Haiku 4.5、GPT-5 mini 等</td>
               </tr>
               <tr>
                 <td class="plan-name">Pro <span class="cp-badge badge-rec">推荐</span></td>
                 <td class="plan-price">$10/月</td>
-                <td class="plan-models">无限补全 + Chat + 代码Agent</td>
-                <td class="plan-limit">个人版</td>
+                <td class="plan-models">无限补全、下一处编辑建议、云端 Agent 与代码审查</td>
+                <td class="plan-limit">月度总额度 $15</td>
               </tr>
               <tr>
                 <td class="plan-name">Pro+</td>
                 <td class="plan-price">$39/月</td>
-                <td class="plan-models">Copilot Workspace + Agent模式 + 优先队列</td>
-                <td class="plan-limit"></td>
+                <td class="plan-models">更多高阶模型，含 Opus、审计日志</td>
+                <td class="plan-limit">月度总额度 $70</td>
+              </tr>
+              <tr>
+                <td class="plan-name">Max</td>
+                <td class="plan-price">$100/月</td>
+                <td class="plan-models">高频 Agent 任务，新模型和功能优先体验</td>
+                <td class="plan-limit">月度总额度 $200</td>
               </tr>
               <tr>
                 <td class="plan-name">Business</td>
@@ -801,7 +833,7 @@
               <tr>
                 <td class="plan-name">ChatGPT Pro 100</td>
                 <td class="plan-price">$100/月</td>
-                <td class="plan-limit">Pro 入门档额度</td>
+                <td class="plan-limit">ChatGPT 与 Codex 共用周额度</td>
               </tr>
               <tr>
                 <td class="plan-name">ChatGPT Pro 200</td>
@@ -820,14 +852,14 @@
               </tr>
             </tbody>
           </table>
-          <p>符合条件的 Pro 用户可按档位领取每账期 $100 / $200 / $500 的<a href="https://developers.openai.com/api/docs/guides/chatgpt-api-credits" target="_blank" rel="noopener noreferrer">API 赠送额度</a>，需绑定 API 组织。Work 与 Codex 提供 GPT-6.2 Astra / Sol 预览。Codex 订阅额度和重置时间可在 ChatGPT 的「设置 → 用量」中查看。<a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer">官方 Pro 档位</a> · <a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex" target="_blank" rel="noopener noreferrer">官方用量说明</a></p>
+          <p>符合条件的 Pro 用户可按档位领取每账期 $100 / $200 / $500 的<a href="https://developers.openai.com/api/docs/guides/chatgpt-api-credits" target="_blank" rel="noopener noreferrer">API 赠送额度</a>，需绑定 API 组织。Free 和 Go 也含限量 Codex 用量，不含云端任务。Pro 的 ChatGPT 与 Codex 共用周额度。Codex 订阅额度和重置时间可在 ChatGPT 的「设置 → 用量」中查看。<a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer">官方 Pro 档位</a> · <a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex" target="_blank" rel="noopener noreferrer">官方用量说明</a></p>
         </div>
       </div>
 
       <!-- Windsurf -->
       <div class="cp-platform overseas">
         <div class="cp-platform-head">
-          <span class="cp-platform-name"><a href="https://codeium.com/windsurf" target="_blank" rel="noopener noreferrer">Windsurf (Codeium)</a></span>
+          <span class="cp-platform-name"><a href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer">Devin Desktop（原 Windsurf）</a></span>
           <span class="cp-badge badge-overseas">海外</span>
         </div>
         <div class="cp-platform-body">
@@ -837,20 +869,20 @@
               <tr>
                 <td class="plan-name">Free</td>
                 <td class="plan-price">$0</td>
-                <td class="plan-models">有限 Cascade</td>
-                <td class="plan-limit"></td>
+                <td class="plan-models">限量 Agent，行内编辑和 Tab 补全不限次</td>
+                <td class="plan-limit">可选模型有限</td>
               </tr>
               <tr>
                 <td class="plan-name">Pro <span class="cp-badge badge-rec">推荐</span></td>
-                <td class="plan-price">$15/月</td>
-                <td class="plan-models">无限补全 + Cascade Agent</td>
-                <td class="plan-limit">高额度 Cascade（以官网 credits 为准）</td>
+                <td class="plan-price">$20/月</td>
+                <td class="plan-models">更多模型和 Agent 额度，支持云端任务</td>
+                <td class="plan-limit">按日和周刷新</td>
               </tr>
               <tr>
-                <td class="plan-name">Ultimate</td>
-                <td class="plan-price">$60/月</td>
-                <td class="plan-models">高额度 Cascade + 优先队列</td>
-                <td class="plan-limit">重度用户</td>
+                <td class="plan-name">Max</td>
+                <td class="plan-price">$200/月</td>
+                <td class="plan-models">高频编程和长任务，更高并发与用量</td>
+                <td class="plan-limit">按周刷新，超额可按 API 价格购买用量</td>
               </tr>
             </tbody>
           </table>
@@ -890,10 +922,11 @@
         </div>
       </div>
 
-    </div><!-- /cp-platforms (国内) -->
+    </div><!-- /cp-platforms (海外) -->
+    </section>
 
     <!-- ==================== 兼容矩阵 ==================== -->
-    <div class="cp-matrix-section">
+    <div class="cp-matrix-section" id="compatibility">
       <h2>📊 编程工具 × Coding Plan 兼容矩阵</h2>
       <div class="cp-matrix-wrap">
         <table class="cp-matrix">
@@ -938,11 +971,11 @@
 
     <!-- ==================== 兼容性排名 ==================== -->
     <div class="cp-matrix-section" style="margin-top:1rem;">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+      <div class="cp-columns">
         <!-- 排名表 -->
         <div style="border:1px solid var(--border);border-radius:10px;background:var(--card);overflow:hidden;">
           <div style="padding:0.55rem 1rem;border-bottom:1px solid var(--border);font-weight:700;font-size:0.88rem;">📊 套餐兼容性排名</div>
-          <div style="padding:0.75rem 1rem;">
+          <div class="cp-rank-body" style="padding:0.75rem 1rem;">
             <table class="cp-table" style="font-size:0.78rem;">
               <thead><tr><th>平台</th><th>兼容工具数</th><th>覆盖率</th></tr></thead>
               <tbody>
@@ -962,7 +995,7 @@
         <!-- 排名表 -->
         <div style="border:1px solid var(--border);border-radius:10px;background:var(--card);overflow:hidden;">
           <div style="padding:0.55rem 1rem;border-bottom:1px solid var(--border);font-weight:700;font-size:0.88rem;">📊 工具兼容性排名</div>
-          <div style="padding:0.75rem 1rem;">
+          <div class="cp-rank-body" style="padding:0.75rem 1rem;">
             <table class="cp-table" style="font-size:0.78rem;">
               <thead><tr><th>工具</th><th>兼容套餐数</th><th>覆盖率</th></tr></thead>
               <tbody>
@@ -999,7 +1032,7 @@
     </div>
 
     <!-- ==================== FAQ ==================== -->
-    <div class="cp-faq">
+    <div class="cp-faq" id="faq">
       <div class="cp-faq-head">❓ 常见问题 FAQ</div>
 
       <div class="cp-faq-item is-open">
@@ -1034,7 +1067,7 @@
     </div>
 
     <!-- ==================== 性价比排名 ==================== -->
-    <div class="cp-value-rank">
+    <div class="cp-value-rank" id="value">
       <div class="cp-value-rank-head">💎 性价比排名 · 谁最划算</div>
       <div class="cp-value-rank-body">
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.6rem;">按估算 Token 总量与月价计算 · ★ = 估算性价比指数（仅供参考，各平台计量口径不同）</div>
@@ -1118,18 +1151,18 @@
               <td class="plan-name">GitHub Copilot</td>
               <td>Pro</td>
               <td class="plan-price">$10</td>
-              <td>~3,000</td>
-              <td class="val-low">~43</td>
-              <td><div style="background:var(--border);border-radius:4px;height:0.7rem;overflow:hidden;width:5rem;display:inline-block;vertical-align:middle;"><div style="width:3%;height:100%;border-radius:4px;background:linear-gradient(90deg,#8b9cb3,#6e7681);"></div></div></td>
+              <td>月度总额度 $15</td>
+              <td class="val-low">按用量</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>10</td>
               <td class="plan-name">Cursor</td>
-              <td>Pro</td>
-              <td class="plan-price">$20</td>
-              <td>Agent 用量池（$20 档）</td>
-              <td class="val-low">~25</td>
-              <td><div style="background:var(--border);border-radius:4px;height:0.7rem;overflow:hidden;width:5rem;display:inline-block;vertical-align:middle;"><div style="width:2%;height:100%;border-radius:4px;background:linear-gradient(90deg,#8b9cb3,#6e7681);"></div></div></td>
+              <td>Premium</td>
+              <td class="plan-price">$30</td>
+              <td>自有模型周额度，第三方另计</td>
+              <td class="val-low">按用量</td>
+              <td>—</td>
             </tr>
           </tbody>
         </table>
@@ -1138,7 +1171,7 @@
     </div>
 
     <!-- ==================== Token 价格趋势 ==================== -->
-    <div class="cp-trend-section">
+    <div class="cp-trend-section" id="trends">
       <h2>📉 Token 价格趋势：3 年降 1000 倍 </h2>
       <p class="cp-trend-sub">自 GPT-4 发布以来，主流模型 Token 单价持续断崖式下降；国内 AI 厂商跟进更快，Coding Plan 性价比逐年提升。</p>
 
@@ -1242,7 +1275,7 @@
       <div style="margin-top:1.5rem;border:1px solid var(--border);border-radius:10px;background:var(--card);overflow:hidden;">
         <div style="padding:0.65rem 1rem;border-bottom:1px solid var(--border);font-weight:700;font-size:0.95rem;">🌍 海外 vs 国内：定价逻辑为何不同？</div>
         <div style="padding:1rem;">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+          <div class="cp-columns">
             <div style="padding:0.8rem;border-radius:8px;border:1px solid rgba(167,139,250,0.2);background:rgba(167,139,250,0.04);">
               <div style="font-weight:700;font-size:0.88rem;color:var(--overseas);margin-bottom:0.5rem;">海外：按能力分档溢价</div>
               <div style="font-size:0.82rem;line-height:1.8;">
@@ -1305,7 +1338,7 @@
               <div>
                 <div style="font-weight:700;color:var(--accent2);margin-bottom:0.3rem;">③ 用户侧 · 怎么选最划算？</div>
                 <div style="padding-left:0.6rem;">
-                  <div>· <strong>轻度用户</strong>：DeepSeek Free + Windsurf Free = ¥0 起步</div>
+                  <div>· <strong>轻度用户</strong>：DeepSeek Free + Devin Desktop Free = ¥0 起步</div>
                   <div>· <strong>日常编码</strong>：智谱 GLM Pro ¥149 或火山 Lite ¥40 性价比最高</div>
                   <div>· <strong>重度 Agent</strong>：GLM Max / Claude Max / Ultra，按各档周额度及账户验证状态选择</div>
                   <div>· <strong>长期策略</strong>：Token 降价趋势下，<strong style="color:var(--hot)">刚需就上</strong>；关注季付/年付与限量补货，不必囤积余额</div>
@@ -1319,12 +1352,12 @@
 
     <!-- ==================== 场景推荐 ==================== -->
     <!-- ==================== 场景推荐 ==================== -->
-    <div class="cp-tips" style="padding:0;">
+    <div class="cp-tips" id="scenarios" style="padding:0;">
       <div style="padding:0.75rem 1rem;border-bottom:1px solid var(--border);">
         <h2 style="margin:0;">🎯 场景推荐 · 按需求选 Coding Plan</h2>
       </div>
       <div style="padding:0.75rem 1rem;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="cp-columns">
           <div style="padding:0.75rem;border-radius:8px;border:1px solid rgba(63,185,80,0.25);background:rgba(63,185,80,0.04);">
             <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.5rem;">💚 个人开发 / 学生</div>
             <div style="font-size:0.8rem;line-height:1.7;">
@@ -1345,14 +1378,14 @@
             <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.5rem;">🏢 团队 / 企业</div>
             <div style="font-size:0.8rem;line-height:1.7;">
               <div>🇨🇳 <strong>国内</strong> <a href="https://www.volcengine.com/activity/codingplan" target="_blank" rel="noopener noreferrer">火山方舟Pro</a> ¥200/月 · 含ArkClaw等Agent</div>
-              <div>🌍 <strong>海外</strong> <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">Copilot Business</a> $19/人/月 · 团队管理+审计</div>
+              <div>🌍 <strong>海外</strong> <a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer">Copilot Business</a> $19/人/月 · 团队管理+审计</div>
             </div>
           </div>
           <div style="padding:0.75rem;border-radius:8px;border:1px solid rgba(210,153,34,0.25);background:rgba(210,153,34,0.04);">
             <div style="font-weight:700;font-size:0.88rem;margin-bottom:0.5rem;">🆓 白嫖 / 试水</div>
             <div style="font-size:0.8rem;line-height:1.7;">
               <div>🥇 <strong>零成本</strong> <a href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek Free</a> ¥0 · 开源模型全家桶</div>
-              <div>🆓 <strong>组合</strong> DeepSeek + <a href="https://codeium.com/windsurf" target="_blank" rel="noopener noreferrer">Windsurf Free</a> = ¥0 完整AI编程</div>
+              <div>🆓 <strong>组合</strong> DeepSeek + <a href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer">Devin Desktop Free</a> = ¥0 体验限量 Agent</div>
             </div>
           </div>
           <div style="padding:0.75rem;border-radius:8px;border:1px solid rgba(167,139,250,0.25);background:rgba(167,139,250,0.04);">
@@ -1424,7 +1457,10 @@
           navHome: '← AINav 首页', navCoding: '编程套餐横评', navAgent: 'Agent横评',
           navVideo: '视频套餐横评', navImage: '图像套餐横评', navEncyclopedia: 'AI百科',
           themeSystem: '跟随系统', themeLight: '浅色', themeDark: '深色',
-          cdLabel: '⏰ 抢购中', cdNext: '⏭ 下一场', cdGo: '去抢',
+          cdLabel: '⏰ 补货时间', cdName: '阿里云 Pro', cdClock: '每日 9:30', cdGo: '查看库存',
+          toc: '📑 本页目录', tocMatrix: '兼容矩阵', tocValue: '性价比排名', tocTrends: '价格趋势', tocScenarios: '场景推荐',
+          filterLabel: '筛选平台或套餐', filterHint: '例如 Codex，Cursor', filterReset: '重置',
+          filterUnit: '个平台', filterEmpty: '未找到平台，请更换关键词或重置',
           legendRush: '⏰ 抢购', legendRushDesc: '限时/秒杀',
           legendHot: '🔥 性价比', legendHotDesc: '高性价比',
           legendNew: '🆕 新品', legendNewDesc: '新品/改版',
@@ -1437,6 +1473,8 @@
           sectionRec: '🎯 场景推荐 · 按需求选 Coding Plan',
           thPlan: '套餐', thPrice: '月价', thModel: '核心模型', thUsage: '用量参考', thNote: '备注',
           thUsage5h: '用量/5h', thUsage2: '用量', thDesc: '说明',
+          thCost: '价格', thCodex: 'Codex 用量与计费', thType: '类型', thBilling: '计费说明', thAgent: 'Agent 参考',
+          thTokens: 'Tokens/月', thCredits: 'Credits/月',
           footer: '数据来源各平台官网 · 价格以官网为准',
           footerHome: '← 返回 AINav 首页',
           promoHtml: '<span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-inline-end:1rem"><strong style="color:var(--accent2)">自营</strong> <span style="color:var(--text)">Token2ROI · AI 代充</span> <a href="https://token2roi.com/" target="_blank" rel="noopener noreferrer">查看代充</a></span><strong style="color:var(--accent2)">合作推广 · OfoxAI API</strong> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">GPT / Claude / Gemini</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">100+ 模型</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">文本 / 图像 / 视频</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">支持缓存</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">不留存对话</span> <span style="color:var(--muted)">·</span> <span style="color:var(--accent2);font-weight:600">首充赠 $3</span> <a href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer sponsored" style="display:inline-flex;align-items:center;font-size:.78rem;font-weight:600;color:var(--accent2);padding:.2rem .55rem;border-radius:5px;border:1px solid rgba(63,185,80,.4);background:rgba(63,185,80,.1);text-decoration:none;white-space:nowrap;">立即注册</a>',
@@ -1450,7 +1488,10 @@
           navHome: '← AINav Home', navCoding: 'Coding Plans', navAgent: 'Agents',
           navVideo: 'Video Plans', navImage: 'Image Plans', navEncyclopedia: 'AI Encyclopedia',
           themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',
-          cdLabel: '⚡ Flash Sale:', cdNext: '⏭ Next Sale:', cdGo: 'Grab →',
+          cdLabel: '⏰ Restock', cdName: 'Alibaba Cloud Pro', cdClock: 'Daily at 09:30 (UTC+8)', cdGo: 'Check stock',
+          toc: '📑 Contents', tocMatrix: 'Compatibility', tocValue: 'Value ranking', tocTrends: 'Price trends', tocScenarios: 'By use case',
+          filterLabel: 'Filter providers or plans', filterHint: 'e.g. Codex, Cursor', filterReset: 'Reset',
+          filterUnit: 'providers', filterEmpty: 'No matches. Try a different search or reset.',
           legendRush: '⚡ Rush', legendRushDesc: 'Limited/Flash',
           legendHot: '🔥 Hot', legendHotDesc: 'Best Value',
           legendNew: '✨ New', legendNewDesc: 'New / Revamped',
@@ -1463,6 +1504,8 @@
           sectionRec: '🎯 Recommendations — Find the Best Coding Plan for Your Scenario',
           thPlan: 'Plan', thPrice: 'Price', thModel: 'Core Model', thUsage: 'Usage Ref', thNote: 'Note',
           thUsage5h: 'Usage/5h', thUsage2: 'Usage', thDesc: 'Description',
+          thCost: 'Price', thCodex: 'Codex usage and billing', thType: 'Type', thBilling: 'Billing', thAgent: 'Agent usage',
+          thTokens: 'Tokens/month', thCredits: 'Credits/month',
           footer: 'Data sources: Official websites · Prices subject to change',
           footerHome: '← Back to AINav Home',
           promoHtml: '<span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-inline-end:1rem"><strong style="color:var(--accent2)">Our service</strong> <span style="color:var(--text)">Token2ROI · AI top-up</span> <a href="https://token2roi.com/" target="_blank" rel="noopener noreferrer">View top-up options</a></span><strong style="color:var(--accent2)">Sponsored · OfoxAI API</strong> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">GPT / Claude / Gemini</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">100+ models</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">Text / image / video</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">Caching</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">No conversation retention</span> <span style="color:var(--muted)">·</span> <span style="color:var(--accent2);font-weight:600">Extra $3 on first top-up</span> <a href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer sponsored" style="display:inline-flex;align-items:center;font-size:.78rem;font-weight:600;color:var(--accent2);padding:.2rem .55rem;border-radius:5px;border:1px solid rgba(63,185,80,.4);background:rgba(63,185,80,.1);text-decoration:none;white-space:nowrap;">Sign up</a>',
@@ -1471,7 +1514,60 @@
       };
 
       var LANG_KEY = 'ainav-lang';
-      var currentLang = localStorage.getItem(LANG_KEY) || 'zh';
+      var currentLang = 'zh';
+      try { currentLang = localStorage.getItem(LANG_KEY) || 'zh'; } catch(e) {}
+
+      var search = document.getElementById('plan-search');
+      var reset = document.getElementById('plan-reset');
+      var count = document.getElementById('plan-count');
+      var cards = Array.from(document.querySelectorAll('.cp-platforms .cp-platform'));
+      var plans = cards.map(function(card) {
+        return Array.from(card.querySelectorAll('.cp-platform-name, .plan-name, .plan-models'))
+          .map(function(el) { return el.textContent; }).join(' ').toLowerCase().replace(/\s+/g, ' ');
+      });
+
+      function filterPlans() {
+        var dict = i18n[currentLang];
+        var terms = search.value.toLowerCase().split(/[,，、]/).map(function(term) {
+          return term.trim().replace(/\s+/g, ' ');
+        }).filter(Boolean);
+        var matched = 0;
+        cards.forEach(function(card, i) {
+          card.hidden = terms.length > 0 && !terms.some(function(term) { return plans[i].includes(term); });
+          if (!card.hidden) matched++;
+        });
+        ['domestic', 'overseas'].forEach(function(id) {
+          var section = document.getElementById(id);
+          section.hidden = !section.querySelector('.cp-platform:not([hidden])');
+          document.querySelector('.page-toc a[href="#' + id + '"]').parentElement.hidden = section.hidden;
+        });
+        count.textContent = matched ? matched + ' / ' + cards.length + ' ' + dict.filterUnit : dict.filterEmpty;
+        reset.disabled = !search.value;
+      }
+
+      function updateSearch() {
+        filterPlans();
+        var url = new URL(location.href);
+        var query = search.value.trim();
+        if (query) url.searchParams.set('q', query);
+        else url.searchParams.delete('q');
+        var target = document.getElementById(url.hash.slice(1));
+        if (target && target.hidden) url.hash = '';
+        try { history.replaceState(history.state, '', url); } catch(e) {}
+      }
+      function readSearch() {
+        search.value = (new URLSearchParams(location.search).get('q') || '').slice(0, search.maxLength);
+        filterPlans();
+      }
+      search.addEventListener('input', function(e) { if (!e.isComposing) updateSearch(); });
+      search.addEventListener('compositionend', updateSearch);
+      reset.addEventListener('click', function() {
+        search.value = '';
+        updateSearch();
+        search.focus();
+      });
+      window.addEventListener('popstate', readSearch);
+      document.querySelector('.cp-filter').hidden = false;
 
       function applyLang(lang) {
         if (lang !== 'zh' && lang !== 'en') lang = 'zh';
@@ -1504,15 +1600,8 @@
           else if (s === 'dark') b.textContent = dict.themeDark;
         });
 
-        // Countdown labels
-        var cdLabels = document.querySelectorAll('.cd-label');
-        cdLabels.forEach(function(el) {
-          var t = el.textContent;
-          if (t.indexOf('抢购') !== -1 || t.indexOf('Flash') !== -1) el.textContent = dict.cdLabel;
-          else if (t.indexOf('下一场') !== -1 || t.indexOf('Next') !== -1) el.textContent = dict.cdNext;
-        });
-        var cdLink = document.getElementById('cdLink');
-        if (cdLink) cdLink.textContent = dict.cdGo;
+        search.placeholder = dict.filterHint;
+        readSearch();
 
         // Legend items
         var legendItems = document.querySelectorAll('.cp-legend-item');
@@ -1530,31 +1619,17 @@
           }
         });
 
-        // Section headings
-        document.querySelectorAll('.cp-section-hd').forEach(function(el) {
-          var txt = el.textContent.trim();
-          if (txt.indexOf('??') !== -1 || txt.indexOf('Domestic') !== -1) {
-            var sponsorLink = el.querySelector('.cp-sponsor');
-            el.innerHTML = '<span class="cp-flag">🇨🇳</span> ' + dict.sectionDomestic;
-            if (sponsorLink) el.appendChild(sponsorLink);
-          } else if (txt.indexOf('??') !== -1 || txt.indexOf('Overseas') !== -1) {
-            var sponsorLink2 = el.querySelector('.cp-sponsor');
-            el.innerHTML = '<span class="cp-flag">🌍</span> ' + dict.sectionOverseas;
-            if (sponsorLink2) el.appendChild(sponsorLink2);
-          }
-        });
-
         // Table headers
+        var headerKeys = { '套餐': 'thPlan', '月价': 'thPrice', '核心模型': 'thModel', '用量参考': 'thUsage',
+          '用量/5h': 'thUsage5h', '用量': 'thUsage2', '备注': 'thNote', '说明': 'thDesc',
+          '价格': 'thCost', 'Codex 用量与计费': 'thCodex', '类型': 'thType', '计费说明': 'thBilling',
+          'Agent 参考': 'thAgent', 'Tokens/月': 'thTokens', 'Credits / 月': 'thCredits', 'Credits/月': 'thCredits' };
         document.querySelectorAll('.cp-table thead th').forEach(function(th) {
-          var t = th.textContent.trim();
-          if (t === '??') th.textContent = dict.thPlan;
-          else if (t === '??') th.textContent = dict.thPrice;
-          else if (t === '核心模型') th.textContent = dict.thModel;
-          else if (t === '用量参考') th.textContent = dict.thUsage;
-          else if (t === '??/5h') th.textContent = dict.thUsage5h;
-          else if (t === '??') th.textContent = dict.thUsage2;
-          else if (t === '??') th.textContent = dict.thNote;
-          else if (t === '??') th.textContent = dict.thDesc;
+          var key = th.dataset.i18n || headerKeys[th.textContent.trim()];
+          if (key) {
+            th.dataset.i18n = key;
+            th.textContent = dict[key];
+          }
         });
 
         // Matrix & trend section h2s
@@ -1577,7 +1652,7 @@
         document.querySelectorAll('.cp-badge.badge-hot').forEach(function(el) { el.textContent = dict.badgeHot; });
         document.querySelectorAll('.cp-badge.badge-new').forEach(function(el) { el.textContent = dict.badgeNew; });
         document.querySelectorAll('.cp-badge.badge-rec:not(.cp-legend .cp-badge)').forEach(function(el) {
-          if (el.textContent.indexOf('??') !== -1 || el.textContent.indexOf('Pick') !== -1) el.textContent = dict.badgeRec;
+          if (el.textContent.trim() === '推荐' || el.textContent.indexOf('Pick') !== -1) el.textContent = dict.badgeRec;
         });
 
         // Footer

@@ -111,9 +111,20 @@
   }
 
   /* Plan page tables */
-  .cp-platform-body {
+  .cp-platform-body,
+  .cp-value-rank-body {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+  .cp-summary-grid .cp-summary-item {
+    min-width: 0;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .tok-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
   .cp-table {
     min-width: 28rem;

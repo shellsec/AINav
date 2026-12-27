@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chrome必备插件合集 — 场景分类离线包下载</title>
     <meta name="description" content="Chrome 必备插件场景合集：开发者、办公、学生、AI、截图、阅读、去广告、科学上网等分类整理，提供离线 zip 合集（支持多卷分包）与安装说明，便于本地备份与离线安装。">
     <meta name="keywords" content="Chrome插件,Chrome扩展,离线安装,浏览器插件,插件合集,极简插件,zip下载,uBlock,油猴,科学上网,Chrome必装插件,插件无法安装,去广告插件,翻译插件,视频下载插件,截图插件,密码管理插件,护眼模式插件,Edge插件,浏览器插件安全,前端调试插件,划词翻译,网页高亮,插件对比评测,免费无广告插件,轻量级插件">
@@ -16,8 +16,9 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Chrome必备插件合集">
     <meta name="twitter:description" content="场景分类离线包，支持多卷 zip 下载。">
-    <!-- 部署到正式域名后，建议补充 og:url、twitter:url 与绝对地址 canonical -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="canonical" href="https://aiv123.com/chrome/">
+    <meta property="og:url" content="https://aiv123.com/chrome/">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
     <!-- Google Analytics (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8FBWRX4N"></script>
 <script>
@@ -28,10 +29,10 @@
 </script>
 <!-- End Google Analytics -->
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d49f38b39c743ac80b6d6b9ff99494d"}'></script><!-- End Cloudflare Web Analytics -->
-    <link rel="stylesheet" href="/public/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/public/css/style.css">
-    <link rel="stylesheet" href="/public/css/mobile.css">
-    <link rel="stylesheet" href="/public/icon/iconfont.css">
+    <link rel="stylesheet" href="public/css/bootstrap.min.css">
+    <link rel="stylesheet" href="public/css/style.css">
+    <link rel="stylesheet" href="public/css/mobile.css">
+    <link rel="stylesheet" href="public/icon/iconfont.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -188,6 +189,12 @@
             margin-bottom: 2rem;
             text-align: center;
             position: relative;
+        }
+        @media (max-width: 768px) {
+            .cc-page > .container, .seo-section .container { padding-inline: 1rem; }
+            .collection-hero { padding: 1rem; }
+            .collection-hero .lang-switch { position: static; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem; margin-bottom: .75rem; }
+            .collection-hero .container h1 { font-size: 1.6rem; }
         }
         .collection-hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
         .collection-hero p { font-size: 1rem; opacity: 0.9; }
@@ -573,9 +580,9 @@
 <div class="collection-hero">
     <div class="lang-switch">
         <a href="https://aiv123.com/" style="color:#fff;text-decoration:none;margin-right:0.6rem;font-size:0.85rem;font-weight:500;opacity:0.85;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" data-zh="首页" data-en="Home">首页</a>
-        <a href="https://ainews.aiv123.com/" style="color:#fff;text-decoration:none;margin-right:0.6rem;font-size:0.85rem;font-weight:500;opacity:0.85;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" data-zh="AI资讯" data-en="AI News">AI资讯</a>
-        <a href="https://skill.aiv123.com/" style="color:#fff;text-decoration:none;margin-right:0.6rem;font-size:0.85rem;font-weight:500;opacity:0.85;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" data-zh="AI技能" data-en="AI Skills">AI技能</a>
-        <a href="https://chrome.aiv123.com/" style="color:#fff;text-decoration:none;margin-right:0.6rem;font-size:0.85rem;font-weight:500;opacity:0.7;pointer-events:none;cursor:default;" data-zh="插件" data-en="Extensions">插件</a>
+        <a href="../ainews/" style="color:#fff;text-decoration:none;margin-right:0.6rem;font-size:0.85rem;font-weight:500;opacity:0.85;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" data-zh="AI资讯" data-en="AI News">AI资讯</a>
+        <a href="../skill/" style="color:#fff;text-decoration:none;margin-right:0.6rem;font-size:0.85rem;font-weight:500;opacity:0.85;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" data-zh="AI技能" data-en="AI Skills">AI技能</a>
+        <a href="./" style="color:#fff;text-decoration:none;margin-right:0.6rem;font-size:0.85rem;font-weight:500;opacity:0.7;pointer-events:none;cursor:default;" data-zh="插件" data-en="Extensions">插件</a>
         <button id="btn-zh" class="active" onclick="switchLang('zh')">中文</button>
         <button id="btn-en" onclick="switchLang('en')">EN</button>
     </div>
@@ -757,8 +764,9 @@
                         </div>
                         </div>
                         </div>
-                        <div class="bundle-slot" data-bundle="office" data-parts="office-part1.zip,office-part2.zip" data-fallback="https://aiv123.com/chrome/bundle/office.zip">
-                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/office.zip"><i class="iconfont icon-download"></i><span data-zh="一键打包下载 (5款)" data-en="Bundle Download (5)">一键打包下载 (5款)</span> <span class="bundle-size">52.8MB</span></a>
+                        <div class="bundle-slot" data-bundle="office" data-parts="office-part1.zip,office-part2.zip" data-fallback="https://aiv123.com/chrome/bundle/office-part1.zip">
+                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/office-part1.zip"><i class="iconfont icon-download"></i><span data-zh="下载第 1 卷" data-en="Download part 1">下载第 1 卷</span> <span class="bundle-size">41.1 MB</span></a>
+                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/office-part2.zip"><i class="iconfont icon-download"></i><span data-zh="下载第 2 卷" data-en="Download part 2">下载第 2 卷</span> <span class="bundle-size">11.7 MB</span></a>
                         </div>
                     </div>
                 </div>
@@ -917,8 +925,9 @@
                         </div>
                         </div>
                         </div>
-                        <div class="bundle-slot" data-bundle="ai" data-parts="ai-part1.zip,ai-part2.zip" data-fallback="https://aiv123.com/chrome/bundle/ai.zip">
-                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/ai.zip"><i class="iconfont icon-download"></i><span data-zh="一键打包下载 (4款)" data-en="Bundle Download (4)">一键打包下载 (4款)</span> <span class="bundle-size">63.7MB</span></a>
+                        <div class="bundle-slot" data-bundle="ai" data-parts="ai-part1.zip,ai-part2.zip" data-fallback="https://aiv123.com/chrome/bundle/ai-part1.zip">
+                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/ai-part1.zip"><i class="iconfont icon-download"></i><span data-zh="下载第 1 卷" data-en="Download part 1">下载第 1 卷</span> <span class="bundle-size">26.8 MB</span></a>
+                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/ai-part2.zip"><i class="iconfont icon-download"></i><span data-zh="下载第 2 卷" data-en="Download part 2">下载第 2 卷</span> <span class="bundle-size">36.9 MB</span></a>
                         </div>
                     </div>
                 </div>
@@ -949,8 +958,9 @@
                         </div>
                         </div>
                         </div>
-                        <div class="bundle-slot" data-bundle="password" data-parts="password-part1.zip,password-part2.zip" data-fallback="https://aiv123.com/chrome/bundle/password.zip">
-                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/password.zip"><i class="iconfont icon-download"></i><span data-zh="一键打包下载 (3款)" data-en="Bundle Download (3)">一键打包下载 (3款)</span> <span class="bundle-size">46.1MB</span></a>
+                        <div class="bundle-slot" data-bundle="password" data-parts="password-part1.zip,password-part2.zip" data-fallback="https://aiv123.com/chrome/bundle/password-part1.zip">
+                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/password-part1.zip"><i class="iconfont icon-download"></i><span data-zh="下载第 1 卷" data-en="Download part 1">下载第 1 卷</span> <span class="bundle-size">44.0 MB</span></a>
+                            <a class="bundle-download" href="https://aiv123.com/chrome/bundle/password-part2.zip"><i class="iconfont icon-download"></i><span data-zh="下载第 2 卷" data-en="Download part 2">下载第 2 卷</span> <span class="bundle-size">2.1 MB</span></a>
                         </div>
                     </div>
                 </div>
@@ -1910,7 +1920,6 @@ function switchLang(lang) {
 }
 function initBundleManifest() {
     var rel = new URL('bundle/bundle-manifest.json', window.location.href).href;
-    var absRoot = window.location.origin + '/bundle/bundle-manifest.json';
     var cdnManifest = BUNDLE_CDN_BASE + '/bundle/bundle-manifest.json';
     function finish(manifest) {
         renderBundleSlots(manifest || null, currentLangFromUi());
@@ -1923,14 +1932,13 @@ function initBundleManifest() {
                 return Promise.reject();
             })
             .catch(function() {
+                if (rel === cdnManifest) return null;
                 return fetch(cdnManifest, { cache: 'no-store' }).then(function(r) {
                     if (r.ok) return r.json();
                     return Promise.reject();
                 });
             })
-            .catch(function() {
-                return fetch(absRoot, { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; });
-            });
+            .catch(function() { return null; });
     }
     tryLoadManifest().then(function(m) { finish(m || null); }).catch(function() { finish(null); });
 }
@@ -1968,6 +1976,6 @@ function toggleSeoAccordion(header) {
 }
 </script>
 <button type="button" id="btn-top" class="btn-back-top" aria-label="回到顶部" title="回到顶部">↑</button>
-<script src="thinking-framework.js"></script>
+<script src="../thinking-framework.js"></script>
 <script src="../back-to-top.js"></script>
 </body>

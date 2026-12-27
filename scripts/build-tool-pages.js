@@ -23,7 +23,8 @@ const COL = {
 };
 
 const CAT_TO_PLANS = [
-  { re: /编程|代码|IDE|Agent|开发/, plans: [["coding-plan.html", "编程套餐横评"], ["agent-plan.html", "Agent 横评"], ["token-optimization.html", "Token 优化"]] },
+  { re: /编程|代码|IDE|Agent|开发|CLI|终端/, plans: [["coding-plan.html", "编程套餐横评"], ["agent-plan.html", "Agent 横评"], ["token-optimization.html", "Token 优化"]] },
+  { re: /智能体|工作流/, plans: [["agent-plan.html", "Agent 横评"], ["skill-plan.html", "Skill 实践指南"], ["model-plan.html", "模型选型"]] },
   { re: /模型|对话|聊天|LLM/, plans: [["model-plan.html", "模型选型"], ["free-tier.html", "免费额度"]] },
   { re: /搜索/, plans: [["search-plan.html", "搜索套餐"], ["free-tier.html", "免费额度"]] },
   { re: /视频/, plans: [["video-plan.html", "视频套餐"]] },
@@ -56,7 +57,6 @@ function relatedPlans(cat) {
   }
   return [
     ["free-tier.html", "免费额度"],
-    ["ai-encyclopedia-2026.html", "AI 工具百科"],
     ["model-plan.html", "模型选型"],
   ];
 }
@@ -67,6 +67,7 @@ function loadTitleSet(root) {
     ? JSON.parse(fs.readFileSync(cfgPath, "utf8"))
     : { titles: [], includeDailyTools: true };
   const set = new Set();
+  const dailyTools = new Map();
   for (const t of cfg.titles || []) {
     if (t && String(t).trim()) set.add(String(t).trim());
   }
@@ -75,11 +76,23 @@ function loadTitleSet(root) {
     if (fs.existsSync(dailyPath)) {
       const daily = JSON.parse(fs.readFileSync(dailyPath, "utf8"));
       for (const item of daily.items || []) {
-        if (item && item.title) set.add(String(item.title).trim());
+        if (!item || !item.title) continue;
+        const title = String(item.title).trim();
+        set.add(title);
+        dailyTools.set(title, item);
       }
     }
   }
-  return { cfg, titles: [...set] };
+  return { cfg, titles: [...set], dailyTools };
+}
+
+function loadIconResolver(root) {
+  const manifestPath = path.join(root, "icons", "manifest.json");
+  const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
+  return (avatar) => {
+    const file = manifest[avatar] || avatar;
+    return file && fs.existsSync(path.join(root, file)) ? file : "";
+  };
 }
 
 function indexSiteTools(root) {
@@ -119,11 +132,11 @@ function proseIntro(row, siteTool) {
   return parts.filter(Boolean).join(" ");
 }
 
-function buildToolHtml({ row, siteTool, baseUrl, siblings }) {
+function buildToolHtml({ row, siteTool, avatar, baseUrl, siblings }) {
   const title = row[COL.title];
   const slug = fileSlug(title);
   const link = row[COL.link] || (siteTool && siteTool.link) || "#";
-  const avatar = (siteTool && siteTool.avatar) || "";
+  const quotaUrl = "../free-tier.html?q=" + encodeURIComponent(title) + "&exact=1";
   const cat = row[COL.cat] || "";
   const updated = row[COL.updated] || "";
   const desc = `${title}：${row[COL.free] || ""}；${(row[COL.note] || row[COL.quota] || "").slice(0, 80)}`.replace(/\s+/g, " ");
@@ -213,7 +226,7 @@ function buildToolHtml({ row, siteTool, baseUrl, siblings }) {
       }
     }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    body { margin:0; font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; overflow-wrap:anywhere; }
     a { color: var(--accent); }
     .top { padding:0.75rem 1rem; border-bottom:1px solid var(--border); background:var(--panel); }
     .top-inner { max-width:46rem; margin:0 auto; display:flex; flex-wrap:wrap; gap:0.75rem 1rem; align-items:center; }
@@ -231,7 +244,7 @@ function buildToolHtml({ row, siteTool, baseUrl, siblings }) {
     .badge { display:inline-block; font-size:0.72rem; padding:0.12rem 0.45rem; border-radius:999px; border:1px solid var(--border); color:var(--muted); margin-right:0.35rem; }
     .cta { display:inline-block; margin:0.85rem 0 0.4rem; padding:0.55rem 1rem; border-radius:8px; background:var(--accent); color:#fff !important; text-decoration:none; font-weight:700; font-size:0.9rem; }
     .cta:hover { filter:brightness(1.05); text-decoration:none; }
-    .cta-sec { margin-left:0.5rem; font-size:0.85rem; }
+    .cta-sec { display:inline-block; padding:0.65rem 0.5rem; font-size:0.85rem; }
     h2 { font-size:1.05rem; margin:1.75rem 0 0.45rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:0.25rem; }
     p { margin:0.45rem 0; }
     ul { margin:0.35rem 0; padding-left:1.3rem; }
@@ -266,7 +279,7 @@ function buildToolHtml({ row, siteTool, baseUrl, siblings }) {
           ${updated ? `百科更新日期：${esc(updated)}` : ""}
         </p>
         <a class="cta" href="${esc(link)}" target="_blank" rel="noopener noreferrer">打开官网</a>
-        <a class="cta-sec" href="../free-tier.html?q=${esc(encodeURIComponent(title))}">查免费额度</a>
+        <a class="cta-sec" href="${esc(quotaUrl)}">查免费额度</a>
       </div>
     </div>
 
@@ -286,7 +299,7 @@ function buildToolHtml({ row, siteTool, baseUrl, siblings }) {
         <li><strong>刷新 / 周期</strong>：${esc(row[COL.cycle] || "—")}</li>
         <li><strong>新用户礼</strong>：${esc(row[COL.bonus] || "—")}</li>
       </ul>
-      <p class="note">额度与活动会变动，订阅前请以官网计费页为准。也可在 <a href="../free-tier.html?q=${esc(encodeURIComponent(title))}">免费额度页</a> 对照核实状态。</p>
+      <p class="note">额度与活动会变动，订阅前请以官网计费页为准。也可在 <a href="${esc(quotaUrl)}">免费额度页</a> 对照核实状态。</p>
     </div>
 
     <h2>付费价值与选型提示</h2>
@@ -337,10 +350,12 @@ function buildToolHtml({ row, siteTool, baseUrl, siblings }) {
 
 function buildIndexHtml(pages, baseUrl) {
   const items = pages
-    .map(
-      (p) =>
-        `<li><a href="${esc(p.slug)}.html"><strong>${esc(p.title)}</strong></a> <span style="color:var(--muted);font-size:0.85rem;">${esc(p.cat || "")}${p.free ? " · " + esc(p.free) : ""}</span></li>`
-    )
+    .map((p) => {
+      const icon = p.avatar
+        ? `<img class="icon" src="../${esc(p.avatar)}" width="32" height="32" alt="" loading="lazy">`
+        : `<span class="icon" aria-hidden="true">${esc(p.title.slice(0, 1))}</span>`;
+      return `<li><a href="${esc(p.slug)}.html">${icon}<strong>${esc(p.title)}</strong> <span class="summary">${esc(p.cat)}${p.free ? " · " + esc(p.free) : ""}</span></a></li>`;
+    })
     .join("\n      ");
 
   return `<!DOCTYPE html>
@@ -394,8 +409,24 @@ function buildIndexHtml(pages, baseUrl) {
     .wrap { max-width:46rem; margin:0 auto; padding:1.75rem 1.15rem 3rem; }
     h1 { font-size:1.4rem; margin:0 0 0.4rem; }
     .lead { color:var(--muted); margin:0 0 1.2rem; }
-    ul { padding-left:1.2rem; }
-    li { margin:0.45rem 0; }
+    .filters:not([hidden]) { display:flex; gap:0.5rem; }
+    input, button { font:inherit; min-height:44px; border-radius:8px; padding:0.4rem 0.75rem; background:var(--panel); color:var(--text); border:1px solid var(--border); }
+    input { min-width:0; flex:1; font-size:16px; }
+    button { cursor:pointer; color:var(--accent); }
+    button:disabled { cursor:default; color:var(--muted); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    #resultCount, .summary { color:var(--muted); font-size:0.85rem; }
+    ul { list-style:none; margin:0; padding:0; }
+    li { border-top:1px solid var(--border); }
+    li a { display:grid; grid-template-columns:32px 1fr auto; align-items:center; gap:0 0.7rem; padding:0.7rem 0.35rem; text-decoration:none; overflow-wrap:anywhere; }
+    li a:hover { background:var(--panel); }
+    li a:hover strong { text-decoration:underline; }
+    .icon { display:grid; place-items:center; width:32px; height:32px; border-radius:7px; background:var(--card); border:1px solid var(--border); font-weight:700; }
+    @media(max-width:40rem) {
+      li a { grid-template-columns:32px 1fr; }
+      .icon { grid-row:span 2; }
+      .summary { grid-column:2; }
+    }
     .foot { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted); text-align:center; }
   </style>
 </head>
@@ -409,8 +440,13 @@ function buildIndexHtml(pages, baseUrl) {
   </header>
   <main class="wrap">
     <h1>AI 工具详情目录</h1>
-    <p class="lead">以下为站内已生成的详情页（适合谁、免费与付费提示、相关横评）。名单由 <code>tool-pages.json</code> 与热门工具合并，构建时自动生成。</p>
-    <ul>
+    <p class="lead">查看适用人群、免费额度、付费建议和相关横评。</p>
+    <div class="filters" role="search" hidden>
+      <input id="toolSearch" type="search" placeholder="搜索工具、分类或免费档" aria-label="搜索工具、分类或免费档" aria-controls="toolList" autocomplete="off">
+      <button id="clearSearch" type="button">清空</button>
+    </div>
+    <p id="resultCount" role="status">共 ${pages.length} 个工具</p>
+    <ul id="toolList">
       ${items}
     </ul>
     <div class="foot">
@@ -423,6 +459,37 @@ function buildIndexHtml(pages, baseUrl) {
       </p>
     </div>
   </main>
+<script>
+(function () {
+  const search = document.getElementById("toolSearch");
+  const clear = document.getElementById("clearSearch");
+  const count = document.getElementById("resultCount");
+  const tools = Array.from(document.querySelectorAll("#toolList li"), (item) => ({
+    item, text: (item.querySelector("strong").textContent + " " + item.querySelector(".summary").textContent).toLowerCase()
+  }));
+  function filter() {
+    const q = search.value.trim();
+    const terms = q.toLowerCase().split(/\\s+/);
+    let visible = 0;
+    for (const tool of tools) {
+      tool.item.hidden = !terms.every(term => tool.text.includes(term));
+      if (!tool.item.hidden) visible++;
+    }
+    clear.disabled = !search.value;
+    count.textContent = !q ? "共 " + tools.length + " 个工具"
+      : visible ? "找到 " + visible + " 个工具" : "没有匹配的工具，请换个关键词或清空搜索。";
+    const url = new URL(location.href);
+    if (q) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    if (url.href !== location.href && location.protocol !== "file:") history.replaceState(history.state, "", url);
+  }
+  search.value = new URLSearchParams(location.search).get("q") || "";
+  search.addEventListener("input", filter);
+  clear.addEventListener("click", () => { search.value = ""; filter(); search.focus(); });
+  search.closest(".filters").hidden = false;
+  filter();
+})();
+</script>
 <script src="../back-to-top.js"></script>
 </body>
 </html>
@@ -431,7 +498,8 @@ function buildIndexHtml(pages, baseUrl) {
 
 function buildToolPages(root) {
   const ROOT = root || path.join(__dirname, "..");
-  const { cfg, titles } = loadTitleSet(ROOT);
+  const { cfg, titles, dailyTools } = loadTitleSet(ROOT);
+  const resolveIcon = loadIconResolver(ROOT);
   const baseUrl = (cfg.baseUrl || "https://aiv123.com").replace(/\/$/, "");
   const outDir = path.join(ROOT, cfg.outDir || "tools");
   const tab = loadEncyclopediaFullTable(ROOT);
@@ -450,7 +518,7 @@ function buildToolPages(root) {
 
   for (const title of titles) {
     const row = encByTitle.get(title);
-    const siteTool = siteByTitle.get(title);
+    const siteTool = siteByTitle.get(title) || dailyTools.get(title);
     if (!row && !siteTool) {
       missing.push(title);
       continue;
@@ -474,6 +542,7 @@ function buildToolPages(root) {
     pages.push({
       title,
       slug,
+      avatar: resolveIcon(siteTool && siteTool.avatar),
       cat: fakeRow[COL.cat] || "",
       free: fakeRow[COL.free] || "",
       row: fakeRow,
@@ -488,6 +557,7 @@ function buildToolPages(root) {
     const html = buildToolHtml({
       row: p.row,
       siteTool: p.siteTool,
+      avatar: p.avatar,
       baseUrl,
       siblings: pages,
     });

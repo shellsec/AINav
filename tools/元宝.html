@@ -44,7 +44,7 @@
       }
     }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    body { margin:0; font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; overflow-wrap:anywhere; }
     a { color: var(--accent); }
     .top { padding:0.75rem 1rem; border-bottom:1px solid var(--border); background:var(--panel); }
     .top-inner { max-width:46rem; margin:0 auto; display:flex; flex-wrap:wrap; gap:0.75rem 1rem; align-items:center; }
@@ -62,7 +62,7 @@
     .badge { display:inline-block; font-size:0.72rem; padding:0.12rem 0.45rem; border-radius:999px; border:1px solid var(--border); color:var(--muted); margin-right:0.35rem; }
     .cta { display:inline-block; margin:0.85rem 0 0.4rem; padding:0.55rem 1rem; border-radius:8px; background:var(--accent); color:#fff !important; text-decoration:none; font-weight:700; font-size:0.9rem; }
     .cta:hover { filter:brightness(1.05); text-decoration:none; }
-    .cta-sec { margin-left:0.5rem; font-size:0.85rem; }
+    .cta-sec { display:inline-block; padding:0.65rem 0.5rem; font-size:0.85rem; }
     h2 { font-size:1.05rem; margin:1.75rem 0 0.45rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:0.25rem; }
     p { margin:0.45rem 0; }
     ul { margin:0.35rem 0; padding-left:1.3rem; }
@@ -88,7 +88,7 @@
   </header>
   <main class="wrap">
     <div class="hero">
-      <span class="tool-avatar-fallback" aria-hidden="true">元</span>
+      <img class="tool-avatar" src="../icons/icon/腾讯混元大模型.png" alt="" width="48" height="48" loading="lazy" onerror="this.style.display='none'">
       <div>
         <h1>元宝</h1>
         <p class="meta">
@@ -97,11 +97,11 @@
           百科更新日期：09-08
         </p>
         <a class="cta" href="https://yuanbao.tencent.com/" target="_blank" rel="noopener noreferrer">打开官网</a>
-        <a class="cta-sec" href="../free-tier.html?q=%E5%85%83%E5%AE%9D">查免费额度</a>
+        <a class="cta-sec" href="../free-tier.html?q=%E5%85%83%E5%AE%9D&amp;exact=1">查免费额度</a>
       </div>
     </div>
 
-    <p>元宝 属于「热门工具」类目。腾讯 AI 对话产品，Hy4 开源权重见 model-plan。 编辑侧印象：⭐⭐⭐⭐：腾讯出品，混元大模型，微信与 QQ 生态整合。</p>
+    <p>元宝 属于「热门工具」类目。腾讯 AI 对话产品，Hy4 开源权重见 model-plan。 编辑侧印象：⭐⭐⭐⭐：腾讯出品，混元大模型，微信与 QQ 生态整合。 导航摘要：混元 Hy4 preview，微信生态与多端 AI 对话</p>
 
     <h2>适合谁</h2>
     <div class="panel">
@@ -117,7 +117,7 @@
         <li><strong>刷新 / 周期</strong>：基础对话不限次；高级功能按额度。</li>
         <li><strong>新用户礼</strong>：新用户赠送体验额度。</li>
       </ul>
-      <p class="note">额度与活动会变动，订阅前请以官网计费页为准。也可在 <a href="../free-tier.html?q=%E5%85%83%E5%AE%9D">免费额度页</a> 对照核实状态。</p>
+      <p class="note">额度与活动会变动，订阅前请以官网计费页为准。也可在 <a href="../free-tier.html?q=%E5%85%83%E5%AE%9D&amp;exact=1">免费额度页</a> 对照核实状态。</p>
     </div>
 
     <h2>付费价值与选型提示</h2>
@@ -128,7 +128,7 @@
 
     <h2>相关横评与站内入口</h2>
     <div class="chips">
-      <a href="../free-tier.html">免费额度</a><a href="../ai-encyclopedia-2026.html">AI 工具百科</a><a href="../model-plan.html">模型选型</a>
+      <a href="../free-tier.html">免费额度</a><a href="../model-plan.html">模型选型</a>
       <a href="../ai-encyclopedia-2026.html">完整百科表</a>
       <a href="../about.html">关于本站</a>
     </div>

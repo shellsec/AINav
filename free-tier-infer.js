@@ -13,7 +13,7 @@ function inferPricingHint(link, title, category) {
       "免费额度是否按自然日重置、是否按月清零，以各产品「定价 / 套餐 / 用量」页与账户后台为准；并非都有「每日赠送」。",
     firstBonus:
       "新用户礼金、试用金、邀请奖励若有，以注册流程、活动页或邮件/控制台公告为准，通常带有效期与适用范围。",
-    note: "本条为站内规则归纳，**不替代官网**；下单与合规以服务商当前条款为准。",
+    note: "本条为站内规则归纳，不替代官网；下单与合规以服务商当前条款为准。",
     updated: "2026-04（规则推断）",
   };
 
@@ -110,7 +110,7 @@ function inferPricingHint(link, title, category) {
   if (host === "gitlab.com" || host === "gitee.com") return oss;
   if (host === "npmjs.com" || host === "pypi.org" || host === "crates.io") {
     return {
-      freeLevel: "生态mostly免费",
+      freeLevel: "部分免费",
       quota: "包管理器与公开包索引免费使用；私有 Registry、企业镜像与带宽可能收费。",
       dailyCycle: "—",
       firstBonus: "—",
@@ -178,7 +178,7 @@ function inferPricingHint(link, title, category) {
         "ChatGPT 网页/应用有免费档；API 按 token 计费，需绑卡与用量限额，见 OpenAI Pricing。",
       dailyCycle: "网页免费档策略会调整；API 按账单周期结算，非「每日免费条数」模式为主。",
       firstBonus: "新账号促销以官网为准。",
-      note: "Codex / ChatGPT Team 等与消费级账号计费分离。",
+      note: "ChatGPT 订阅与使用 API Key 调用的费用分开计算。",
       updated: "2026-04（规则推断）",
     };
   }

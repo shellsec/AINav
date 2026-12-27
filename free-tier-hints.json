@@ -24,6 +24,54 @@
     "note": "Plus 和 Pro 含分档 Codex 额度；API 单独按量计费，符合条件的 Pro 用户可领取 API 赠送额度",
     "updated": "2026-11-26"
   },
+  "https://github.com/copilot": {
+    "freeLevel": "部分免费",
+    "quota": "Free 每月 2,000 次代码补全，CLI 和 Agent 使用另有限额。",
+    "dailyCycle": "代码补全按月刷新",
+    "firstBonus": "—",
+    "note": "Pro、Pro+、Max 分别为 $10、$39、$100/月，含 $15、$70、$200 的月度总额度。",
+    "updated": "2026-12-27"
+  },
+  "https://devin.ai/desktop": {
+    "freeLevel": "部分免费",
+    "quota": "Windsurf 现名 Devin Desktop。Free 含限量 Agent、无限行内编辑与 Tab 补全。",
+    "dailyCycle": "Pro 按日和周刷新，Max 按周刷新",
+    "firstBonus": "—",
+    "note": "与 Devin 共用订阅，Pro $20/月，Max $200/月，超额可另购用量。",
+    "updated": "2026-12-27"
+  },
+  "https://www.trae.ai/": {
+    "freeLevel": "部分免费",
+    "quota": "国际版 Free 仅支持 Auto，含每月 5,000 次补全，最多 2 个并发云任务。",
+    "dailyCycle": "补全按月计，Auto 用量有限",
+    "firstBonus": "—",
+    "note": "Pro、Pro+、Ultra 月费分别为 $20、$60、$200，含等值月度基础用量和无限补全。",
+    "updated": "2026-12-27"
+  },
+  "https://openai.com/codex/": {
+    "freeLevel": "部分免费",
+    "quota": "Plus $20/月含 Codex 额度，Pro $100 / $200 / $500 每月，ChatGPT 与 Codex 共用的周额度逐档增加。",
+    "dailyCycle": "订阅额度按周刷新",
+    "firstBonus": "—",
+    "note": "用 API Key 调用按 API 价格单独计费。",
+    "updated": "2026-12-27"
+  },
+  "https://developers.openai.com/api/docs/changelog": {
+    "freeLevel": "已下线",
+    "quota": "DALL·E 3 已于 2026-05-12 从 OpenAI API 移除。",
+    "dailyCycle": "—",
+    "firstBonus": "—",
+    "note": "历史条目，链接指向官方变更记录。",
+    "updated": "2026-12-27"
+  },
+  "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation": {
+    "freeLevel": "已停服",
+    "quota": "Sora 网页和 App 于 2026-04-26 停服，API 于 2026-09-24 停服。",
+    "dailyCycle": "—",
+    "firstBonus": "—",
+    "note": "历史条目，链接指向官方停服说明。",
+    "updated": "2026-12-27"
+  },
   "https://www.doubao.com/chat": {
     "freeLevel": "部分免费",
     "quota": "豆包网页/客户端通常有免费对话额度，具体以字节系产品页为准",

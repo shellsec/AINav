@@ -49,8 +49,24 @@
     .wrap { max-width:46rem; margin:0 auto; padding:1.75rem 1.15rem 3rem; }
     h1 { font-size:1.4rem; margin:0 0 0.4rem; }
     .lead { color:var(--muted); margin:0 0 1.2rem; }
-    ul { padding-left:1.2rem; }
-    li { margin:0.45rem 0; }
+    .filters:not([hidden]) { display:flex; gap:0.5rem; }
+    input, button { font:inherit; min-height:44px; border-radius:8px; padding:0.4rem 0.75rem; background:var(--panel); color:var(--text); border:1px solid var(--border); }
+    input { min-width:0; flex:1; font-size:16px; }
+    button { cursor:pointer; color:var(--accent); }
+    button:disabled { cursor:default; color:var(--muted); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    #resultCount, .summary { color:var(--muted); font-size:0.85rem; }
+    ul { list-style:none; margin:0; padding:0; }
+    li { border-top:1px solid var(--border); }
+    li a { display:grid; grid-template-columns:32px 1fr auto; align-items:center; gap:0 0.7rem; padding:0.7rem 0.35rem; text-decoration:none; overflow-wrap:anywhere; }
+    li a:hover { background:var(--panel); }
+    li a:hover strong { text-decoration:underline; }
+    .icon { display:grid; place-items:center; width:32px; height:32px; border-radius:7px; background:var(--card); border:1px solid var(--border); font-weight:700; }
+    @media(max-width:40rem) {
+      li a { grid-template-columns:32px 1fr; }
+      .icon { grid-row:span 2; }
+      .summary { grid-column:2; }
+    }
     .foot { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted); text-align:center; }
   </style>
 </head>
@@ -64,35 +80,40 @@
   </header>
   <main class="wrap">
     <h1>AI 工具详情目录</h1>
-    <p class="lead">以下为站内已生成的详情页（适合谁、免费与付费提示、相关横评）。名单由 <code>tool-pages.json</code> 与热门工具合并，构建时自动生成。</p>
-    <ul>
-      <li><a href="豆包.html"><strong>豆包</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 完全免费</span></li>
-      <li><a href="元宝.html"><strong>元宝</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="智谱清言.html"><strong>智谱清言</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="ChatGPT.html"><strong>ChatGPT</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Claude.html"><strong>Claude</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Cursor.html"><strong>Cursor</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="DeepSeek.html"><strong>DeepSeek</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Gemini.html"><strong>Gemini</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Grok.html"><strong>Grok</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Kimi.html"><strong>Kimi</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Manus.html"><strong>Manus</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Perplexity.html"><strong>Perplexity</strong></a> <span style="color:var(--muted);font-size:0.85rem;">热门工具 · 部分免费</span></li>
-      <li><a href="Claude-Code.html"><strong>Claude Code</strong></a> <span style="color:var(--muted);font-size:0.85rem;">终端与 CLI 上的 AI · 部分免费</span></li>
-      <li><a href="通义灵码.html"><strong>通义灵码</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 部分免费</span></li>
-      <li><a href="CodeGeeX.html"><strong>CodeGeeX</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 部分免费</span></li>
-      <li><a href="Devin.html"><strong>Devin</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 部分免费</span></li>
-      <li><a href="GitHub-Copilot.html"><strong>GitHub Copilot</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 部分免费</span></li>
-      <li><a href="Trae.html"><strong>Trae</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 完全免费；🎁推荐奖励</span></li>
-      <li><a href="v0.dev.html"><strong>v0.dev</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 部分免费；🎁推荐奖励</span></li>
-      <li><a href="Windsurf.html"><strong>Windsurf</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 部分免费；🎁推荐奖励</span></li>
-      <li><a href="ZCode.html"><strong>ZCode</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 编程工具 · 部分免费；搭配 GLM Coding Plan</span></li>
-      <li><a href="GroqCloud.html"><strong>GroqCloud</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 模型 API · 路由聚合 · 国内外推理云 · 部分免费</span></li>
-      <li><a href="OpenRouter.html"><strong>OpenRouter</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 模型 API · 路由聚合 · 国内外推理云 · 部分免费</span></li>
-      <li><a href="Together-AI.html"><strong>Together AI</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 模型 API · 路由聚合 · 国内外推理云 · 部分免费</span></li>
-      <li><a href="扣子-Coze.html"><strong>扣子 Coze</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 智能体 · 工作流 · 龙虾生态 · 部分免费</span></li>
-      <li><a href="Dify.html"><strong>Dify</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 智能体 · 工作流 · 龙虾生态 · 部分免费；🎁推荐奖励</span></li>
-      <li><a href="n8n.html"><strong>n8n</strong></a> <span style="color:var(--muted);font-size:0.85rem;">AI 智能体 · 工作流 · 龙虾生态 · 部分免费；🎁推荐奖励</span></li>
+    <p class="lead">查看适用人群、免费额度、付费建议和相关横评。</p>
+    <div class="filters" role="search" hidden>
+      <input id="toolSearch" type="search" placeholder="搜索工具、分类或免费档" aria-label="搜索工具、分类或免费档" aria-controls="toolList" autocomplete="off">
+      <button id="clearSearch" type="button">清空</button>
+    </div>
+    <p id="resultCount" role="status">共 27 个工具</p>
+    <ul id="toolList">
+      <li><a href="豆包.html"><img class="icon" src="../icons/icon/豆包.png" width="32" height="32" alt="" loading="lazy"><strong>豆包</strong> <span class="summary">热门工具 · 完全免费</span></a></li>
+      <li><a href="元宝.html"><img class="icon" src="../icons/icon/腾讯混元大模型.png" width="32" height="32" alt="" loading="lazy"><strong>元宝</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="智谱清言.html"><img class="icon" src="../icons/icon/智谱清言.png" width="32" height="32" alt="" loading="lazy"><strong>智谱清言</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="ChatGPT.html"><img class="icon" src="../icons/icon/ChatGPT.png" width="32" height="32" alt="" loading="lazy"><strong>ChatGPT</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Claude.html"><img class="icon" src="../icons/icon/Claude.png" width="32" height="32" alt="" loading="lazy"><strong>Claude</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Cursor.html"><img class="icon" src="../icons/icon/Cursor.png" width="32" height="32" alt="" loading="lazy"><strong>Cursor</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="DeepSeek.html"><img class="icon" src="../icons/icon/DeepSeek.png" width="32" height="32" alt="" loading="lazy"><strong>DeepSeek</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Gemini.html"><img class="icon" src="../icons/icon/Google Bard.png" width="32" height="32" alt="" loading="lazy"><strong>Gemini</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Grok.html"><img class="icon" src="../icons/icon/Grok.png" width="32" height="32" alt="" loading="lazy"><strong>Grok</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Kimi.html"><img class="icon" src="../icons/icon/Kimi.png" width="32" height="32" alt="" loading="lazy"><strong>Kimi</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Manus.html"><span class="icon" aria-hidden="true">M</span><strong>Manus</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Perplexity.html"><img class="icon" src="../icons/icon/Perplexity.png" width="32" height="32" alt="" loading="lazy"><strong>Perplexity</strong> <span class="summary">热门工具 · 部分免费</span></a></li>
+      <li><a href="Claude-Code.html"><span class="icon" aria-hidden="true">C</span><strong>Claude Code</strong> <span class="summary">终端与 CLI 上的 AI · 部分免费</span></a></li>
+      <li><a href="通义灵码.html"><img class="icon" src="../icons/icon/通义灵码.png" width="32" height="32" alt="" loading="lazy"><strong>通义灵码</strong> <span class="summary">AI 编程工具 · 部分免费</span></a></li>
+      <li><a href="CodeGeeX.html"><img class="icon" src="../icons/icon/CodeGeeX.png" width="32" height="32" alt="" loading="lazy"><strong>CodeGeeX</strong> <span class="summary">AI 编程工具 · 部分免费</span></a></li>
+      <li><a href="Devin.html"><img class="icon" src="../icons/icon/Devin.png" width="32" height="32" alt="" loading="lazy"><strong>Devin</strong> <span class="summary">AI 编程工具 · 部分免费</span></a></li>
+      <li><a href="GitHub-Copilot.html"><img class="icon" src="../icons/icon/GitHub Copilot.png" width="32" height="32" alt="" loading="lazy"><strong>GitHub Copilot</strong> <span class="summary">AI 编程工具 · 部分免费</span></a></li>
+      <li><a href="Trae.html"><img class="icon" src="../icons/icon/Trae.png" width="32" height="32" alt="" loading="lazy"><strong>Trae</strong> <span class="summary">AI 编程工具 · 部分免费</span></a></li>
+      <li><a href="v0.dev.html"><img class="icon" src="../icons/icon/v0.dev.png" width="32" height="32" alt="" loading="lazy"><strong>v0.dev</strong> <span class="summary">AI 编程工具 · 部分免费；🎁推荐奖励</span></a></li>
+      <li><a href="Windsurf.html"><img class="icon" src="../icons/icon/Windsurf.png" width="32" height="32" alt="" loading="lazy"><strong>Windsurf</strong> <span class="summary">AI 编程工具 · 部分免费</span></a></li>
+      <li><a href="ZCode.html"><img class="icon" src="../icons/icon/智谱清言.png" width="32" height="32" alt="" loading="lazy"><strong>ZCode</strong> <span class="summary">AI 编程工具 · 部分免费；搭配 GLM Coding Plan</span></a></li>
+      <li><a href="GroqCloud.html"><span class="icon" aria-hidden="true">G</span><strong>GroqCloud</strong> <span class="summary">AI 模型 API · 路由聚合 · 国内外推理云 · 部分免费</span></a></li>
+      <li><a href="OpenRouter.html"><span class="icon" aria-hidden="true">O</span><strong>OpenRouter</strong> <span class="summary">AI 模型 API · 路由聚合 · 国内外推理云 · 部分免费</span></a></li>
+      <li><a href="Together-AI.html"><span class="icon" aria-hidden="true">T</span><strong>Together AI</strong> <span class="summary">AI 模型 API · 路由聚合 · 国内外推理云 · 部分免费</span></a></li>
+      <li><a href="扣子-Coze.html"><span class="icon" aria-hidden="true">扣</span><strong>扣子 Coze</strong> <span class="summary">AI 智能体 · 工作流 · 龙虾生态 · 部分免费</span></a></li>
+      <li><a href="Dify.html"><span class="icon" aria-hidden="true">D</span><strong>Dify</strong> <span class="summary">AI 智能体 · 工作流 · 龙虾生态 · 部分免费；🎁推荐奖励</span></a></li>
+      <li><a href="n8n.html"><span class="icon" aria-hidden="true">n</span><strong>n8n</strong> <span class="summary">AI 智能体 · 工作流 · 龙虾生态 · 部分免费；🎁推荐奖励</span></a></li>
     </ul>
     <div class="foot">
       <p>
@@ -104,6 +125,37 @@
       </p>
     </div>
   </main>
+<script>
+(function () {
+  const search = document.getElementById("toolSearch");
+  const clear = document.getElementById("clearSearch");
+  const count = document.getElementById("resultCount");
+  const tools = Array.from(document.querySelectorAll("#toolList li"), (item) => ({
+    item, text: (item.querySelector("strong").textContent + " " + item.querySelector(".summary").textContent).toLowerCase()
+  }));
+  function filter() {
+    const q = search.value.trim();
+    const terms = q.toLowerCase().split(/\s+/);
+    let visible = 0;
+    for (const tool of tools) {
+      tool.item.hidden = !terms.every(term => tool.text.includes(term));
+      if (!tool.item.hidden) visible++;
+    }
+    clear.disabled = !search.value;
+    count.textContent = !q ? "共 " + tools.length + " 个工具"
+      : visible ? "找到 " + visible + " 个工具" : "没有匹配的工具，请换个关键词或清空搜索。";
+    const url = new URL(location.href);
+    if (q) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    if (url.href !== location.href && location.protocol !== "file:") history.replaceState(history.state, "", url);
+  }
+  search.value = new URLSearchParams(location.search).get("q") || "";
+  search.addEventListener("input", filter);
+  clear.addEventListener("click", () => { search.value = ""; filter(); search.focus(); });
+  search.closest(".filters").hidden = false;
+  filter();
+})();
+</script>
 <script src="../back-to-top.js"></script>
 </body>
 </html>

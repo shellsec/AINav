@@ -94,6 +94,9 @@
   const communityLink = m => "local-model-plan.html?variant=" + m.id + "#abliterated";
 
   function trialInfo() {
+    if (model.trial) return {
+      ...tasks[task], ...model.trial, art: ["local-studio-cup.png","下载陶杯输入图 · AI 示意图"]
+    };
     const item = window.localCommunityVariants?.find(v => v.id === model.id);
     if (!item) return tasks[task];
     return {
@@ -132,8 +135,9 @@
       <h2>${model.name}</h2><p class="variant">${model.spec}</p>
       <p>${model.size || "权重文件约 " + model.weight.toFixed(2) + " GiB，未计入运行时和缓存。"}</p>
       <p class="advice">${fit.reason}</p>
-      <p class="budget">${gpu.price ? gpu.ram + "GB 预设整机约 " + range(budget) : "复用整机 · 新增 ¥0"}</p>
+      <p class="budget">${gpu.price ? gpu.ram + "GB 预设整机约 " + range(budget) + (ram > gpu.ram ? "，升级至 " + ram + "GB 的差价另计" : "") : "复用整机 · 新增 ¥0"}</p>
       <div class="sources">${ext(model.url,model.community ? "原版模型" : "模型与工作流")}${model.weights ? ext(model.weights,model.community ? "社区权重" : "模型权重") : ""}
+      ${(model.refs || []).map(([label,url]) => ext(url,label)).join("")}
       ${model.community ? `<a href="${communityLink(model)}">用途与原版对照测试</a>` : ""}<a href="local-ai.html?tool=${model.tool}">${tool.title} 部署清单</a>
       ${fit.ok ? '<a href="#cost" id="jump-cost">估算成品成本 ↓</a>' : '<button id="alternative" class="link">查看其他方案</button>'}</div>`;
     if (fit.ok) $("jump-cost").onclick = e => { e.preventDefault(); $("cost").scrollIntoView(); };
@@ -152,19 +156,19 @@
       ? `<strong>社区实测参考</strong>　${bench.text} ${ext(bench.url,"查看原始记录")}<br>记录来自其他机器，不能保证复现同一速度。${bench.ram && bench.ram !== ram ? "原机内存 " + bench.ram + "GB，与当前选择不同。" : ""}`
       : "本组合按公开资料和容量估算，暂无本站核对过的同卡同模型测速。请记录首次加载、第二次生成和成品可用率。";
     $("trial").hidden = $("cost").hidden = !fit.ok;
-    const art = model.community ? taskInfo.art : {
+    const art = taskInfo.art || (!model.community && {
       text: ["local-studio-cup.png","陶杯商品图 · 试写详情页"],
       video: ["local-studio-cup.png","陶杯分镜参考 · 静态示意"],
       image: ["local-studio-cup.png","从主图到特写，再到使用场景"],
       voice: ["art/voice.jpg","语音转写 · 录音环境示意"]
-    }[task];
+    }[task]);
     $("reference-art").hidden = !art;
     if (fit.ok && art) {
       $("reference-art").href = $("trial-art").src = art[0];
-      $("reference-art").toggleAttribute("download", !!model.community);
+      $("reference-art").toggleAttribute("download", !!taskInfo.art);
       $("trial-art").alt = art[1];
-      $("trial-art").style.objectFit = model.community ? "contain" : "";
-      $("trial-caption").textContent = art[1] + (model.community ? " ↗" : " · AI 示意图 ↗");
+      $("trial-art").style.objectFit = taskInfo.art ? "contain" : "";
+      $("trial-caption").textContent = art[1] + (taskInfo.art ? " ↗" : " · AI 示意图 ↗");
     }
     $("how").textContent = model.how;
     $("sample").textContent = taskInfo.prompt;
@@ -173,7 +177,7 @@
     $("compare-title").textContent = "对比设备 · " + model.name;
     $("rows").innerHTML = profiles.map(g => {
       const result = match(g, ram, model);
-      const speed = model.community ? measured(g,model,task) : example(g.id,model.id,task);
+      const speed = model.community || model.trial ? measured(g,model,task) : example(g.id,model.id,task);
       return `<tr class="${g.id === gpu.id ? "chosen" : ""}">
         <td><button data-id="${g.id}" aria-pressed="${g.id === gpu.id}">${g.name}</button></td>
         <td data-label="单卡样本">${g.source ? ext(priceUrl(g), money(g.price)) : "复用"}</td>
@@ -247,10 +251,11 @@
       "", gpu.note, "", model.spec, "", fit.label + "。 " + fit.reason, "",
       ...(model.community ? ["[原版模型](" + model.url + ")", "[社区权重](" + model.weights + ")",
         "[用途与原版对照测试](" + new URL(communityLink(model), location.href) + ")"] : ["[模型说明](" + model.url + ")"]), "",
+      ...(model.trial ? ["[模型权重](" + model.weights + ")", ...(model.refs || []).map(([label,url]) => "[" + label + "](" + url + ")"), ""] : []),
       "## " + tool.title + " 部署", "", "[项目文档](" + (tool.guide || "https://github.com/" + tool.repo) + ")",
       "", tool.requires, "", ...tool.steps.map(step => "- [ ] " + step), "", tool.privacy,
       "", "## 试跑与验收", "", model.how, "",
-      ...(t.art ? ["[审稿样图](" + new URL(t.art[0], location.href) + ")", ""] : []),
+      ...(t.art ? ["[输入样图](" + new URL(t.art[0], location.href) + ")", ""] : []),
       t.prompt, "", t.check, "",
       "- [ ] 记录第二次生成所需时间、显存峰值和实际可用率。", ""
     ];

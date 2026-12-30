@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
   <link rel="stylesheet" href="local-community.css?v=20261230">
-  <title>本地模型横评 — Qwen4 · 新模型与实测速度 · 整机预算 — AINav</title>
-  <meta name="description" content="2026 年 12 月本地模型指南。按任务比较 Qwen4、MiniCPM5、Gemma 4、Muse Glimmer 与 Abliterated / Uncensored 社区版，查看 GGUF 体积、解码速度、整机预算和试跑命令。">
+  <link rel="stylesheet" href="local-model-tasks.css">
+  <title>本地模型横评 — 推理、图片、视频与语音 · 12 类本地任务 — AINav</title>
+  <meta name="description" content="2026 年 12 月本地模型指南。按推理、代码、文生图、参考图编辑、文生视频、图生视频、配音、字幕、检索与 3D 等任务，比较硬件、生成耗时和 Abliterated / Uncensored 社区版。">
   <link rel="canonical" href="https://aiv123.com/local-model-plan.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="本地模型横评 — Qwen4 · 新模型与实测速度 · 整机预算">
-  <meta property="og:description" content="Qwen4 多平台试跑、显存与主存搭配，按输出长度估算等待时间。">
+  <meta property="og:title" content="本地模型横评 — 推理、图片、视频与语音 · 12 类本地任务">
+  <meta property="og:description" content="从推理排单到生成有声短片，按任务比较本地模型、社区版、硬件与实测耗时。">
   <meta property="og:url" content="https://aiv123.com/local-model-plan.html">
   <meta property="og:site_name" content="AINav">
   <meta name="twitter:card" content="summary">
@@ -125,13 +126,23 @@
 
   <div class="cp-wrap">
     <h1>本地模型横评</h1>
-    <p class="cp-subtitle">按任务与内存选模型，比较 Qwen4 等原版和 Abliterated / Uncensored 社区版，查看文件大小、实测速率与整机预算。</p>
-    <p class="cp-updated-line"><span class="cp-updated">核对于 2026-12-29</span>　电脑本地部署 · 消费级单卡与统一内存</p>
+    <p class="cp-subtitle">按交付任务选本地模型，比较推理、生图、修图、视频、配音和 3D 工作流，核对硬件与实测产能。</p>
+    <p class="cp-updated-line"><span class="cp-updated">核对于 2026-12-30</span>　电脑本地部署 · 消费级单卡与统一内存</p>
 
     <nav class="lm-browse" aria-label="本页目录">
-      <a href="#qwen4">千问 4</a><a href="#choices">按设备选模型</a><a href="#abliterated">低拒答 · Abliterated / Uncensored</a><a href="#size">文件大小</a>
+      <a href="#use-cases">12 类任务</a><a href="#qwen4">千问 4</a><a href="#choices">按设备选模型</a><a href="#abliterated">低拒答 · Abliterated / Uncensored</a><a href="#size">文件大小</a>
       <a href="#speed">生成速度</a><a href="#trial">试跑命令</a><a href="local-hardware.html">整机价格 →</a><a href="local-studio.html">OPC 服务预算 →</a>
     </nav>
+
+    <section class="lm-extra use-cases" id="use-cases" aria-labelledby="use-heading" hidden>
+      <div class="lm-line">
+        <h2 id="use-heading">想在本机做出什么？</h2>
+        <span class="lm-note">12 类任务 · 选一项看配置、试跑与验收</span>
+      </div>
+      <div class="use-choices" role="group" aria-label="按交付任务查看模型"></div>
+      <article class="use-card" id="use-card" aria-label="选中任务的试跑方案"></article>
+      <p class="use-note">配图是示意或工坊素材。按第三方同一配置逐项折算，未含选片、返工与剪辑，实际交付另计。<a href="#abliterated">比较 6 个低拒答社区版 ↓</a></p>
+    </section>
 
     <section class="lm-start" id="qwen4">
       <div>
@@ -187,6 +198,7 @@
       </div>
       <p>差评里有粗话，模型就跳过整条售后诉求？拿同一批脱敏材料，试试社区版能否保留原意、少漏字段。原版已经做得好，就继续用原版。</p>
       <p><strong>Abliterated</strong> 通常通过修改权重减弱拒答倾向，Heretic 是其中一种工具。<strong>Uncensored</strong> 是作者使用的宽泛标签，也可能采用偏好训练。两类有交集，标签无法保证准确率或零拒答。<a href="https://arxiv.org/abs/2406.11717">拒答方向研究 ↗</a></p>
+      <p><strong>图片和视频也有社区版吗？</strong>　有。<a href="?use=edit#use-cases">Qwen 图像编辑</a> 和 <a href="?use=video#use-cases">MiniMax H3 视频</a> 案例里列出的社区组件改动了文字编码器。生成画面的主模型另选，常规版测速也需要重新验证。下面 6 款主要处理文字和看图任务。</p>
       <div class="variant-grid" id="variant-grid" hidden>
         <div>
           <div class="lm-line variant-key"><strong>选一项任务看试跑方案</strong><span>主权重 · GB</span></div>
@@ -321,9 +333,10 @@
     </div>
   </div>
 
-  <script src="local-hardware-data.js?v=20261230"></script>
+  <script src="local-hardware-data.js?v=20261230b"></script>
   <script src="local-community.js?v=20261230"></script>
-  <script src="local-capacity.js?v=20261230"></script>
+  <script src="local-capacity.js?v=20261230b"></script>
+  <script src="local-model-tasks.js"></script>
   <script>
     (function () {
       const controls = document.querySelectorAll("[data-tokens]");
@@ -354,7 +367,7 @@
     })();
   </script>
   <script src="plan-nav.js" data-active="local-model-plan.html"></script>
-  <script src="plan-meta-i18n.js?v=20261230"></script>
+  <script src="plan-meta-i18n.js?v=20261230b"></script>
   <script src="thinking-framework.js"></script>
 <script src="./back-to-top.js"></script>
 </body>

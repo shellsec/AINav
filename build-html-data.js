@@ -299,6 +299,8 @@ const localSections = {
   vision: "AI-开源模型-0", search: "ext-rag-vector",
 };
 const presets = {
+  ltx25: ["5060ti", "LTX 2.5 LTX2.5 Lightricks 图生视频 图生有声视频 I2V 同步音频 5060 Ti 16G 128G", 128],
+  qedit2511: ["5060ti", "Qwen Image Edit 2511 千问改图 图片编辑 参考图编辑 商品换背景 换景 Lightning GGUF 5060 Ti 16G", 64],
   cpm2heretic: ["cpu", "MiniCPM5 2B Heretic abliterated Abiray CPU 128G 差评转工单 客诉整理", 128],
   gemmaheretic: ["5060ti", "Gemma4 E4B Heretic abliterated spale04 5060 Ti 16G 游戏对白汉化 台词翻译"],
   cpm15fit: ["5060ti", "MiniCPM5 15B A2.5B FIT abliterated SC117 5060 Ti 16G 访谈剪辑标注 字幕"],
@@ -324,7 +326,7 @@ const modelCards = hardware.models.map(m => {
   const category = m.tasks[0];
   const runtime = localCatalog.tools.find(t => t.id === m.tool).title;
   return {
-    id: "model-" + m.id, category, title: m.name, link: m.weights || m.url, added: m.community ? "2026-12-30" : "2026-12-29",
+    id: "model-" + m.id, category, title: m.name, link: m.weights || m.url, added: m.community || m.trial ? "2026-12-30" : "2026-12-29",
     subtitle: [hardware.tasks[category].name, m.spec, runtime].join(" · "),
     en: "Local " + ({ video: "video generation", text: "writing", code: "coding", image: "image generation",
       vision: "image understanding", voice: "transcription", search: "embeddings" })[category] + " with " + runtime,

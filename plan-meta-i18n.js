@@ -9,8 +9,8 @@
       en: { h1: "AI Model Selection Guide", sub: "Compare local Qwen4 with Qwen4-Max, MiniMax M4 and GLM-5.4 in the cloud. Earlier rankings retain their original dates." },
     },
     "local-model-plan.html": {
-      zh: { h1: "本地模型横评", sub: "按任务与内存选模型，比较 Qwen4 等原版和 Abliterated / Uncensored 社区版，查看文件大小、实测速率与整机预算。" },
-      en: { h1: "Local Model Guide", sub: "Compare original and Abliterated / Uncensored models by task and memory, then check file sizes, measured speeds and build costs." },
+      zh: { h1: "本地模型横评", sub: "按交付任务选本地模型，比较推理、生图、修图、视频、配音和 3D 工作流，核对硬件与实测产能。" },
+      en: { h1: "Local Model Guide", sub: "Choose local models for reasoning, images, video, speech or 3D. Compare hardware needs and reported throughput." },
     },
     "edge-model-plan.html": {
       zh: { h1: "端侧模型", sub: "手机 / 边缘设备上跑 LLM：OlliteRT、Gemma 4 E2B、MiniCPM5 等；电脑本地请看本地模型页。" },

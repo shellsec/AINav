@@ -93,6 +93,20 @@ test("the generated navigation exposes every model, with legal query parameters"
   assert.deepEqual(found,new Set(models.map(m => m.id)));
 });
 
+test("reference image trials use their own measured workload and RAM presets", () => {
+  const index = read("index.html");
+  for (const [id,ram,seconds] of [["qedit2511",64,27.19],["ltx25",128,85]]) {
+    const m = model(id), result = benchmark["5060ti/" + id];
+    assert.ok(index.includes("local-hardware.html?gpu=5060ti&amp;ram=" + ram + "&amp;model=" + id + '"'));
+    assert.ok(m.trial.prompt && m.trial.check);
+    assert.ok(match(gpu("5060ti"),ram,m).ok);
+    assert.ok(!match(gpu("5060"),ram,m).ok);
+    assert.equal(result.reference,seconds/60);
+    assert.equal(result.seconds,seconds);
+  }
+  assert.equal(suggest(gpu("5060ti"),64,"image").id,"klein");
+});
+
 test("community cards link to text-only weight estimates without changing default recommendations", () => {
   const index = read("index.html");
   const cards = index.split("<article ").map(s => s.split("</article>",1)[0]);

@@ -111,6 +111,16 @@ const localCapacity = (() => {
       url: qwenSheet+"#page=16",
       text: "5060 Ti 16GB、i7-13700K、32GB 主存，llama.cpp b13098。UD-Q4_K_XL（3260a77d）、128K 窗口、8 位 KV、MTP 2、9 GiB 专家缓存，两次启动后解码中位数 82.2 tok/s。该版本文件约 36.24 GB。"
     },
+    "5060ti/qedit2511": {
+      name: "Qwen-Image-Edit-2511", short: "27.19 秒 / 张", seconds: 27.19, reference: 27.19/60,
+      url: "https://vramready.com/models/qwen-image-edit/",
+      text: "5060 Ti 16GB，Q4_K_M GGUF + Lightning BF16 4 步 LoRA，1024 × 1024 参考图编辑，CFG 1、Euler / simple，实测 27.19 秒/张，显存峰值 15.9 GB。公开记录未列主存容量，批量与多图编辑需重测。"
+    },
+    "5060ti/ltx25": {
+      name: "LTX-2.5 22B Distilled", short: "85 秒 / 5 秒横片", seconds: 85, reference: 85/60, ram: 128,
+      url: "https://sobolewski.pro/blog/local-ai-video-generation-dgx-spark",
+      text: "5060 Ti 16GB + 128GB 主存，Ubuntu 26.04、ComfyUI 0.45、CUDA 13。LTX-2.5 22B 蒸馏版和 Gemma 4 12B 均为 INT8。官方两阶段图生视频模板，24 fps 含同步音频。热机单任务从入队到输出 MP4，1280 × 704 的 5 秒横片用时 85 秒，704 × 1280 的 8 秒竖片用时 128–152 秒。下方按横片估算。"
+    },
     "5060ti/klein": {
       name: "FLUX.2 klein 4B", short: "2.85 秒 / 张", seconds: 2.85, reference: 2.85/60, ram: 32,
       url: "https://vramready.com/benchmarks/",

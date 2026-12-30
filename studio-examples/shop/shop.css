@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eaece6;color:#173f30;font:14px/1.4 "PingFang SC","Microsoft YaHei",sans-serif}
+h1{margin:0}
+button{background:none;color:inherit;padding:0;border:0;font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #1163ac;outline-offset:3px}
+button:disabled{cursor:default;opacity:.72}
+.screen{display:flex;flex-direction:column;max-width:480px;margin:0 auto;height:100vh;height:100dvh;background:#fffefa}
+header,.section,.pay,.qty,.row,.brand,.pay>div{display:flex;align-items:center}
+header,.section,.pay{justify-content:space-between}
+header{min-height:56px;padding:0 19px;flex:none}
+.brand{gap:10px;font-weight:900;font-size:21px;letter-spacing:-1px}
+.mark{position:relative;display:inline-block;height:22px;width:24px;background:#fe7822;border-radius:44% 48% 52% 49%;transform:rotate(-10deg);margin-top:2px}
+.mark:before{content:"";position:absolute;top:-6px;right:-3px;width:13px;height:8px;background:#19523b;border-radius:99% 2%}
+.store,.history{font-size:12px;color:#3b604c}
+.history{font-weight:600;border-bottom:1px solid}
+.back,.link{color:#1d6242;font-weight:600}
+main{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:0 16px}
+.hero{position:relative;overflow:hidden;background:#ffd45e;border-radius:17px;padding:20px 17px;height:134px;font-size:12px}
+.hero img{position:absolute;width:44%;height:100%;object-fit:contain;top:0;right:0;transform:rotate(-8deg)}
+.kicker{font-size:13px;font-weight:bold;letter-spacing:.08em}
+h1{font-size:clamp(24px,7.7vw,34px);line-height:1.25;margin:5px 0 8px;letter-spacing:-.05em;font-weight:900}
+.section{height:44px;color:#6c7367;font-size:12px}
+.section b{font-size:16px;color:#173f30}
+.row{gap:11px;padding:10px 0;border-top:1px solid #e9eade}
+.row img{width:70px;height:68px;padding:3px;object-fit:contain;background:#fff3dd;border-radius:12px}
+.row+.row img{background:#eff4dc}
+.row+.row+.row img{background:#ffebe5}
+.spec{flex:1}
+.spec b{font-size:15px}
+.sub{font-size:11px;color:#666f61;white-space:nowrap;margin:2px 0 4px}
+.price{font-size:16px;font-weight:bold;color:#bc431d;font-variant-numeric:tabular-nums}
+.qty{gap:7px;font-weight:700}
+.qty button{border-radius:50%;width:32px;height:32px;font-size:23px;line-height:30px;color:#174735;background:#e8f0e6}
+.qty .plus{background:#174735;color:white}
+.qty button:active,.pay button:active{transform:scale(.96)}
+.check{text-align:right}
+.check b{display:block}
+.notice{text-align:center;font-size:11px;margin:9px 0 12px;color:#717869}
+footer{padding:6px 14px max(12px,env(safe-area-inset-bottom));flex:none}
+.pay{background:#174735;color:white;padding:6px 6px 6px 18px;border-radius:40px;min-height:58px}
+.pay span{font-size:13px;color:#ecf3dc}
+.pay strong{font-size:20px;margin-left:8px}
+.pay button{background:#ffd45e;color:#163c28;min-width:120px;padding:0 14px;height:46px;border-radius:25px;font-weight:800}
+.pay .cancel{color:white;background:none;padding:0 5px;min-width:0}
+.receipt,.location{text-align:center;border-radius:16px;background:#fff2c3;padding:16px 10px}
+.receipt strong{display:block;letter-spacing:5px;font-size:41px;line-height:1.28}
+.location{padding:15px 0;font-size:15px;font-weight:bold}
+@media(max-width:360px){header{padding:0 14px}.row{gap:7px}.row img{width:54px;height:54px}.qty{gap:5px}.qty button{height:28px;width:28px;line-height:27px}.pay button{min-width:102px}.pay strong{font-size:17px}.sub{font-size:10px}.hero{padding-left:14px}.hero img{width:42%}}
+@media(prefers-reduced-motion:reduce){button{transform:none!important}}

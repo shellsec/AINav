@@ -1,0 +1,37 @@
+{
+  "start": "2026-12-30T02:46:03.110+00:00",
+  "end": "2026-12-30T02:46:07.193+00:00",
+  "seconds": 4.0839,
+  "media": {
+    "photos/01.jpg": "JPEG · 1024 × 1024",
+    "photos/02.jpg": "JPEG · 1024 × 1024",
+    "photos/03.jpg": "JPEG · 1024 × 1024",
+    "photos/04.jpg": "JPEG · 1024 × 1024",
+    "photos/05.jpg": "JPEG · 1024 × 1024",
+    "photos/06.jpg": "JPEG · 1024 × 1024",
+    "voice.wav": "WAV · 48 kHz · 15 s",
+    "morning-blue.mp4": "规格通过 · 1080×1920 · 9:16 · 15 秒 · H.264 + AAC"
+  },
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "24/1",
+      "duration": "15.000000",
+      "nb_frames": "360"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "15.000000",
+      "nb_frames": "706"
+    }
+  ],
+  "captions": 3,
+  "decode": "PASS"
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" fill="none">
+  <defs>
+    <linearGradient id="lid" x2=".8" y2="1">
+      <stop stop-color="#63f0dc"/><stop offset="1" stop-color="#219cba"/>
+    </linearGradient>
+    <linearGradient id="side" x2="1" y2="0">
+      <stop stop-color="#147b92"/><stop offset="1" stop-color="#064860"/>
+    </linearGradient>
+    <pattern id="plane" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 11 22 0l22 11-22 11z" stroke="#63dfd5" stroke-width=".6" opacity=".28"/>
+    </pattern>
+    <g id="tray" stroke="#7cefe4" stroke-linejoin="round">
+      <path d="m0 0 78 39v21L0 21z" fill="url(#side)"/>
+      <path d="M78 39 156 0v21L78 60Z" fill="#062a42"/>
+      <path d="m0 0 78-39 78 39-78 39Z" fill="#177d91"/>
+      <path d="m11 14 35 17.5" stroke="#092b46" stroke-width="6" stroke-linecap="round"/>
+      <path d="m11 14 23 11.5" stroke="#96fff0" stroke-width="2" stroke-linecap="round"/>
+      <path d="M61 38v4m7-1v4" stroke-width="3" stroke="#c4ffb4"/>
+      <path d="M89 44v5m6-8v5m6-8v5m6-8v5m6-8v5m6-8v5m6-8v5m6-8v5m6-8v5m6-8v5" opacity=".65"/>
+    </g>
+  </defs>
+  <path fill="url(#plane)" d="M0 0h320v210H0z"/>
+  <g stroke="#51dacc" stroke-width="1.5" opacity=".75">
+    <path d="M10 78h32l70 35m166-78-47 24m89 114h-22l-82-41M51 195l84-42m123-44 38-19h24M112 75 67 53V19"/>
+    <path d="M81 104 42 124H9m227 27 27 13v44M115 52 90 40V24m163 101 36 18h31"/>
+    <g fill="#9cfbe9"><circle cx="67" cy="19" r="3"/><circle cx="90" cy="24" r="2"/><circle cx="278" cy="35" r="3"/><circle cx="51" cy="195" r="3"/><circle cx="42" cy="124" r="2"/><circle cx="289" cy="143" r="2"/></g>
+  </g>
+  <path d="m66 144 105 52 105-52-105-52z" fill="#001d32" opacity=".6"/>
+  <use href="#tray" x="93" y="119"/>
+  <use href="#tray" x="93" y="91"/>
+  <use href="#tray" x="93" y="63"/>
+  <g stroke-linejoin="round">
+    <path d="m93 63 78-39 78 39-78 39Z" fill="url(#lid)" stroke="#a4fbed"/>
+    <path d="m113 63 58-29 58 29-58 29Z" stroke="#a4fbed"/>
+    <g transform="matrix(1 .5 -1 .5 171 62)" stroke="#0a536d" stroke-width="2">
+      <path d="M-15-20v-9m6 9v-9m6 9v-9m6 9v-9m6 9v-9m6 9v-9M-15 20v9m6-9v9m6-9v9m6-9v9m6-9v9m6-9v9" id="pins"/>
+      <use href="#pins" transform="rotate(90)"/>
+      <rect x="-20" y="-20" width="40" height="40" rx="3" fill="#0a425e"/>
+      <rect x="-13" y="-13" width="26" height="26" rx="2" fill="#86fbe8"/>
+      <path d="M-9 0H9M0-9V9" opacity=".4"/>
+    </g>
+  </g>
+</svg>

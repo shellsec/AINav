@@ -1,0 +1,26 @@
+diff --git a/index.html b/index.html
+index 15c092e..11f704a 100644
+--- a/index.html
++++ b/index.html
+@@ -14,6 +14,10 @@ article{position:absolute;inset:0;display:flex;flex-direction:column;text-align:
+ h1{margin:1cqw 0;font-size:13cqw;line-height:1.15;letter-spacing:-.05em;color:#153d2f;text-shadow:0 1.1cqw #fff6ce}
+ #kicker{font-weight:700;font-size:3.7cqw}
+ p{white-space:pre-line;font-size:4cqw;line-height:1.65;font-weight:600;margin:3cqw 0 6cqw}
++#level-wrap{position:relative;display:flex;align-items:center;margin:-2.5cqw 0 4.5cqw;padding-left:3.5cqw;border:1px solid #184e4040;border-radius:4cqw;background:#fff9df;color:#43604c;font-size:3.65cqw;font-weight:600;box-shadow:0 .75cqw #9e601326}
++#level-wrap::after{content:"";position:absolute;right:3.6cqw;top:39%;width:1.7cqw;height:1.7cqw;border:solid #184e40;border-width:0 .55cqw .55cqw 0;transform:rotate(45deg);pointer-events:none}
++#level{appearance:none;-webkit-appearance:none;cursor:pointer;padding:2.4cqw 8.4cqw 2.4cqw 3.6cqw;background:transparent;color:#143e2c;border:none;border-radius:4cqw;font:inherit;font-size:4cqw;line-height:1.5;font-weight:700}
++#level:focus-visible{outline:3px solid #b8490a;outline-offset:1px}
+ button{color:white;background:#184e40;cursor:pointer;border:0;border-radius:8cqw;font:700 4.5cqw/1.4 inherit;font-family:inherit;font-weight:700;font-size:4.5cqw;padding:3.8cqw 11cqw;box-shadow:0 1.4cqw #0b352a}
+ button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #e05212;outline-offset:4px}
+ small{position:absolute;bottom:2.1%;font-size:3.05cqw;color:#fffceb;font-weight:600}
+@@ -21,6 +25,8 @@ small{position:absolute;bottom:2.1%;font-size:3.05cqw;color:#fffceb;font-weight:
+ <body><main>
+ <canvas id="play" width="780" height="1240" aria-label="左右移动果篮，接住橙色蜜橘，避开绿色青果"></canvas>
+ <div id="heads" hidden><b id="score"></b><b id="time"></b><button id="pause">暂停</button></div>
+-<article id="overlay"><span id="kicker">巷口果铺　·　秋收挑战</span><h1 id="title">橘子当班</h1><p id="description">左右拖动果篮，接住橙色蜜橘
+-青果扣两分，30 秒拿到 12 分过关</p><button id="start">开始采摘</button><small>手指、鼠标或方向键操作　·　无现金奖励</small></article>
++<article id="overlay"><span id="kicker">巷口果铺　·　秋收挑战</span><h1 id="title">橘子当班</h1><p id="description">接住橙色蜜橘，碰到青果扣 2 分
++左右拖动果篮，30 秒内达标过关</p>
++<label id="level-wrap">难度<select id="level"><option value="12" selected>初次来 · 12 分</option><option value="25">高手挑战 · 25 分</option></select></label>
++<button id="start">开始采摘</button><small>手指、鼠标或方向键操作　·　无现金奖励</small></article>
+ </main><script src="orchard.js"></script></body></html>

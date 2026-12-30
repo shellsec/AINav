@@ -1,0 +1,348 @@
+{
+  "name": "AINav 商品上新 · 本地编排",
+  "id": "AINavProduct0001",
+  "active": false,
+  "nodes": [
+    {
+      "name": "接收工单",
+      "id": "9182dcca-a3da-400c-9c74-3670f5949800",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ainav-product",
+        "responseMode": "onReceived",
+        "options": {
+          "responseCode": {
+            "values": {
+              "responseCode": 202
+            }
+          }
+        }
+      },
+      "webhookId": "9182dcca-a3da-400c-9c74-3670f5949880"
+    },
+    {
+      "name": "检查标识格式",
+      "id": "9182dcca-a3da-400c-9c74-3670f5949801",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9182dcca-a3da-400c-9c74-3670f5949881",
+              "leftValue": "={{ $json.body.job }}",
+              "rightValue": "^[a-f0-9]{32}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "9182dcca-a3da-400c-9c74-3670f5949882",
+              "leftValue": "={{ $json.body.token }}",
+              "rightValue": "^[a-f0-9]{64}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "拆单报价与分镜",
+      "id": "9182dcca-a3da-400c-9c74-3670f5949802",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8791/internal/step",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "stage",
+              "value": "plan"
+            },
+            {
+              "name": "job",
+              "value": "={{ $json.body.job }}"
+            },
+            {
+              "name": "token",
+              "value": "={{ $json.body.token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 3600000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "商品图制作",
+      "id": "9182dcca-a3da-400c-9c74-3670f5949803",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8791/internal/step",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "stage",
+              "value": "visual"
+            },
+            {
+              "name": "job",
+              "value": "={{ $json.job }}"
+            },
+            {
+              "name": "token",
+              "value": "={{ $json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 3600000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "口播合成",
+      "id": "9182dcca-a3da-400c-9c74-3670f5949804",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8791/internal/step",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "stage",
+              "value": "voice"
+            },
+            {
+              "name": "job",
+              "value": "={{ $json.job }}"
+            },
+            {
+              "name": "token",
+              "value": "={{ $json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 3600000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "生成与合成视频",
+      "id": "9182dcca-a3da-400c-9c74-3670f5949805",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1250,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8791/internal/step",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "stage",
+              "value": "video"
+            },
+            {
+              "name": "job",
+              "value": "={{ $json.job }}"
+            },
+            {
+              "name": "token",
+              "value": "={{ $json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 3600000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "验收打包",
+      "id": "9182dcca-a3da-400c-9c74-3670f5949806",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1500,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8791/internal/step",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "stage",
+              "value": "pack"
+            },
+            {
+              "name": "job",
+              "value": "={{ $json.job }}"
+            },
+            {
+              "name": "token",
+              "value": "={{ $json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 3600000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "接收工单": {
+      "main": [
+        [
+          {
+            "node": "检查标识格式",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "检查标识格式": {
+      "main": [
+        [
+          {
+            "node": "拆单报价与分镜",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "拆单报价与分镜": {
+      "main": [
+        [
+          {
+            "node": "商品图制作",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "商品图制作": {
+      "main": [
+        [
+          {
+            "node": "口播合成",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "口播合成": {
+      "main": [
+        [
+          {
+            "node": "生成与合成视频",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "生成与合成视频": {
+      "main": [
+        [
+          {
+            "node": "验收打包",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "timezone": "Asia/Shanghai"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "before": {
+    "status": "mismatch",
+    "rows": [
+      {
+        "sku": "GY-01",
+        "name": "金橘浪花",
+        "expected": 1600,
+        "actual": 1800,
+        "reason": "渠道价偏高"
+      },
+      {
+        "sku": "GY-02",
+        "name": "山野青提",
+        "expected": 1800,
+        "actual": 1600,
+        "reason": "渠道价偏低"
+      }
+    ],
+    "expectedTotal": 15100,
+    "actualTotal": 15100
+  },
+  "after": {
+    "status": "match",
+    "rows": [],
+    "expectedTotal": 15100,
+    "actualTotal": 15100
+  },
+  "blocked": {
+    "status": "blocked",
+    "rows": [
+      {
+        "sku": "GY-01",
+        "name": "金橘浪花",
+        "expected": 1600,
+        "actual": 1400,
+        "reason": "生效时段不同，先核促销规则"
+      },
+      {
+        "sku": "GY-02",
+        "name": "山野青提",
+        "expected": 1800,
+        "actual": null,
+        "reason": "渠道价表缺行"
+      },
+      {
+        "sku": "GY-05",
+        "name": "海盐鲜橙",
+        "expected": 2000,
+        "actual": null,
+        "reason": "渠道价表编号重复"
+      }
+    ],
+    "expectedTotal": 15100,
+    "actualTotal": 15100
+  }
+}

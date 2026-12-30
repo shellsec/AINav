@@ -1,0 +1,46 @@
+<view class="screen">
+  <view class="header">
+    <block wx:if="{{screen==='shop'}}">
+      <view class="brand"><view class="mark"></view>巷口果铺</view>
+      <button wx:if="{{hasTicket}}" class="history" data-action="ticket" bindtap="tap">{{pending?'待取货 '+no:'取货记录'}} ›</button>
+      <view wx:else class="store">南门店 · 到店自提</view>
+    </block>
+    <block wx:else>
+      <button class="back" data-action="back" bindtap="tap">‹ 返回果铺</button>
+      <view class="bold">{{screen==='confirm'?'我的购物袋':'取货凭证'}}</view>
+    </block>
+  </view>
+  <scroll-view scroll-y class="main">
+    <view class="body">
+      <view class="hero" wx:if="{{screen==='shop'}}">
+        <view class="kicker">今日鲜果</view><view class="heading">橘子正甜！</view>下单取号，到店取货
+        <image src="/art/hero.png" mode="aspectFit"/>
+      </view>
+      <view wx:elif="{{screen==='ticket'}}" class="receipt">
+        <view>{{used?'本单已核销':'到店出示取货号'}}</view><view class="number">{{no}}</view><view>巷口果铺 · 南门店</view>
+      </view>
+      <view wx:else class="location">南门店自提　09:00–20:00</view>
+      <view class="section"><view class="bold">{{screen==='shop'?'挑点新鲜的':screen==='confirm'?'核对商品':'本单明细'}}</view>
+        <button wx:if="{{screen==='confirm'}}" class="back" data-action="clear" bindtap="tap">清空</button>
+        <view wx:else>{{screen==='shop'?'每日 09:00–20:00':count+' 件'}}</view>
+      </view>
+      <view class="row" wx:for="{{screen==='shop'?goods:selected}}" wx:key="id">
+        <image class="pic {{item.id}}" src="/art/{{item.id}}.png" mode="aspectFit"/>
+        <view class="spec"><view class="bold">{{item.name}}</view><view class="sub">{{item.detail}}　{{item.unit}}</view><view class="price">¥{{item.price}}</view></view>
+        <view wx:if="{{screen==='ticket'}}" class="check">× {{item.num}}<view class="bold">¥{{item.subtotal}}</view></view>
+        <view wx:else class="qty">
+          <block wx:if="{{item.num}}">
+            <button aria-label="减少{{item.name}}" data-i="{{item.i}}" data-action="remove" bindtap="tap">−</button>
+            <text>{{item.num}}</text>
+          </block>
+          <button class="plus" aria-label="加购{{item.name}}" data-i="{{item.i}}" data-action="add" disabled="{{item.num===99}}" bindtap="tap">+</button>
+        </view>
+      </view>
+      <view class="notice">{{local?'仅本机演示':'当前窗口演示'}} · 无需支付，不会发到门店</view>
+    </view>
+  </scroll-view>
+  <view class="footer"><view class="pay">
+    <view><text>{{screen==='shop'&&pending?'待取货 '+no:count?'共 '+count+' 件':'购物袋'}}</text><text class="sum" wx:if="{{count}}">¥{{total}}</text></view>
+    <button bindtap="tap" data-action="next" disabled="{{!count&&!pending}}">{{action}}</button>
+  </view></view>
+</view>

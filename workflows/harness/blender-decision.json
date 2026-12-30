@@ -1,0 +1,50 @@
+{
+  "environment": "2026-12-30，双路 Xeon E5-2699 v3，后台渲染结束后逐条从浏览器提交。",
+  "previous": "前两轮 MOBIUS 返回 503，无有效判断。第一轮与转台渲染重叠，服务未自动回退。未确定错误根因。",
+  "runs": [
+    {
+      "brief": "按三视图给桌面收音机做 Blender 外观建模，宽 180、深 90、高 100 毫米，交可编辑源文件和 GLB。",
+      "engine": "qwen",
+      "result": {
+        "action": "route",
+        "checks": {
+          "budget": null,
+          "extra": null,
+          "keywords": [
+            "blender"
+          ],
+          "modelRoute": "blender",
+          "unsupported": null,
+          "unverified": []
+        },
+        "engine": "Qwen3-0.6B Q8_0 · CPU + 规则",
+        "reasons": [],
+        "route": "blender",
+        "score": null,
+        "seconds": 4.1157
+      }
+    },
+    {
+      "brief": "按三视图给桌面收音机做 Blender 外观建模，宽 180、深 90、高 100 毫米，交可编辑源文件和 GLB。",
+      "engine": "mobius",
+      "result": {
+        "action": "route",
+        "checks": {
+          "budget": null,
+          "extra": 0.014684999564587712,
+          "keywords": [
+            "blender"
+          ],
+          "modelRoute": "blender",
+          "unsupported": null,
+          "unverified": []
+        },
+        "engine": "vllm-sr/mobius-1-flash-INT4",
+        "reasons": [],
+        "route": "blender",
+        "score": 0.9980837065530092,
+        "seconds": 13.6439
+      }
+    }
+  ]
+}

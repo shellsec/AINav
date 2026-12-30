@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>想象力实验室 · 突破思维定式，把猜想变成小实验 — AINav</title>
+<meta name="description" content="从一张错价菜单开始，练习独立观察、检索反例、跨领域类比和未来推演。自带可复现样本、研究出处、7 天练习与本地实验记录。">
+<link rel="canonical" href="https://aiv123.com/imagination.html">
+<link rel="stylesheet" href="imagination.css">
+<script>window.PROJECTS=[];</script>
+<script defer src="projects-creator.js"></script><script defer src="projects-ops.js"></script><script defer src="projects-studio.js"></script>
+<script defer src="studio-examples/imagination/compare.js"></script>
+<script defer src="imagination-core.js"></script><script defer src="imagination.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">AINav</a><h1>想象力实验室</h1>
+<nav><a href="#work">组装想法</a><a href="#practice">持续练习</a><a href="#sources">研究依据</a><a href="studio-projects.html">接单项目库</a></nav></div></header>
+<main class="wrap">
+  <section class="challenge" id="challenge">
+    <div class="intro">
+      <div class="hint">换个角度看问题　/　60 秒练习</div>
+      <h2>两份菜单合计一样，<br>你会同意发布吗？</h2>
+      <p>店长把 8 款饮料的价表交给你。手机端重新排了顺序，合计仍是 151 元。先做一次判断，再试试另一个行业的办法。</p>
+      <div id="guess" class="row"><button class="bright" value="yes">可以发布</button><button class="ghost" value="check">我想再查一下</button></div>
+      <div id="switches" class="row" hidden><button data-board="before">原稿</button><button data-board="after">修订稿</button><button data-board="blocked">促销稿</button><button class="again" id="retry">重来</button></div>
+      <small id="hint">可复现的模拟数据。想先做自己的题？<a href="#work">直接开始</a></small>
+    </div>
+    <div class="till" aria-label="店长主价表和手机稿">
+      <svg class="fruit" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="#ffa843"/><circle cx="70" cy="70" r="58" fill="#ffeeb7"/><circle cx="70" cy="70" r="53" fill="#ffad49"/><path d="M70 14v112M14 70h112M30 30l80 80m0-80-80 80" stroke="#ffeeb7" stroke-width="5"/><circle cx="70" cy="70" r="10" fill="#ffeeb7"/></svg>
+      <div id="master" class="bill"></div><div id="mobile" class="bill"></div>
+    </div>
+  </section>
+  <section id="reveal" hidden class="paper">
+    <div class="outcome"><div><h2 id="diagnosis" aria-live="polite"></h2><p id="explain"></p><div id="lines"></div></div>
+    <div><h3>借电商对账的办法，重新定义问题</h3><p>从“总价对不对”换成“同一家店、同一规格、同一时段，每个商品编号都一致吗”。有些差异要交给人判断。</p>
+    <div class="row"><a href="traffic.html">把这道题做成获客内容</a><a href="studio-examples/imagination/sample.zip" download>下载数据与代码</a><a href="studio-examples/reconcile/index.html">看原对账工具</a><a href="studio-examples/menu/index.html">自己改价</a></div></div></div>
+  </section>
+
+  <section id="work">
+    <div class="sectionhead"><div><h2>让一个老问题，长出新做法</h2><p>选一个练习，或带入你正在做的项目。先记下自己的解释，再向外找线索。</p></div><a href="#archive" id="count">我的实验</a></div>
+    <div class="picker"><label for="topicPicker">这次想研究什么？</label><select id="topicPicker"></select><button id="own" class="link">写自己的题</button><span id="storage" role="status"></span></div>
+    <div class="workbench">
+      <div class="paper editor">
+        <div class="tabs" id="tabs" aria-label="研究步骤"><button data-tab="observe">观察</button><button data-tab="search">调研</button><button data-tab="mix">组装</button><button data-tab="test">验证</button></div>
+        <section id="observe">
+          <h3>把亲眼所见和自己的解释分开</h3>
+          <p class="muted" id="context"></p>
+          <div class="grid"><label>谁遇到了麻烦<input id="person" maxlength="350" placeholder="例如，第一次来店的客人"></label>
+          <label>问题关键词<input id="topic" maxlength="70" placeholder="例如，最后一百米找路"></label></div>
+          <label>最近一次，具体发生了什么？<textarea id="observation" maxlength="750" rows="2" placeholder="写动作、时间、当时用的东西。先不写原因。"></textarea></label>
+          <label>我一直相信什么？<textarea id="belief" maxlength="500" rows="2" placeholder="写出一句可能被推翻的话"></textarea></label>
+          <div class="grid"><label>最先想到的解法<textarea id="first" rows="3" maxlength="600"></textarea></label><label>拿走最依赖的工具，再想一个<textarea id="second" rows="3" maxlength="600" placeholder="换成下一班店员，他会怎么做？"></textarea></label></div>
+          <div class="stepend"><button class="go" data-next="search">找支持和反例</button><a href="#practice">想不出来时，换个练习</a></div>
+        </section>
+        <section id="search" hidden>
+          <h3>同一个问题，朝相反的方向搜</h3><p class="muted">只用下面的关键词拼搜索词。点击搜索才会把对应词句交给外部网站，请勿填写客户私密信息。</p>
+          <label>公开检索词<input id="query" maxlength="70" placeholder="填写通用关键词，不写客户名称"></label>
+          <div id="channels"></div>
+          <p class="note">热度说明有人在搜，预算说明有人提出需求。两者都不能证明对方愿意为你的办法付钱。<a href="https://support.google.com/trends/answer/4365533?hl=zh-Hans" target="_blank" rel="noopener noreferrer">趋势数据口径</a></p>
+          <label>支持这个判断的事实<textarea id="support" rows="3" maxlength="800" placeholder="记录时间、行为或数据，同时写清它不能证明什么"></textarea></label>
+          <label>出处或访谈编号<input id="supportSource" maxlength="600" placeholder="公开链接或一条匿名观察的日期和编号"></label>
+          <a id="refA" target="_blank" rel="noopener noreferrer" hidden>打开支持材料 ↗</a>
+          <label>让你犹豫的反例或替代方案<textarea id="counter" rows="3" maxlength="800" placeholder="比如，某类门店的两套价格本来就该不同"></textarea></label>
+          <label>反例出处<input id="counterSource" maxlength="600" placeholder="链接或匿名记录编号"></label>
+          <a id="refB" target="_blank" rel="noopener noreferrer" hidden>打开反例材料 ↗</a>
+          <div class="stepend"><button class="go" data-next="mix">借别的行业试试</button><button class="link" data-next="observe">回到观察</button></div>
+        </section>
+        <section id="mix" hidden>
+          <h3>借走一种做法，留下原来的外壳</h3>
+          <p class="muted">选一种平时不会想到的做法。先看它解决了什么，再说它在哪些条件下会失灵。</p>
+          <div class="tools" id="lenses"></div>
+          <div id="caseStudy"><h4 id="lensTitle"></h4><p id="lensSource"></p><a id="origin" target="_blank" rel="noopener noreferrer"></a><p id="risk"></p></div>
+          <div class="propose"><b id="rule"></b><p id="suggestion"></p><button id="adopt" class="link">带入下面的方案</button></div>
+          <label>我的新办法<textarea id="idea" rows="3" maxlength="750" placeholder="谁，用什么，在什么时候，完成哪一个动作？"></textarea></label>
+          <h3 class="future-title">换个未来，它还成立吗？</h3>
+          <div class="tools" id="worlds"></div><p class="note" id="future"></p>
+          <label>即使预测错了，今天还能做什么？<textarea id="question" rows="2" maxlength="500"></textarea></label>
+          <div class="stepend"><button class="go" data-next="test">给想法一次检验</button><button class="link" data-next="search">补充证据</button></div>
+        </section>
+        <section id="test" hidden>
+          <h3>先定标准，再看结果</h3>
+          <p class="muted">把条件相近的前 N 次机会算进去，别只挑成功的。一次只回答一个问题。示例门槛可改，样本很小时只用于决定下一步。</p>
+          <label>怎么做最小试验？<textarea id="experiment" rows="3" maxlength="800" placeholder="给谁看什么？与什么做比较？试多久？"></textarea></label>
+          <label>每次做到什么算成功？<textarea id="measure" maxlength="450" rows="2" placeholder="例如，独立在两分钟内找出两处错价"></textarea></label>
+          <div class="metrics">
+            <label>计划样本数<input id="n" type="number" min="1" max="10000" step="1"></label>
+            <label>至少成功几次<input id="k" type="number" min="1" max="10000" step="1"></label>
+            <label>几天后复盘<input id="days" type="number" min="1" max="365" step="1"></label>
+          </div>
+          <label>何时暂停？下一轮改什么？<textarea id="fail" maxlength="550" rows="2"></textarea></label>
+          <p id="lockNote" class="note"></p>
+          <div class="stepend"><button class="go" id="lock">保存本轮标准</button><button class="link" data-next="mix">再想一种办法</button></div>
+        </section>
+      </div>
+      <aside class="notebook">
+        <div class="between"><h3>我的实验单</h3><button class="link" id="download">导出草稿 ↓</button></div>
+        <div id="summary"></div>
+        <a id="project" hidden></a>
+        <details id="ai"><summary>让 AI 专门挑错</summary><p>先留一份自己的答案。下方文字按当前输入组装，复制前请脱敏。此页不自动调用模型。</p>
+          <textarea id="prompt" aria-label="反方审稿提示词" rows="8" readonly></textarea><button id="copy" class="link">复制给我的模型</button><span id="copied" role="status"></span>
+        </details>
+        <small>每个题目单独保存草稿。只存当前浏览器，不向服务器发送输入。共享电脑请勿保留敏感内容。</small>
+        <button class="link" id="clear">重置当前草稿</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="sectionhead"><div><h2>我因为什么改了主意？</h2><p>保留当时的标准和后来的结果。没找到足够样本，也值得记下来。</p></div></div>
+    <div class="paper" id="journal"></div>
+  </section>
+  <section id="practice">
+    <div class="sectionhead"><div><h2>一周七种练法</h2><p>每天留下一条观察。隔一晚再看，昨天的问题可能有了别的解释。</p></div><button id="notesFile" class="link">下载练习记录 ↓</button></div>
+    <div class="paper routine"><div id="daysList"></div>
+      <div class="exercise">
+        <small id="dayLabel"></small><h3 id="lesson"></h3><p id="practiceTip"></p>
+        <label>今天的发现<textarea id="note" maxlength="700" rows="3" placeholder="我原以为……后来看到……下一次我会……"></textarea></label>
+        <div class="row"><button class="go" id="saveNote">记下这次发现</button><button class="link" id="useNote">带入自己的题</button><small id="savedNote" role="status"></small></div>
+        <div id="past"></div>
+      </div>
+    </div>
+  </section>
+  <section id="sources">
+    <div class="sectionhead"><div><h2>这些练习从哪来？</h2><p>研究给出线索，具体练法由本站设计。展开查看结论适用的范围和原始资料。</p></div></div>
+    <div class="paper papers">
+      <details><summary>越想越慢，点子也一定越来越差吗？</summary><p>Lucas 与 Nordgren 的八项研究发现，人们往往预期后来的想法更差，所测任务里的创意评价却常常持平或提高。卡住时换一个限制再想一轮。已经被实际证据否定的方案，仍要及时停手。</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7443938/">2020 · The creative cliff illusion ↗</a></details>
+      <details><summary>为什么要先写自己的两个答案？</summary><p>Doshi 与 Hauser 的短篇故事实验里，获得生成式 AI 点子的参与者写出的故事平均评价更好，作品之间也更接近。这里先独立想，再请 AI 反驳。研究没有验证这一顺序适合所有任务。</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532/">2024 · Science Advances 写作实验 ↗</a></details>
+      <details><summary>借鉴外行，怎样避免只学到样子？</summary><p>Gentner 等在谈判学习实验中发现，直接比较两个例子有助于把共同做法迁移到新任务。试着把两份材料并排，去掉行业名以后，写出它们同样要防的错误。</p><a href="https://groups.psych.northwestern.edu/gentner/papers/GentnerLoewensteinThompson03.pdf">2003 · 类比学习原文 PDF ↗</a></details>
+      <details><summary>换个角色能看到什么？</summary><p>Chou 与 Tversky 让参与者给日常用品想新用途，换职业视角的组提出了更多想法。点子数量不代表有人会付费。让店主、印厂和夜班店员分别说出最怕出现的错误，再去验证。</p><a href="https://escholarship.org/uc/item/12r2v05m">2017 · 角色与用途发散研究 ↗</a></details>
+      <details><summary>为什么要调查相反的解释？</summary><p>Lord 等在社会判断实验中发现，明确考虑相反可能性有助于减轻某些偏差。做调研时，专门找一位遇到同样麻烦、却不用你的办法的人。访谈先问上一次发生了什么，再问他怎么处理。</p><a href="https://pubmed.ncbi.nlm.nih.gov/6527215/">1984 · 反向思考实验 ↗</a>　<a href="https://www.ycombinator.com/library/Iq-how-to-talk-to-users">YC 用户访谈实践 ↗</a></details>
+      <details><summary>怎么想未来，又避免把想象当预测？</summary><p>英国政府的未来研究工具包用多种可能情境检查决策。把“生成几乎免费”和“生成十分昂贵”并排考虑，找一件在两边都有效的小事。本站列出的情境都是假设。</p><a href="https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts/the-futures-toolkit-html">The Futures Toolkit ↗</a></details>
+      <details><summary>决定放弃一个想法也算结果吗？</summary><p>Camuffo 等汇总四项随机试验，接受科学决策训练的企业更倾向终止一些想法。开工前先写可观察的行为和停止条件。这里用少量试用作下一步参考，不能证明市场规模或保证盈利。</p><a href="https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.3580">2024 · 企业决策研究 ↗</a>　<a href="https://www.strategyzer.com/library/validate-your-ideas-with-the-test-card">Strategyzer 试验设计 ↗</a></details>
+    </div>
+  </section>
+  <footer class="between"><span>2026-12-30 核对资料 · 外部搜索和资料网站由各自平台提供。</span><a href="studio-playbook.html">工作室问题清单</a><a href="ideate.html">回看 Ideate 选题方法</a></footer>
+</main><noscript>请启用 JavaScript 体验价表实验和本地记录。研究链接可以直接阅读。</noscript>
+</body></html>

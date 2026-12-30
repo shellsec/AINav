@@ -1,0 +1,112 @@
+{
+  "voice": "Kokoro-82M ONNX INT8 / zf_xiaoxiao / CPU",
+  "music": false,
+  "seconds": {
+    "setupAndSpeech": 68.343,
+    "layout": 8.065,
+    "encode": 10.295,
+    "verify": 4.368,
+    "total": 91.098
+  },
+  "segments": [
+    {
+      "text": "两张菜单合计都是一百五十一元",
+      "start": 0.1,
+      "end": 2.513,
+      "tempo": 1.152
+    },
+    {
+      "text": "敢直接发吗？",
+      "start": 2.7,
+      "end": 3.908,
+      "tempo": 0.957
+    },
+    {
+      "text": "同一天，同规格，没促销。",
+      "start": 4.1,
+      "end": 6.19,
+      "tempo": 0.93
+    },
+    {
+      "text": "找找哪两杯错了。",
+      "start": 6.7,
+      "end": 8.228,
+      "tempo": 0.93
+    },
+    {
+      "text": "金橘贵了两块。",
+      "start": 9.1,
+      "end": 10.627,
+      "tempo": 0.93
+    },
+    {
+      "text": "青提便宜两块。",
+      "start": 11.1,
+      "end": 12.553,
+      "tempo": 0.93
+    },
+    {
+      "text": "总价刚好抵消。",
+      "start": 13.1,
+      "end": 14.631,
+      "tempo": 0.93
+    },
+    {
+      "text": "三杯金橘，一杯青提。",
+      "start": 15.1,
+      "end": 17.15,
+      "tempo": 0.93
+    },
+    {
+      "text": "按错价多收四块。",
+      "start": 17.62,
+      "end": 19.344,
+      "tempo": 0.93
+    },
+    {
+      "text": "先问清活动价。",
+      "start": 20.1,
+      "end": 21.664,
+      "tempo": 0.93
+    },
+    {
+      "text": "再按编号核对。",
+      "start": 22.1,
+      "end": 23.571,
+      "tempo": 0.93
+    },
+    {
+      "text": "改完，再看顾客端。",
+      "start": 24.1,
+      "end": 25.833,
+      "tempo": 0.93
+    },
+    {
+      "text": "你店里，哪张菜单最容易漏改？",
+      "start": 26.1,
+      "end": 28.817,
+      "tempo": 0.93
+    }
+  ],
+  "layouts": 35,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "avg_frame_rate": "25/1",
+      "duration": "30.000000",
+      "nb_read_frames": "750"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0",
+      "duration": "30.000000",
+      "nb_read_frames": "1407"
+    }
+  ],
+  "sha256": "78644ae10d2ba0cc16d584e97e4407dea10a91de873ccbd223c2df79f3838d57",
+  "bytes": 1521789
+}

@@ -150,7 +150,7 @@
       <div class="cp-notice-body">
         <ul>
           <li><strong>本页</strong>：各终端<strong>装什么才能跑</strong>——手机 OlliteRT / Gallery，Mac 上 Ollama / LM Studio / MLX，以及和笔记本同跑环境的 Mac mini。</li>
-          <li><strong>本地模型页</strong>：显存 / 统一内存分档、GGUF 量化、街货价、Qwen3.8-27B 等「选哪款干活」的长文。电脑装完运行时后，选型回 <a href="local-model-plan.html">本地模型</a>。</li>
+          <li><strong>本地模型页</strong>：比较千问 4、MiniCPM5 与 Gemma 4 的文件大小、主存要求和整机预算。电脑装完运行时后，选型回 <a href="local-model-plan.html">本地模型</a>。</li>
           <li>云端 API、旗舰聊天 App 不是本机方案，不写进本页。</li>
         </ul>
       </div>
@@ -314,13 +314,13 @@
         <ul style="margin:0 0 0.55rem;padding-left:1.2rem;">
           <li><strong>Qwen：四个运行时都能装（格式不同）。</strong>
             <ul style="margin:0.25rem 0 0;padding-left:1.1rem;">
-              <li><strong>Ollama</strong>：库有 <a href="https://ollama.com/library/qwen2.5" target="_blank" rel="noopener noreferrer">qwen2.5</a>（0.5B～72B）、<a href="https://ollama.com/library/qwen3" target="_blank" rel="noopener noreferrer">qwen3</a>（0.6B～235B）、<a href="https://ollama.com/library/qwen3.8" target="_blank" rel="noopener noreferrer">qwen3.8</a>（含 <code>qwen3.8:27b</code>，约 18GB）。例：<code>ollama run qwen3:8b</code> 或内存够时 <code>ollama run qwen3.8:27b</code>。</li>
+              <li><strong>Ollama</strong> 可运行 <a href="https://ollama.com/library/qwen4">Qwen4-35B-A3B</a>。先核对可用内存，默认下载约 37GB，运行还要为缓存和桌面应用留余量。</li>
               <li><strong>LM Studio</strong>：App 内搜「Qwen」或走 HF GGUF/MLX；Qwen 官方文档写了 LM Studio 装法（<a href="https://qwen.readthedocs.io/en/latest/run_locally/lmstudio.html" target="_blank" rel="noopener noreferrer">Qwen · LM Studio</a>）。</li>
               <li><strong>mlx-lm</strong>：Qwen 文档确认支持；可用 <code>Qwen/…-MLX</code> 或 <a href="https://huggingface.co/mlx-community" target="_blank" rel="noopener noreferrer">mlx-community</a> 预转换档（<a href="https://qwen.readthedocs.io/en/latest/run_locally/mlx-lm.html" target="_blank" rel="noopener noreferrer">Qwen · MLX LM</a>）。</li>
               <li><strong>llama.cpp</strong>：跑社区 GGUF（含 Qwen 族）——命令行自备权重，日常优先前三个。</li>
             </ul>
           </li>
-          <li><strong>能干活</strong>：统一内存够时，本站口径的 <strong>Qwen3.8-27B</strong>、<strong>Gemma 4</strong> 等——写码、长文档、本机 Agent 草稿。分档见 <a href="local-model-plan.html">本地模型</a>。</li>
+          <li><strong>能干活</strong>：统一内存够时，本站口径的 <strong>Qwen4-35B-A3B</strong>、<strong>Gemma 4</strong> 等——写码、长文档、本机 Agent 草稿。分档见 <a href="local-model-plan.html">本地模型</a>。</li>
           <li><strong>偏闲聊</strong>：qwen3:0.6b / qwen2.5:0.5b～1.5b、8GB 硬扛小档——只适合演示。</li>
           <li><strong>别混</strong>：云端 Qwen API / ChatGPT 网页不是本机安装。</li>
         </ul>
@@ -344,7 +344,7 @@
         <p class="edge-k">装完怎么当小服务器</p>
         <p style="margin:0 0 0.7rem;">Ollama / LM Studio 开本机服务后，同一局域网用 Open WebUI、IDE、脚本打 API 即可。防火墙与是否绑定 <code>0.0.0.0</code> 以各软件设置为准——别把机器裸奔到公网。</p>
         <p class="edge-k">能装的模型（含 Qwen）</p>
-        <p style="margin:0;">与上面 Mac 笔记本<strong>同一套库</strong>：Ollama / LM Studio / mlx-lm / llama.cpp 都能下 Qwen（含 <code>qwen3.8:27b</code> 等）。差别只在<strong>统一内存够不够</strong>——以你这台为准，选型长文回 <a href="local-model-plan.html">本地模型</a>。</p>
+        <p style="margin:0;">先核对统一内存，再选 <a href="https://ollama.com/library/qwen4">Ollama 的 Qwen4</a> 或 <a href="https://huggingface.co/openbmb/MiniCPM5-2B-GGUF">MiniCPM5-2B GGUF</a>。内存较小时从 2B 做短文本抽取，准备处理长文档时再看 <a href="local-model-plan.html">量化分档</a>。</p>
       </div>
     </div>
 
@@ -366,8 +366,8 @@
 
         <p class="edge-k">能装的模型（含 Qwen）</p>
         <ul style="margin:0;padding-left:1.2rem;">
-          <li><strong>Qwen：能装。</strong>Ollama 库有 qwen2.5 / qwen3 / qwen3.8（含 27B）；LM Studio App 内搜 Qwen 或下 HF GGUF。来源同 Mac 段链接。</li>
-          <li><strong>能干活</strong>：按显存选 <strong>Qwen3.8-27B</strong> / <strong>Gemma 4</strong> 等——分档、街货价、<strong>去 <a href="local-model-plan.html">本地模型</a></strong>。</li>
+          <li>千问 4 可从 <a href="https://ollama.com/library/qwen4">ollama run qwen4</a> 试起。显存有限时对照 <a href="local-model-plan.html#size">GGUF 量化文件</a>，确认能否使用主存分层加载。</li>
+          <li><strong>能干活</strong>：按主存与显存选 <strong>Qwen4-35B-A3B</strong> / <strong>Gemma 4</strong> 等——分档、街货价、<strong>去 <a href="local-model-plan.html">本地模型</a></strong>。</li>
           <li><strong>偏闲聊</strong>：小参数演示档。不要把云端旗舰写成「NUC 本机已跑通」。</li>
         </ul>
       </div>
@@ -396,7 +396,7 @@
           <tr><td class="model-name">要端侧写码倾向</td><td class="good">试 MiniCPM5-2B（LiteRT 导入）；内置列表则 E2B/E4B</td></tr>
           <tr><td class="model-name">只要演示「手机能跑」</td><td>Gemma 3 1B / Qwen 2.5 1.5B</td></tr>
           <tr><td class="model-name">手机上要装 Qwen</td><td>Android OlliteRT → 仅 Qwen 2.5 1.5B（闲聊）；iOS Locally AI → Qwen 2.5/3（App 内列表）；Gallery → LiteRT 小档 Qwen / 主推 Gemma 4</td></tr>
-          <tr><td class="model-name">电脑上要装 Qwen 干活</td><td class="good">Mac / mini / NUC → Ollama <code>qwen3.8:27b</code> 或 LM Studio 搜 Qwen → 内存/显存分档见本地模型页</td></tr>
+          <tr><td class="model-name">电脑上要装 Qwen 干活</td><td class="good">Mac / mini / NUC → Ollama <code>qwen4:35b-a3b</code> 或 LM Studio 搜 Qwen → 内存/显存分档见本地模型页</td></tr>
           <tr><td class="model-name">iPhone 本机跑模型</td><td class="good">装 Google AI Edge Gallery（iOS 17+）或 Locally AI（iOS 18.1+）→ App 内下模型</td></tr>
           <tr><td class="model-name">iPhone 当局域网 API</td><td class="bad">这条路径没核实到可装包（无 OlliteRT iOS 版）</td></tr>
           <tr><td class="model-name">Mac / Mac mini 本机</td><td class="good">装 Ollama 或 LM Studio（macOS 14+，Apple Silicon）→ 再按统一内存选模型；长文选型见本地模型页</td></tr>
@@ -422,7 +422,7 @@
       </div>
       <div class="cp-faq-item">
         <div class="cp-faq-q">这些端侧能装 Qwen 吗？<span class="cp-faq-arrow">▼</span></div>
-        <div class="cp-faq-a"><strong>能，但档位差很多。</strong>Android OlliteRT 内置只有 <strong>Qwen 2.5 1.5B</strong>（闲聊）。iPhone：Locally AI 明确写 Qwen 2.5/3；Gallery 侧 LiteRT 有小档 Qwen，主推仍是 Gemma 4。Mac / Mac mini / Windows·Linux：Ollama、LM Studio、mlx-lm 都能下 Qwen，内存够可到 <strong>qwen3.8:27b</strong> 干活档——见各终端「能装的模型」段与 <a href="local-model-plan.html">本地模型</a>。</div>
+        <div class="cp-faq-a"><strong>能，但档位差很多。</strong>Android OlliteRT 内置只有 <strong>Qwen 2.5 1.5B</strong>（闲聊）。iPhone：Locally AI 明确写 Qwen 2.5/3；Gallery 侧 LiteRT 有小档 Qwen，主推仍是 Gemma 4。Mac / Mac mini / Windows·Linux：Ollama、LM Studio、mlx-lm 都能下 Qwen，内存够可到 <strong>qwen4:35b-a3b</strong> 干活档——见各终端「能装的模型」段与 <a href="local-model-plan.html">本地模型</a>。</div>
       </div>
     </div>
 
@@ -438,7 +438,7 @@
   </div>
 
   <div class="cp-footer">
-    <p>事实口径：OlliteRT 模型表 · LiteRT-LM Overview · Gallery / Locally AI · Ollama library（qwen2.5 / qwen3 / qwen3.8）· Qwen docs（LM Studio / MLX）· LM Studio System Requirements · Apple Mac mini (2024) Tech Specs · 浏览器端侧仍缺可核清单</p>
+    <p>事实口径：OlliteRT 模型表 · LiteRT-LM Overview · Gallery / Locally AI · Ollama Qwen4 模型库· Qwen docs（LM Studio / MLX）· LM Studio System Requirements · Apple Mac mini (2024) Tech Specs · 浏览器端侧仍缺可核清单</p>
     <p><a href="index.html">← 返回 AINav 首页</a> · <a href="local-model-plan.html">本地模型</a> · <a href="model-plan.html">模型选型</a> · <a href="model-finder.html">模型推荐器</a> · <a href="hardware-plan.html">硬件横评</a> · <a href="free-tier.html">免费额度</a></p>
   </div>
 

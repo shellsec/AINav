@@ -1,0 +1,85 @@
+"use strict";
+
+// The menu is a fictional training example. Only rule summarizes platform guidance.
+const TrafficChannels = [
+  {
+    id: "red", title: "小红书",
+    audience: "能把门店改价过程拍清楚的店主或设计师。",
+    intent: "八款饮品有两款标错价，怎样让手机菜单和纸单都跟核价表一致？",
+    search: "搜「饮品店菜单改价」「菜单排版打印」，记下评论里反复被问到的规格和错价问题。",
+    form: "三张图依次出示手机初稿、店长核价表和纠正后的双版菜单。",
+    open: "金橘浪花和山野青提，哪杯才是 16 元？手机初稿把两杯价格写反了。",
+    action: "在末图直接给换版清单，评论区解答具体的改价问题。",
+    metric: "有同篇曝光和打开数据才算打开率。收藏单列，不能算询价。",
+    boundary: "样图写明模拟门店。没有真实成交记录时，不写客户收益。",
+    source: "https://pgy.xiaohongshu.com/help/detail?id=5970adf463d4e9f8cf0df7611e088278&userType=6",
+    sourceTitle: "蒲公英导流规则",
+    rule: "蒲公英合作笔记禁止展示站外联系方式，或用暗示性话术引导站外咨询和交易。广告投放另核广告审核规则。",
+    extra: "https://school.xiaohongshu.com/helper/detail/1362?jumpFrom=customer",
+    extraTitle: "品牌合作订单指引"
+  },
+  {
+    id: "douyin", title: "抖音",
+    audience: "能录下操作过程、展示前后差别的门店或服务商。",
+    intent: "赶在开店前改一杯饮品的价格，怎样避免发错图？",
+    search: "搜「奶茶店换菜单」「菜单做错了」，看观众在哪个操作上反复追问。",
+    form: "录一条短片，先给手机错稿，再按店长核价表纠正两行，末尾并排看手机图和纸单。",
+    open: "手机初稿把金橘浪花标成 18 元，多了两元。还有一杯正好少了两元。",
+    action: "把复核步骤放在片尾，下一条用实际操作回答一条具体追问。",
+    metric: "播放次数与观看人数分开。对照同长度短片，用同一观看时长门槛统计有效观看。",
+    boundary: "不把剪辑后的片长当作实际交付耗时。演练画面要让人看得出是模拟。",
+    source: "https://trust.douyin.com/article/15175?channel=safety&enter_from=channel_page",
+    sourceTitle: "抖音社区自律公约",
+    rule: "平台禁止夸大效果或收益进行宣传，也禁止未经许可用自动化手段批量评论、私信或制造互动。",
+    extra: "https://trust.douyin.com/article/7151778480801102",
+    extraTitle: "抖音内容标识使用规范"
+  },
+  {
+    id: "wechat", title: "微信视频号 / 公众号",
+    audience: "已有顾客或同行读者，想把反复被问的事讲透的门店。",
+    intent: "换班时谁来拦下手机错稿，哪份表可以用来定价？",
+    search: "从自家留言提取一个真问题，再用微信搜一搜查「门店换价交接」，找现有说明里遗漏的步骤。",
+    form: "视频号拍店员核版本，公众号写交接表，列错稿位置、替换人、复核人和生效日。",
+    open: "手机稿还没发，先对两行。店长核定金橘浪花 16 元、山野青提 18 元，初稿刚好反了。",
+    action: "两端都给完整做法。依据读者自愿留下的具体问题，补一段公开答疑。",
+    metric: "视频号播放和公众号阅读分开记。两端问过同一件事的同一客户只记一次咨询。",
+    boundary: "没有现成读者时先验证内容能否帮人完成交接。公开举例要脱敏。",
+    source: "https://weixin.qq.com/cgi-bin/readtemplate?lang=zh_CN&s=video&t=weixin_agreement",
+    sourceTitle: "微信视频号运营规范",
+    rule: "视频号禁止用奖励或胁迫方式诱导分享、关注、点赞或评论。公众号也不得以转发朋友圈为领取资料的条件。",
+    extra: "https://mp.weixin.qq.com/cgi-bin/readtemplate?t=business/faq_operation_tmpl&type=info&lang=zh_CN",
+    extraTitle: "微信公众平台运营规则"
+  },
+  {
+    id: "bili", title: "B 站",
+    audience: "愿意录完整步骤、能解释错误原因的工具作者或培训者。",
+    intent: "价表一排序就串行，怎么把新旧价格对到同一杯饮品？",
+    search: "搜「Excel 排序错位」「两张价表核对」，从弹幕和评论记下卡住的步骤、表格版本。",
+    form: "在练习表里复现两杯错价，按品名和规格逐项核对。若有同名商品，再用唯一编号匹配。",
+    open: "把手机初稿的 18 元和 16 元加起来，总价没变。为什么还错了两行？",
+    action: "简介列章节时间码和复测结果，观众可跳到错行示例重做。",
+    metric: "记录播放、到达关键步骤的观看数据和实际复做反馈。只有收藏时不能推断复做成功。",
+    boundary: "纯成品展示难以教会排错。示例需说明软件版本，藏好真实门店和顾客资料。",
+    source: "https://www.bilibili.com/opus/1208869908996161576",
+    sourceTitle: "哔哩哔哩视频内容标注公告",
+    rule: "投稿须在创作声明中选择适用标签。发布前核对是否含 AI 生成内容、营销信息或转载素材。",
+    extra: "https://www.bilibili.com/blackboard/activity-Zwl3skTcLf.html",
+    extraTitle: "社区与投稿规范"
+  },
+  {
+    id: "google", title: "独立站 / Google 搜索",
+    audience: "有可公开访问的网站，能维护工具和示例的服务商。",
+    intent: "两张价表金额加总相同，怎么查出串行的价格？",
+    search: "先搜「菜单改价 核对表」找答案缺口。已有网站可在 Search Console 按查询和落地页查展示与点击。",
+    form: "一页放两张示例表、逐项核对的步骤、改价工具和验收清单。",
+    open: "店长核价表里金橘浪花 16 元、山野青提 18 元。手机初稿把价格对调了，查总额看不出来。",
+    action: "让访问者先试本站示例，再按需要查看服务范围和站内询价表。",
+    metric: "搜索点击率按点击次数除以展示次数计算。工具试用、提交询价和成交另记。",
+    boundary: "本机预览页没有公开搜索流量。急需当天询价时，别只等搜索收录。",
+    source: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=zh-cn",
+    sourceTitle: "Google 搜索中心 · 实用内容指南",
+    rule: "Google 建议先解决访问者的问题。若主要为操纵搜索排名而自动生成内容，会违反网络垃圾政策。",
+    extra: "https://support.google.com/webmasters/answer/7576553?hl=zh-Hans",
+    extraTitle: "Search Console 效果报告"
+  }
+];

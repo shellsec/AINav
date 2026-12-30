@@ -1,0 +1,52 @@
+.lead,.picker,.artifact{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.lead{margin:34px 0 20px}
+.lead p{margin-top:.7rem}
+.lead a,.artifact,#sample{font-size:.89rem}
+.picker{gap:10px;margin:16px 0}
+.picker a{display:flex;align-items:center;justify-content:center;gap:12px;background:white;flex:1;border-radius:12px;padding:10px;color:var(--ink)}
+.picker img{width:42px;height:42px;object-fit:cover;border-radius:9px}
+.picker a[aria-current=page]{background:var(--ink2);color:var(--lime)}
+.desk,.compare,.layers,#tasks{display:grid;gap:16px}
+.desk{grid-template-columns:minmax(0, .73fr) minmax(0,1.27fr)}
+.input,.board,.sheet{min-width:0;background:white;border-radius:18px;padding:clamp(18px,2vw,30px)}
+.input{display:flex;flex-direction:column;gap:10px}
+.input .row{margin-top:7px}
+#status{font-size:.84rem;color:var(--accent);overflow-wrap:anywhere}
+#count{color:var(--accent);font-size:.92rem}
+#tasks{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0;gap:14px}
+#tasks article{border:1px solid var(--line);padding:12px 15px;border-radius:12px;position:relative;display:flex;flex-direction:column;gap:5px;min-width:0}
+#tasks article:first-child,#tasks article:last-child,#tasks.serial article{grid-column:1/-1}
+#tasks article:not(:first-child):before{content:"";width:2px;height:14px;background:#97bfb3;position:absolute;left:50%;top:-15px}
+#tasks:not(.serial) article:last-child:before{left:24%;box-shadow:calc(26vw - 18px) 0 #97bfb3}
+#tasks .accepted{background:#dcf6eb;border-color:#98cfb9}
+#tasks .ready{border-color:#07947a;box-shadow:inset 4px 0 #07947a}
+#tasks .waiting{background:#f7f9f9}
+#tasks small{font-family:Consolas,monospace;overflow-wrap:anywhere;font-size:.78rem}
+#tasks p{font-size:.86rem;flex:1}
+#tasks span{font-size:.74rem;color:var(--accent);background:#e1f2ed;border-radius:12px;padding:2px 10px}
+#tasks .waiting span{background:#e6ebe9;color:var(--dim)}
+#tasks label{font-size:.81rem;cursor:pointer}
+#tasks input{margin:0 4px 0 0;vertical-align:middle}
+.artifact{padding:16px 6px;color:var(--dim)}
+.sheet{margin:8px 0 18px}
+.run-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:4%;align-items:center;margin:20px 0}
+.captures{display:flex;gap:9px;align-items:center}
+.captures figure{margin:0;min-width:0;text-align:center;flex:1}
+.captures figure:nth-child(2){margin-top:44px}
+.captures img{width:100%;border-radius:12px}
+.captures figcaption{font-size:.78rem;color:var(--dim)}
+.picker a,#orca-run{scroll-margin-top:100px}
+@media(max-width:1000px){.run-layout{display:flex;flex-direction:column-reverse;gap:18px}.captures{max-width:500px}}
+.layers{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:14px;overflow:hidden;background:var(--ink2);margin:17px 0 22px;color:#e2efec}
+.layers div{padding:18px;font-size:.87rem;border-right:1px solid #ffffff22}
+.layers b,.layers a{color:var(--lime);display:block;margin-bottom:5px;font-size:.93rem}
+.layers a{color:#c8ede3;margin-top:6px;font-size:.79rem}
+.sheet ol{padding-left:22px;margin-top:10px}
+.sheet li{color:var(--dim);font-size:.92rem;margin-bottom:9px}
+.compare{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 20px}
+.compare div{padding-left:16px;border-left:3px solid var(--line)}
+.compare p,.sheet details p{margin-top:8px}
+pre{overflow:auto;padding:14px;background:#e8efee;border-radius:8px}
+@media(min-width:1300px){#tasks:not(.serial) article:last-child:before{box-shadow:350px 0 #97bfb3}}
+@media(max-width:930px){.desk{grid-template-columns:1fr}.layers{grid-template-columns:1fr 1fr}#tasks:not(.serial) article:last-child:before{box-shadow:42vw 0 #97bfb3}}
+@media(max-width:650px){.lead{margin:22px 0 10px}.lead h1{font-size:1.55rem}.picker{display:grid;grid-template-columns:1fr 1fr;gap:7px}.picker a{font-size:.84rem;padding:7px;gap:8px}.picker img{width:30px;height:30px}.compare,#tasks,.layers{grid-template-columns:1fr}#tasks:not(.serial) article:last-child:before{left:50%;box-shadow:none}.board,.input,.sheet{padding:16px}.layers div{border-bottom:1px solid #ffffff22}.artifact{gap:6px}.top b{font-size:.86rem}.sheet p{overflow-wrap:anywhere}}

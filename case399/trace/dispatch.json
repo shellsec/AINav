@@ -1,0 +1,219 @@
+{
+  "began": "2026-12-30T02:41:59.547Z",
+  "brief": "咖啡店要上新一款钴蓝釉陶杯，请做一份商品文案、6张方形场景图和一条15秒竖屏短片，含普通话配音，预算399元，含1次修改，3个工作日交付，参考图和音色可用于这次样片。",
+  "mode": "本地 Qwen + 本地规则 + 直接执行 n8n 模板中的代码节点，模拟审核，仅限样片，无外发",
+  "scan": {
+    "id": "solo",
+    "tasks": {
+      "image": 6,
+      "video": 3,
+      "voice": 15
+    },
+    "video": 15,
+    "budget": 399,
+    "rounds": 1,
+    "days": 3,
+    "questions": [
+      "旁白需要多长？请确认是否与成片等长。",
+      "请提供有使用许可的音色或确认可选音色。",
+      "请确认素材权属、AI 使用范围和保留期限。"
+    ],
+    "special": false
+  },
+  "fields": {
+    "product": "钴蓝釉陶杯",
+    "variants": "1款",
+    "images": "6张",
+    "duration": "15秒",
+    "orientation": "竖屏",
+    "voice": "含普通话配音",
+    "budget": "399元",
+    "revisions": "1次修改",
+    "deadline": "3个工作日交付"
+  },
+  "result": {
+    "orderId": "OPC-399-CUP",
+    "mode": "local",
+    "order": {
+      "product": "钴蓝釉陶杯",
+      "variants": 1,
+      "images": 6,
+      "duration": 15,
+      "budget": 399,
+      "revisions": 1,
+      "orientation": "竖屏",
+      "voice": "含普通话配音",
+      "deadline": "3个工作日交付"
+    },
+    "questions": [],
+    "tasks": [],
+    "status": "待人审",
+    "review": "OPC-399-CUP · 本机提取\n钴蓝釉陶杯 × 1 款，6 张图，15 秒竖片，含普通话配音\n预算 399 元，含 1 次修改，3个工作日交付\n客户原文：咖啡店要上新1款钴蓝釉陶杯，请做一份商品文案、6张方形场景图和一条15秒竖屏短片，含普通话配音，预算399元，含1次修改，3个工作日交付，参考图和音色可用于这次样片。\n请核对数量、价格、交期和素材、音色的使用授权。信息有误请退回。"
+  },
+  "quote": {
+    "inputs": {
+      "price": 399,
+      "work": 90,
+      "redo": 25,
+      "rounds": 1,
+      "other": 15,
+      "days": 3,
+      "fee": 10,
+      "margin": 25,
+      "control": 0
+    },
+    "assumptions": {
+      "hours": 8,
+      "load": 75,
+      "yield": 50,
+      "operator": 6,
+      "tariff": 0.6,
+      "wage": 60,
+      "goal": 300,
+      "review": 15,
+      "extra": 0
+    },
+    "capital": [
+      10100,
+      11600
+    ],
+    "minutes": 130,
+    "electric": 0.05188082400648823,
+    "labor": 130,
+    "platform": 39.9,
+    "cost": [
+      178.71854749067316,
+      183.71854749067316
+    ],
+    "floor": 205,
+    "target": 283,
+    "price": 399,
+    "net": [
+      175.38145250932686,
+      180.38145250932686
+    ],
+    "days": 3
+  },
+  "tasks": [
+    {
+      "id": "OPC-399-CUP-script",
+      "stage": "文案与分镜",
+      "tool": "本地语言模型",
+      "deliverable": "1 份文案和口播稿",
+      "dependsOn": [],
+      "check": "人工核对商品参数与卖点。"
+    },
+    {
+      "id": "OPC-399-CUP-photo",
+      "stage": "商品图",
+      "tool": "ImageGen",
+      "deliverable": "6 张场景图",
+      "dependsOn": [
+        "OPC-399-CUP-script"
+      ],
+      "check": "对照授权实拍检查形状、颜色和商标。"
+    },
+    {
+      "id": "OPC-399-CUP-select",
+      "stage": "选图",
+      "tool": "人工复核",
+      "deliverable": "确认镜头参考图",
+      "dependsOn": [
+        "OPC-399-CUP-photo"
+      ],
+      "check": "选图通过后再投视频。"
+    },
+    {
+      "id": "OPC-399-CUP-shot-1",
+      "stage": "竖屏镜头",
+      "tool": "本机三维渲染",
+      "deliverable": "生成 5 秒，剪入 5 秒",
+      "dependsOn": [
+        "OPC-399-CUP-select"
+      ],
+      "check": "检查首尾衔接和变形。"
+    },
+    {
+      "id": "OPC-399-CUP-shot-2",
+      "stage": "竖屏镜头",
+      "tool": "本机三维渲染",
+      "deliverable": "生成 5 秒，剪入 5 秒",
+      "dependsOn": [
+        "OPC-399-CUP-select"
+      ],
+      "check": "检查首尾衔接和变形。"
+    },
+    {
+      "id": "OPC-399-CUP-shot-3",
+      "stage": "竖屏镜头",
+      "tool": "本机三维渲染",
+      "deliverable": "生成 5 秒，剪入 5 秒",
+      "dependsOn": [
+        "OPC-399-CUP-select"
+      ],
+      "check": "检查首尾衔接和变形。"
+    },
+    {
+      "id": "OPC-399-CUP-voice",
+      "stage": "配音",
+      "tool": "本地语音模型",
+      "deliverable": "15 秒配音",
+      "dependsOn": [
+        "OPC-399-CUP-script"
+      ],
+      "check": "只用已授权音色，复听读音和节奏。"
+    },
+    {
+      "id": "OPC-399-CUP-edit",
+      "stage": "合成",
+      "tool": "FFmpeg",
+      "deliverable": "15 秒 9∶16 竖片",
+      "dependsOn": [
+        "OPC-399-CUP-shot-1",
+        "OPC-399-CUP-shot-2",
+        "OPC-399-CUP-shot-3",
+        "OPC-399-CUP-voice"
+      ],
+      "check": "核对画幅、音视频轨道、时长和同步。"
+    },
+    {
+      "id": "OPC-399-CUP-review",
+      "stage": "交付前终审",
+      "tool": "人工复核",
+      "deliverable": "按约定清点图文和成片",
+      "dependsOn": [
+        "OPC-399-CUP-edit",
+        "OPC-399-CUP-photo"
+      ],
+      "check": "终审通过后另行交付，不自动发送。"
+    }
+  ],
+  "steps": [
+    {
+      "label": "客户需求拆解",
+      "start": "2026-12-30T02:41:59.556Z",
+      "end": "2026-12-30T02:41:59.560Z",
+      "ms": 3.419
+    },
+    {
+      "label": "核对本地模型与规则提取结果",
+      "start": "2026-12-30T02:41:59.560Z",
+      "end": "2026-12-30T02:41:59.560Z",
+      "ms": 0.388
+    },
+    {
+      "label": "核算报价",
+      "start": "2026-12-30T02:41:59.560Z",
+      "end": "2026-12-30T02:41:59.589Z",
+      "ms": 28.689
+    },
+    {
+      "label": "样片派工",
+      "start": "2026-12-30T02:41:59.589Z",
+      "end": "2026-12-30T02:41:59.590Z",
+      "ms": 0.628
+    }
+  ],
+  "ended": "2026-12-30T02:41:59.590Z",
+  "ms": 41.003
+}

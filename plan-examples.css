@@ -1,0 +1,24 @@
+[data-example] { display: grid; grid-template-columns: 42% minmax(0,1fr); border-radius: .9rem; color: #eaf5f5; background: linear-gradient(110deg,#092431,#103848); overflow: hidden; margin: 1rem 0 1.4rem; }
+[data-example]:empty { display: none; }
+.guide-photo { display: block; min-height: 12rem; position: relative; background: #092431; overflow: hidden; }
+.guide-photo::before { content: ""; display: block; padding-top: 50%; }
+.guide-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; inset: 0; }
+.guide-photo span { position: absolute; bottom: .68rem; left: .75rem; padding: .16rem .52rem; border-radius: .3rem; background: #061c2bc2; color: white; font-size: .72rem; font-weight: 500; }
+.guide-copy { min-width: 0; padding: 1.4rem clamp(1rem,2.3vw,2.25rem); align-self: center; }
+.guide-copy h2 { font-size: clamp(1.15rem,1.8vw,1.55rem); font-weight: 700; line-height: 1.4; color: white; border: 0; padding: 0; margin: 0; letter-spacing: -.018em; }
+.guide-copy p { font-size: .9rem; margin: .55rem 0 1rem; line-height: 1.72; color: #cde1ec; }
+.guide-actions { display: flex; align-items: center; gap: .6rem 1.1rem; flex-wrap: wrap; }
+.guide-actions a, .guide-actions button { font: inherit; font-size: .84rem; font-weight: 650; color: #96efdd; }
+.guide-actions button { background: #a3f1df; color: #0b3643; border: 0; border-radius: .4rem; padding: .5rem .8rem; cursor: pointer; }
+.guide-actions button:hover { background: #ccfff3; }
+.guide-actions a:hover { color: white; text-decoration: underline; }
+.guide-copy textarea { box-sizing: border-box; color: #172531; background: white; width: 100%; min-height: 6rem; margin-top: 1rem; padding: .5rem; }
+@media(max-width:760px) {
+  [data-example] { grid-template-columns: minmax(0,1fr); }
+  .guide-photo { aspect-ratio: 2; min-height: 0; }
+  .guide-copy { padding: 1rem; }
+  .guide-copy p { font-size: .86rem; }
+  .guide-actions { gap: .6rem .85rem; }
+  .guide-actions a, .guide-actions button { font-size: .78rem; }
+}
+@media(max-width:420px) { .guide-photo { aspect-ratio: 2; } }

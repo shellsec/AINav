@@ -1,0 +1,43 @@
+{
+  "blendReopened": true,
+  "externalFiles": [],
+  "meshObjects": 90,
+  "perforations": 517,
+  "dimensionsMm": {
+    "width": 180.0,
+    "depth": 90.0,
+    "height": 100.0
+  },
+  "cameraMm": 65.0,
+  "lights": 3,
+  "glbReimported": true,
+  "glbDimensionsMm": {
+    "width": 180.0,
+    "depth": 90.0,
+    "height": 100.0
+  },
+  "glbTriangles": 100532,
+  "glbMeshes": 90,
+  "glbMaterials": 11,
+  "glbAxes": "Y up, +Z front, metres",
+  "imagePixels": {
+    "hero.jpg": [
+      1440,
+      1080
+    ],
+    "wire.jpg": [
+      1280,
+      960
+    ]
+  },
+  "seconds": {
+    "hero": 10.565,
+    "wire": 6.19,
+    "verifyBlend": 0.047,
+    "verifyGlb": 1.155,
+    "verifyImages": 0.039
+  },
+  "device": "Cycles CPU",
+  "threads": 32,
+  "version": "4.5.18 LTS"
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巷口果铺 · 试导前的接口检查</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;font:15px/1.6 "Microsoft YaHei",sans-serif;color:#123f35;padding:14px}h1{font-size:21px;margin:0}
+p{margin:6px 0 12px}.grid{display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);gap:16px}
+iframe{width:100%;border:0;height:570px;border-radius:10px}
+aside{background:#eaf3ec;padding:14px;border-radius:10px}
+button{color:white;background:#075440;font:inherit;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;margin:0 6px 6px 0}pre{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:780px){.grid{grid-template-columns:100%}}
+</style>
+</head>
+<body>
+<h1>SCORM 1.2 接口演练</h1><p>本页充当模拟学习平台。仅测试这节课用到的接口，未经客户平台验收。重开课程保留本页记录，刷新整个页面清空模拟数据。</p>
+<div class="grid">
+<iframe title="巷口果铺测试课程" id="unit"></iframe>
+<aside>
+<button id="again">重开课程</button><button id="clear">清空模拟数据</button>
+<p id="notice" role="status">等待初始化。若直接打开文件无法连接，请在同源 HTTP 服务中打开本页。</p>
+<pre id="record"></pre>
+<p>先答两题，再点“重开课程”，检查是否续学。测完 80 分和 60 分各一轮，核对状态 passed 和 failed。</p>
+</aside>
+</div>
+<script>
+const unit=document.getElementById("unit");
+const notice=document.getElementById("notice");
+const record=document.getElementById("record");
+let memory={},staging={},commits=0;
+function show(){
+  record.textContent=Object.entries(memory).map(([k,v])=>k+"\n"+v).join("\n\n");
+}
+window.API={
+  LMSInitialize(){staging={...memory};notice.textContent="模拟平台已连接，本次共收到 "+commits+" 次提交。";return "true";},
+  LMSSetValue(k,v){staging[k]=v;return "true";},
+  LMSGetValue(k){return staging[k]||"";},
+  LMSCommit(){memory={...staging};commits++;notice.textContent="模拟平台已收到 "+commits+" 次提交。";show();return "true";},
+  LMSFinish(){return "true";}
+};
+function load(){
+  notice.textContent="等待连接。若本地文件受限，请使用同源 HTTP 服务。";
+  unit.src="index.html";
+}
+document.getElementById("again").onclick=load;
+document.getElementById("clear").onclick=()=>{memory={};commits=0;show();load();};
+load();
+</script>
+</body>
+</html>

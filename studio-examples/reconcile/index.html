@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用两份本地 CSV 查电商订单和平台结算差异，演练补凭证、修正和复核，导出逐笔清单与汇总。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>订单结算核对 · AINav 实战项目</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="ledger.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap line"><b>AINav</b><a href="../../studio-projects.html#ops-reconcile">← 回到实战项目库</a></div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><h1>平台打款，差在哪一单？</h1><p>按订单号逐笔对照。应收 = 订单额 − 退款 − 费用。</p></div>
+    <div class="modes" role="group" aria-label="数据来源">
+      <button data-mode="before" aria-pressed="true">初查样例</button>
+      <button data-mode="after" aria-pressed="false">整改复查</button>
+      <button data-mode="local" aria-pressed="false">导入 CSV</button>
+    </div>
+  </div>
+  <noscript>请启用浏览器的 JavaScript 后使用本机核对工具。</noscript>
+  <section id="upload" hidden>
+    <h2>选择同一结算期的两份 CSV</h2>
+    <p>仅在当前浏览器内存处理，切换来源或刷新后清空。用脱敏订单号，先移除个人信息。每表 1 至 5,000 行，最大 1 MiB。</p>
+    <div class="files">
+      <label>订单表 <code>order_id,gross,refund,fee</code><input id="orders" type="file" accept=".csv,text/csv"></label>
+      <label>到账表 <code>order_id,paid</code><input id="payouts" type="file" accept=".csv,text/csv"></label>
+    </div>
+    <div class="line"><button class="fill" id="run" disabled>开始核对</button><button id="clear">清空两表</button></div>
+    <p id="notice" role="alert"></p>
+  </section>
+  <div id="results" hidden>
+    <section class="overview">
+      <div class="line"><h2 id="headline" role="status"></h2><span id="origin"></span></div>
+      <dl>
+        <div><dt>订单应收</dt><dd id="expected"></dd></div>
+        <div><dt>平台实收</dt><dd id="paid"></dd></div>
+        <div><dt>净差 · 实收减应收</dt><dd id="balance"></dd></div>
+        <div><dt>逐笔差额绝对值之和</dt><dd id="absolute"></dd></div>
+      </dl>
+      <p id="meaning"></p>
+    </section>
+    <section id="walk">
+      <div class="line"><h2 id="phase"></h2><button id="switch"></button></div>
+      <ol id="changes"></ol>
+      <p>以上均为模拟凭证与数据更正，未发生真实回款。实际业务应保留原始导出和凭证，修正副本后再导入。</p>
+    </section>
+    <section class="detail">
+      <div class="line"><h2>逐笔明细</h2><label><input id="issues" type="checkbox"> 仅看异常</label></div>
+      <table>
+        <thead><tr><th>订单号</th><th>订单行 / 到账行</th><th>应收</th><th>实收</th><th>差额</th><th>状态</th><th>复查动作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>没有待核对的异常。取消“仅看异常”可查看所有明细。</p>
+      <div class="line" id="pages" hidden><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div>
+      <p>单位为元，行号含表头。“—”表示该表缺行，仅计算差额时按零处理。未到账表示缺少到账记录，需持原始凭证核实。</p>
+      <div class="downloads">
+        <button class="fill" data-report="details">逐笔明细 CSV ↓</button>
+        <button data-report="exceptions">异常清单 CSV ↓</button>
+        <button data-report="summary">汇总 CSV ↓</button>
+      </div>
+      <p>下载包含全部相关记录，不受筛选或分页限制。用表格软件导入时将订单号设为文本，保留长编号和前导零。</p>
+    </section>
+  </div>
+  <details id="rules">
+    <summary>CSV 格式与两套样例下载</summary>
+    <p>文件使用 UTF-8 和英文逗号，第一行只放下列表头。每张表一个订单号一行，大小写有别。订单号由汉字、英文字母或数字开头，内部可用短横线、下划线和英文句点，最多 64 位。</p>
+    <p><b>订单表</b>　<code>order_id,gross,refund,fee</code> 对应订单号、订单额、退款、费用。退款和费用用正数扣减，确认为零时填 0。</p>
+    <p><b>到账表</b>　<code>order_id,paid</code> 对应订单号与实收金额。所有金额以元为单位，非负，最多 9 位整数、2 位小数。计算用整数分。</p>
+    <p>仅适用于同币种、同一结算期。暂不处理跨期退款、多笔拆分到账或负结算。文件没有日期和币种列，导入前请自行确认。</p>
+    <div class="downloads">
+      <button data-sample="before-orders">初查订单 ↓</button><button data-sample="before-payouts">初查到账 ↓</button>
+      <button data-sample="after-orders">整改订单 ↓</button><button data-sample="after-payouts">整改到账 ↓</button>
+    </div>
+  </details>
+  <footer>AI 可以协助解释脱敏表头。此页只按固定规则核对，不调用模型、不连接商家账号、不发起资金操作。</footer>
+</main>
+</body>
+</html>

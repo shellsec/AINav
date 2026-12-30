@@ -1,0 +1,81 @@
+.ops{--hot:#ee682c;--mint:#e5f5ec}
+.ops .top .quick{font-size:.86rem;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+.ops .top nav{gap:20px}
+.ops .ops-title{display:flex;align-items:end;gap:8px 24px;justify-content:space-between;flex-wrap:wrap;margin:32px 0 22px}
+.ops-title p{margin-top:9px}
+.ops-title a{font-size:.87rem}
+.jobs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.jobs a{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:9px;background:white;color:var(--dim);scroll-margin-top:250px;font-size:.95rem}
+.jobs img{width:38px;height:38px;border-radius:7px;object-fit:cover}
+.jobs [aria-current]{background:var(--ink2);color:#fff}
+.crew{display:grid;grid-template-columns:minmax(0, .83fr) minmax(0,1.37fr);gap:15px}
+.crew>div,.ops-sheet{border-radius:16px;background:white;min-width:0}
+.crew>div{overflow:hidden}
+#scene-shot{height:210px;position:relative;background:#163f40;isolation:isolate;overflow:hidden}
+#scene-shot img{width:58%;height:100%;object-fit:cover;position:absolute;right:0;top:0;z-index:-2}
+#scene-shot:after{content:"";position:absolute;inset:0;background:linear-gradient(93deg,#103a3b 40%,#103a3bd0 48%,transparent 80%);z-index:-1}
+#scene-shot>div{position:absolute;bottom:22px;left:6%;max-width:48%;color:#fff}
+#team-title{font-size:1.72rem;line-height:1.3;margin-top:4px}
+#job-tag{font-size:.85rem;color:var(--lime)}
+.brief-body,.org,.ops-sheet{padding:clamp(18px,2.1vw,29px)}
+.brief-body label{margin:16px 0}
+.brief-body select{padding:10px}
+.advice{border-left:3px solid var(--accent);padding-left:14px}
+.advice p,.org>p,.org small{margin-top:7px}
+.org{display:flex;flex-direction:column}
+.org .line>a{font-size:.85rem}
+.rail{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:19px 12px;align-content:center;margin:16px 0}
+.rail>div{position:relative;background:#f2f6f6;border-radius:10px;padding:13px 13px 14px 51px}
+.rail h3{font-size:.94rem;line-height:1.4;margin-bottom:4px}
+.rail p{font-size:.84rem}
+.rail b{position:absolute;left:13px;top:12px;width:26px;height:26px;display:grid;place-items:center;background:#fff;border:1px solid #bdceca;border-radius:50%;font-size:.83rem;color:var(--accent)}
+.rail>div:first-child,.rail>div:last-child,.rail.sequential>div{grid-column:1/-1}
+.rail>div:nth-child(2),.rail>div:nth-child(3){background:var(--mint)}
+.rail>div:not(:first-child):before{content:"";position:absolute;height:19px;bottom:100%;width:2px;left:50%;background:#a4c2b9}
+.rail:not(.sequential)>div:last-child:before{left:24.5%;box-shadow:calc(50cqw + 6px) 0 #a4c2b9}
+.rail{container-type:inline-size}
+.rail>div:nth-child(3):after{content:attr(data-wait);color:var(--accent);font-size:.74rem;position:absolute;top:13px;right:12px}
+.rail>div:nth-child(3) h3{padding-right:65px}
+.ops-sheet{margin-top:18px;scroll-margin-top:12px}
+.ops-sheet>p,.ops-sheet details p{margin:10px 0}
+.ops-sheet h2{font-size:1.32rem}
+.ops-sheet h3{margin-top:18px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:20px}
+.versus article{border-top:2px solid var(--ink2);padding:12px 0}
+.versus article+article{border-color:#dd7c49}
+.versus h3{margin:0;font-size:1.47rem}
+.versus h3 a{color:var(--ink)}
+.versus p{margin:12px 0}
+.versus ol{padding:0 0 0 19px;font-size:.91rem}
+.versus li+li{margin-top:7px}
+.versus li::marker{font-weight:700;color:var(--accent)}
+.versus .row{margin-top:12px;font-size:.84rem}
+.proof-ok,.proof-note{display:inline-block;font-size:.78rem;letter-spacing:.01em;font-weight:600;border-radius:6px;padding:4px 9px;white-space:nowrap;color:#136345;background:#def4e6}
+.proof-note{background:#fff1df;color:#915122}
+.matrix{margin-top:14px;font-size:.89rem}
+.matrix>div{display:grid;grid-template-columns:1fr 1.45fr 1fr 1.5fr;gap:22px;padding:16px 12px;border-bottom:1px solid var(--line)}
+.matrix>div:first-child{background:#edf5f2;font-size:.84rem;padding:9px 12px}
+.matrix span{color:var(--dim)}
+.ops footer{font-size:.85rem}
+@media(max-width:940px){
+ .crew{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .rail{grid-template-columns:1fr}
+ .rail:not(.sequential)>div:last-child:before{left:50%;box-shadow:none}
+ .jobs a{font-size:.85rem}
+ #team-title{font-size:1.38rem}
+ .matrix>div{gap:12px}
+}
+@media(max-width:795px){
+ .ops .top .quick{margin-left:auto;font-size:.75rem;padding:4px 7px}
+ .ops .ops-title{margin:22px 0 15px}
+ .jobs{gap:4px}
+ .jobs a{flex-direction:column;gap:5px;padding:9px 0;font-size:clamp(.69rem,2.9vw,.85rem);line-height:1.25}
+ .crew,.versus{grid-template-columns:1fr;gap:12px}
+ .matrix>div:first-child{display:none}
+ .matrix>div{display:block;padding:12px 0}
+ .matrix span{display:block;margin-top:6px}
+ .matrix span:nth-child(3):before{content:"交付　";color:var(--accent)}
+ .matrix span:nth-child(4):before{content:"限制　";color:var(--accent)}
+ .ops-sheet h2{font-size:1.15rem}
+ #scene-shot{height:166px}
+}

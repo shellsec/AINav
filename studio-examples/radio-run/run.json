@@ -1,0 +1,186 @@
+{
+  "started": "2026-12-30T17:30:39.364+08:00",
+  "os": "Windows",
+  "logicalThreads": 72,
+  "steps": [
+    {
+      "id": "model",
+      "started": "2026-12-30T17:30:39.391+08:00",
+      "ended": "2026-12-30T17:30:41.812+08:00",
+      "seconds": 2.4205
+    },
+    {
+      "id": "still",
+      "started": "2026-12-30T17:30:41.817+08:00",
+      "ended": "2026-12-30T17:31:00.852+08:00",
+      "seconds": 19.0355
+    },
+    {
+      "id": "plates",
+      "started": "2026-12-30T17:31:00.853+08:00",
+      "ended": "2026-12-30T17:32:12.833+08:00",
+      "seconds": 71.9835
+    },
+    {
+      "id": "draft",
+      "started": "2026-12-30T17:32:12.834+08:00",
+      "ended": "2026-12-30T17:32:22.494+08:00",
+      "seconds": 9.6612
+    },
+    {
+      "id": "review",
+      "started": "2026-12-30T17:32:22.496+08:00",
+      "ended": "2026-12-30T17:33:13.339+08:00",
+      "seconds": 50.8452
+    },
+    {
+      "id": "post",
+      "started": "2026-12-30T17:33:13.339+08:00",
+      "ended": "2026-12-30T17:33:16.672+08:00",
+      "seconds": 3.3334
+    },
+    {
+      "id": "kit",
+      "started": "2026-12-30T17:33:16.674+08:00",
+      "ended": "2026-12-30T17:33:21.919+08:00",
+      "seconds": 5.2455
+    },
+    {
+      "id": "pack",
+      "started": "2026-12-30T17:33:21.921+08:00",
+      "ended": "2026-12-30T17:33:22.589+08:00",
+      "seconds": 0.6676
+    }
+  ],
+  "modelSha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "ended": "2026-12-30T17:33:22.590+08:00",
+  "wallSeconds": 163.2063,
+  "activeSeconds": 163.1924,
+  "files": {
+    "delivery.zip": {
+      "sha256": "e97d405db519cf48bced4561268bbca5b42a84f5df75a59f64eb77f804e37ff7",
+      "bytes": 3884614
+    },
+    "draft.json": {
+      "sha256": "023f09a3253bf8251685d3edac9baa4af9ba02dd0c3dd2694b5d87818629cb7f",
+      "bytes": 1815
+    },
+    "facts.json": {
+      "sha256": "c8a80d0594d222ff75629333a47079f9c3496d4fb05386d9757b50b9db4c2afc",
+      "bytes": 403
+    },
+    "kit/invitation.txt": {
+      "sha256": "a68192b3551818e5b68aedf9824235f879fef0f9b84246487a545d23ee2e9805",
+      "bytes": 497
+    },
+    "kit/metrics.csv": {
+      "sha256": "7e4dfe82c8e23930c136f7cdac7b080e934bcc8c8a16b7c37ba95aa517f9bb7a",
+      "bytes": 1038
+    },
+    "kit/page1.png": {
+      "sha256": "73f6b291b8e43008167ac9203d287e372ef2f4c6b3d8cf2d40629891e40f4af2",
+      "bytes": 263334
+    },
+    "kit/page2.png": {
+      "sha256": "4f23ca41a67f428521daee39f7f8ab23f370dea8ee3c4fc93bb471c53795ad97",
+      "bytes": 98562
+    },
+    "kit/pitch.json": {
+      "sha256": "2f26c4f8c8259b361a680cc5114beee1bb25a68314a760863a098e77fc4f1cce",
+      "bytes": 435975
+    },
+    "kit/pitch.pdf": {
+      "sha256": "16601531463548f482d03cac19d60a7967a8303a30cc8ce2b39ed19c3c07c191",
+      "bytes": 871526
+    },
+    "kit/proof.json": {
+      "sha256": "d5d8b81212e042fc6afeee41efb7078ad083dde005ef84b24d974902ab0bc618",
+      "bytes": 220
+    },
+    "model/build.py": {
+      "sha256": "af41fb9b40643eb510313ae0bd29fbe91346894c86f80eebed29b265b5f7892e",
+      "bytes": 25245
+    },
+    "model/geometry.json": {
+      "sha256": "1edef5ff74e102b9a44c0124032dfc8968ba2231b6654fe69d01b7ef77280393",
+      "bytes": 292
+    },
+    "model/hero.jpg": {
+      "sha256": "934cdfc35311c57a259d6e5dafb9ecd63ec75dae8ded3eb7015d3c76b8cdb3ce",
+      "bytes": 244389
+    },
+    "model/model.glb": {
+      "sha256": "2611908650c6d517d8a80d89e2d4685b1cb18aebda67208c49cc0bac91e9a59d",
+      "bytes": 2760748
+    },
+    "model/render.json": {
+      "sha256": "81cbf30c33898f194af1e699e2e77d365c2e64f912786dec049632ccfe8121ba",
+      "bytes": 795
+    },
+    "model/scene.blend": {
+      "sha256": "07b835aa6fa0f1fbfcc7671d8b891481bee046ee63e84aee70a5aa567110bdcd",
+      "bytes": 1016956
+    },
+    "model/wire.jpg": {
+      "sha256": "bd51151372594cf44d01652d1f2a15c2488a41287e0d80674d3390b81b7a03b1",
+      "bytes": 169724
+    },
+    "review.json": {
+      "sha256": "9152fe2f9532cf000190da15755a018f9baed31feb185a2700d2e5f61437ef89",
+      "bytes": 995
+    },
+    "social/01.jpg": {
+      "sha256": "790a53aa0d245cae2341146a75fda8831e94a61691577ed758cf80021d9f340b",
+      "bytes": 311566
+    },
+    "social/02.jpg": {
+      "sha256": "600264cd69cbd4c954eb04f45402721e83a8d7110a1e0a0fca97d5623cc5835e",
+      "bytes": 311101
+    },
+    "social/03.jpg": {
+      "sha256": "043f90825b89ff68748b9e4be6e22c4be860d9c81165e175d70c2d482eb06cb6",
+      "bytes": 250876
+    },
+    "social/copy.txt": {
+      "sha256": "e768282c4af6ce314876b3415fe57966958003c81992feefce6679fc37d91003",
+      "bytes": 693
+    },
+    "social/layout.html": {
+      "sha256": "b4b49c5c8009e95ab332fa30e7567a002f83055ab10d5d10b52253ab67f30757",
+      "bytes": 5843
+    },
+    "social/plates/back.jpg": {
+      "sha256": "1a6e626b0a22538ff395a23721aacaa82e2d8431611bcbc6d5396c7bdb3abf11",
+      "bytes": 182124
+    },
+    "social/plates/cover.jpg": {
+      "sha256": "7deb22bc20e4143301271ed7d9f500f52cd9d7e90f1c9c13828f77e737ea5384",
+      "bytes": 326050
+    },
+    "social/plates/dial.jpg": {
+      "sha256": "0b45cc071b61da7340e8f11bee46877b2e8e6d64c2fc6014e91afd14097575ac",
+      "bytes": 212951
+    },
+    "social/plates/grille.jpg": {
+      "sha256": "1fc8dc4c7975fb7f134e1fd2b0c3b50e54be386ab362649dcd170c2c934f5f50",
+      "bytes": 189003
+    },
+    "social/plates/timings.json": {
+      "sha256": "def406f0bfecd25900356904b8685434ba18bc94e5be4749a90be18efeb80c0b",
+      "bytes": 81
+    },
+    "social/proof.json": {
+      "sha256": "5ac061233fdaa54164767c057b8791b5aebbee3514ecb84b5785be21f657d49f",
+      "bytes": 173
+    },
+    "social/render.py": {
+      "sha256": "f18fb4eceea920ea2debad5e6d6bbe2f6d86e36625cefbb96506d0dfd274035c",
+      "bytes": 1990
+    },
+    "social/review.csv": {
+      "sha256": "a482ecc3dec34c4b6a5806e793708eac61f49f682f648494339f1a825631c1cb",
+      "bytes": 1957
+    }
+  },
+  "publication": "公开副本已移除本机路径并重新封装。文件摘要对应公开副本，执行时间沿用原始记录。"
+}

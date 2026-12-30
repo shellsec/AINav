@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生产与验收 · 从询盘到回款 — AINav</title>
+<meta name="description" content="用工作室本机订单拆解生产流程，核对交付包、记录人工意见、评估产能与返修。区分已验证的单机功能与量产前的待办。">
+<link rel="canonical" href="https://aiv123.com/studio-line.html">
+<link rel="stylesheet" href="studio-lab.css"><link rel="stylesheet" href="studio-ops.css"><link rel="stylesheet" href="studio-line.css">
+<script defer src="case-citrus/mobius-run.js"></script><script defer src="studio-line.js"></script>
+</head>
+<body class="ops">
+<header><div class="wrap top"><a class="brand" href="index.html">AINav</a><b>生产与验收</b><nav><a href="studio-projects.html">接单项目库</a><a href="studio-desk.html">接单报价</a><a href="agent-teams.html">AI 组队</a><a href="studio-lab.html">实战工坊</a></nav><a class="quick" href="#review">复核交付包 ↓</a></div></header>
+<main class="wrap">
+  <section class="line-cover">
+    <div>
+      <span class="proof-note">当前阶段 · 单人值守试产</span>
+      <h1>一单能交，十单能按时交吗？</h1>
+      <p>商品上新已在本机跑到打包，仍须逐单确认授权、样稿和终稿。并发排队、断点恢复和对账还未接通。先算人工能审几单，再决定要不要加机器。</p>
+      <div class="row"><a href="#capacity">试算日产量 ↓</a><a href="#ready">查看量产缺口 ↓</a></div>
+    </div>
+    <div class="contact-sheet" aria-label="同一款蜜橘的交付画面">
+      <img src="case-citrus/photos/05.jpg" alt="蜜橘果园场景"><img src="case-citrus/photos/02.jpg" alt="棚拍商品图"><img src="case-citrus/photos/04.jpg" alt="蜜橘场景图">
+    </div>
+  </section>
+  <section class="ops-sheet" id="process">
+    <div class="line"><h2>从第一句需求到复购</h2><a href="workflows/product/n8n/product.json" download>下载上新工作流 ↓</a></div>
+    <p>选择工序，看负责人、必须交出的资料和应当退回的情况。下方标记反映本站已有能力，客户签字、付款等仍需在实际业务中完成。</p>
+    <div id="stations" aria-label="生产环节"></div>
+    <div id="station-detail" aria-live="polite"></div>
+    <details><summary>换一个项目，验收标准有什么不同？</summary>
+      <div class="matrix">
+        <div><b>交付对象</b><b>先确认</b><b>技术检查</b><b>人工复核与限制</b></div>
+        <div><a href="studio-lab.html">商品上新</a><span>实拍授权、品名、预算、规格</span><span>11 项文件、媒体解码、ZIP 回读</span><span>核对色差、承诺、字幕和读音。当前仅这一类接通新单制作与本机复核。</span></div>
+        <div><a href="studio-lab.html#blender">Blender 外观</a><span>三视图、宽深高、单位、材质和终端</span><span><a href="workflows/harness/check-model.py" download>GLB 校验器</a>、源场景重开</span><span>灰模确认后才渲染。检外观与网页展示，制造公差、受力和打印可行性另评估。</span></div>
+        <div><a href="studio-lab.html#drama">悬疑短剧</a><span>台本、音色授权、镜头时码</span><span>30 秒、字幕、画面解码</span><span>逐镜核对对白、人物、节奏和结尾。定制创作须人工参与。</span></div>
+        <div><a href="studio-lab.html#game">H5 活动</a><span>玩法、计分、防作弊边界</span><span>小屏、暂停、换档、重玩</span><span>品牌方现场试玩。涉及奖品时另做服务端签发和核销。</span></div>
+        <div><a href="studio-lab.html#shop">自提小程序</a><span>金额单位、取号、角色权限</span><span>本机订单状态与重复操作</span><span>原型使用模拟数据。支付、库存、微信真机与门店多端验收仍待做。</span></div>
+      </div>
+    </details>
+  </section>
+  <section id="review" class="ops-sheet">
+    <div class="line"><h2 id="review-title">交付前复核</h2><span class="proof-note" id="review-type">读取中</span></div>
+    <p id="review-note">仅对本工作室的商品上新 ZIP 复核，模型和制作人员不能代替客户签收。</p>
+    <details><summary>断线重试会多做一单吗？</summary><p>本机用千问和 n8n 实测，提交蜜橘订单后故意丢弃首次响应，用同一请求键和相同内容重试，取回了原工单。该次制作耗时 103.172 秒。退回意见在刷新后仍保留，换包会阻止登记。若生产服务本身中断，目前仍需人工核对并重启任务。</p></details>
+    <div class="review-desk">
+      <div>
+        <div class="packet"><img id="cover" alt="本单商品图"><div><b id="file-title"></b><p id="file-spec"></p><a id="get-zip" download>下载内部样稿 ↓</a></div></div>
+        <div class="row"><a id="film" target="_blank" rel="noopener">播放竖片 ↗</a><a id="text-file" target="_blank" rel="noopener">读文案 ↗</a><a id="details-file" download>工单记录 ↓</a></div>
+        <div class="digest">ZIP · SHA-256 <code id="digest"></code></div>
+        <p id="integrity" role="status">等待核验</p>
+        <label class="local-file">核对已下载的同一份 ZIP<input id="verify" type="file" accept=".zip,application/zip"></label>
+        <small>在本标签页读取文件，最多 128 MiB，不上传。对照报告中的整包摘要，不能证明报告来源可信。</small>
+        <div id="checks"></div>
+      </div>
+      <form id="review-form">
+        <label for="who">复核人别名</label>
+        <input id="who" type="text" required maxlength="40" placeholder="如，制片 A" autocomplete="off">
+        <label for="notes">复核意见</label>
+        <textarea id="notes" rows="3" required maxlength="300" placeholder="如，第 2 张商品图边缘需要再核对，保留其余版本。"></textarea>
+        <div class="row"><button class="cta" id="approve" value="approved" disabled>记录内部通过</button><button id="change" value="changes" disabled>退回修改</button></div>
+        <p role="status" id="msg"></p>
+        <ol id="history"></ol>
+        <div class="row"><a id="receipt" download hidden>下载复核记录 ↓</a><button type="button" class="text" id="reload">重新核验</button></div>
+        <small>通过仅表示已完成人工内部检查。退回时请先修改原需求，再开新版本。不会自动重跑、上传、交付、收款或通知客户。</small>
+      </form>
+    </div>
+    <details><summary>怎么在本机独立复查？</summary>
+      <p>按<a href="workflows/product/README.md">启动说明</a>打开本机工坊。新单制作完成后，点击“核对这份交付包并复核”，在同一标签页核对并填写意见。本机服务重新核验文件，记录版本、别名、时间和结论。复核记录仅供内部使用，客户签收须另行确认。</p>
+      <p>要离线复查样单，可在项目根目录运行以下命令。<a href="workflows/harness/verify-delivery.py" download>商品校验脚本</a>会检查报告、整包与包内文件，<a href="workflows/harness/check-model.py" download>模型脚本</a>只支持本例这一类自包含静态三角网格。</p>
+      <pre>python workflows/harness/verify-delivery.py case-citrus/mobius-actual.json case-citrus/mobius-delivery.zip --json
+python workflows/harness/check-model.py studio-examples/blender/model.glb --size-mm 180 90 100 --tolerance-mm 1 --json</pre>
+    </details>
+  </section>
+  <section class="ops-sheet" id="capacity">
+    <h2>每天能处理多少单？</h2>
+    <p>以 ¥399 蜜橘样单为例，机器一轮实测 113.422 秒。人工时长、工作时段、返修概率和负载均可改。假定人工与机器能错峰工作，每次返修完整重跑一次。</p>
+    <div class="calc-grid"><div id="settings"></div><div class="limits" aria-live="polite" id="limits"></div></div>
+    <small>用于估算排期上限。未计排队切换、额外故障、等待客户、结算与其他机型负载。现有服务忙时拒绝第二单，连续供单依赖人工。</small>
+  </section>
+  <section id="ready" class="ops-sheet">
+    <h2>从值守试产到连续接单，还缺什么？</h2>
+    <p>按交付风险排序。右列是建议验收条件，尚未完成上线验证。</p>
+    <div class="matrix">
+      <div><b>优先顺序</b><b>现状与证据</b><b>需要补齐</b><b>放行前怎么测</b></div>
+      <div><b>先保住订单</b><span>已有同键去重与结果落盘。重启后未完成工单会标为中断，当前只能单机单单执行。</span><span>持久队列、分步检查点、人工重放、付费调用对账</span><span>同一单重复提交、故意断电及回调超时后，不能多扣费、丢单或跳过前置步骤。</span></div>
+      <div><b>再保护客户</b><span>本机地址与目录隔离，混合模式逐单授权。没有多租户认证或自动删除。</span><span>客户隔离、权限验证、备份恢复、过期删除</span><span>用两套模拟客户资料验证互不可见，撤销访问后旧链接失效。按约清理原片和备份。</span></div>
+      <div><b>管住交付</b><span>已有 ZIP 独立校验、绑定版本的内部复核。样稿下载未锁定，复核人用别名。</span><span>签样、带水印预览、正式发布审批、尾款核销</span><span>换包必须重审。退回、超范围、未确认收款的工单都不能从正式渠道发货。</span></div>
+      <div><b>最后扩容</b><span>仅有样单计时和成本假设，缺跨日负载数据。</span><span>分资源限流、监控、失败告警、实际工时与成本台账</span><span>先做一批脱敏试单，记录首轮合格率、返修率、每单实耗、最慢 5% 的等待时长和准时交付率。</span></div>
+    </div>
+    <p>扩容时保留业务订单库，n8n 主实例收事件，Redis 排队，工作进程按资源执行，媒体另存受控存储。先补订单恢复和权限，再增加机器。参考 <a href="https://docs.n8n.io/hosting/scaling/queue-mode/">n8n 队列模式</a> 与 <a href="https://docs.n8n.io/flow-logic/error-handling/">失败处理</a>。</p>
+  </section>
+</main>
+<footer class="wrap"><a href="studio-lab.html">返回工坊</a><a href="agent-teams.html">按交付物组队 ↗</a></footer>
+</body></html>

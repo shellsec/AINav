@@ -1,0 +1,32 @@
+/* The three original pages retain their typographic scale, with extra space for captions. */
+html,body{width:540px;height:960px;overflow:hidden;background:#081f1b;display:block}
+article{position:absolute;top:0;left:0}
+article[hidden]{display:none!important}
+article header{height:26px}
+article header{padding-right:8px}
+footer{font-size:15px;font-weight:700}
+#one .row.hi,#one .sum.hi,#two .item.hi,#two .second-line.hi,#three .step.hi{
+  outline:3px solid var(--orange);outline-offset:3px;
+  border-radius:5px;background:#ffed91;color:#173527}
+#one .row.hi .money{color:var(--red)}
+#one .row.hi{outline-offset:0}
+#one .sum.hi{margin-top:3px}
+#two .item.hi{outline-offset:0}
+#two .item.hi .pill{margin-right:6px}
+#two .second-line.hi{outline:none;background:transparent;color:#fff}
+#two .second-line.hi h2{color:var(--yellow)}
+#two .second-line .metric.hi{border-radius:3px;background:var(--yellow);color:var(--ink);padding:0 4px}
+#three .step{padding-left:6px;padding-right:6px}
+#three .step.hi{outline-width:2px;outline-offset:-2px}
+#three .step.hi b,#three .step.passed b{background:#176547;color:var(--paper)}
+#three .step.passed b{font-family:"Segoe UI Symbol",sans-serif;font-size:24px}
+#three .confirm.pending{visibility:hidden}
+#three .final{opacity:0}
+#three.cta .final{opacity:1}
+#scene{position:absolute;left:0;right:0;top:720px;bottom:0;border-top:4px solid var(--ink);padding:26px 20px 0;color:var(--paper);text-align:center}
+#caption{font-size:31px;font-weight:830;letter-spacing:-.7px;white-space:nowrap;line-height:1.32}
+#detail{font-size:19px;margin-top:9px;font-weight:580;color:var(--yellow);white-space:nowrap}
+#timeline{position:absolute;display:flex;gap:4px;left:30px;right:30px;top:132px;height:5px}
+#timeline i{border-radius:3px;background:#386158;flex:1}
+#timeline .done{background:var(--lime)}
+#fine{position:absolute;top:155px;left:0;right:0;font-size:15px;color:#c3d9d4}

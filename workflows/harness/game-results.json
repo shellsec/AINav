@@ -1,0 +1,48 @@
+[
+  {
+    "width": 320,
+    "rounds": [
+      {
+        "target": 25,
+        "pauseLocksLevel": true,
+        "result": "本轮 5 / 25 · 本档最高 5 分\n还差 20 分过关",
+        "localBest": [
+          null,
+          "5"
+        ]
+      },
+      {
+        "target": 12,
+        "pauseLocksLevel": true,
+        "result": "本轮 2 / 12 · 本档最高 2 分\n还差 10 分过关",
+        "localBest": [
+          "2",
+          "5"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "rounds": [
+      {
+        "target": 12,
+        "pauseLocksLevel": true,
+        "result": "本轮 2 / 12 · 本档最高 2 分\n还差 10 分过关",
+        "localBest": [
+          "2",
+          null
+        ]
+      },
+      {
+        "target": 25,
+        "pauseLocksLevel": true,
+        "result": "本轮 6 / 25 · 本档最高 6 分\n还差 19 分过关",
+        "localBest": [
+          "2",
+          "6"
+        ]
+      }
+    ]
+  }
+]

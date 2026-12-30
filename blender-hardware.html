@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blender 建模要买 128GB Mac 吗？M5 Max 与 RTX 工作站对比 — AINav</title>
+<meta name="description" content="用双路 E5 实跑收音机模型。对照 Mac Studio、MacBook Pro、RTX 整机价格和 Blender 5.2 渲染成绩，估算升到 128GB 每单需要多赚多少。">
+<link rel="canonical" href="https://aiv123.com/blender-hardware.html">
+<link rel="stylesheet" href="imagination.css"><link rel="stylesheet" href="blender-hardware.css">
+<script defer src="blender-hardware-data.js"></script><script defer src="blender-hardware.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a href="index.html" class="brand">AINav</a><h1>建模购机指南</h1>
+<nav><a href="local-hardware.html">硬件搭配</a><a href="studio-lab.html#blender">建模实战</a><a href="studio-playbook.html#t05">工作室 60 问</a></nav></div></header>
+<main class="wrap">
+<section class="challenge">
+  <div class="intro">
+    <div class="hint">Blender 产品建模　/　旧工作站实测</div>
+    <h2>建模要上 128GB 的<br> M5 Max 吗？</h2>
+    <p>做收音机这类单品，先用现有电脑。相同 40 核 GPU 的 Mac Studio 从 64GB 升到 128GB 要多花 <strong>¥12,000</strong>。只有容量确实拖慢交付时，这笔钱才值得考虑。</p>
+    <div class="row"><a class="bright" href="#compare">对比整机与跑分 ↓</a><a class="ghost" href="#cost">算升级差价</a></div>
+  </div>
+  <div class="proof">
+    <a id="full" href="studio-examples/blender/upgrade-test/sample/product.jpg" title="打开本机渲染原图"><img id="shot" src="studio-examples/blender/upgrade-test/sample/product.jpg" alt="本机 CPU 渲染的橙色收音机" width="1440" height="1080"></a>
+    <div id="switch" role="group" aria-label="切换实测样图"><button aria-pressed="true">产品图</button><button aria-pressed="false">预览图</button><button aria-pressed="false">结构图</button></div>
+    <div id="caption" aria-live="polite">1440 × 1080　·　19.245 秒　·　峰值 1.47 GiB</div>
+  </div>
+</section>
+<div class="under"><a href="studio-roadmap.html">从双路 E5 到独立生产机 · 四阶段投入路线 →</a><span>双路 Xeon E5-2699 v3 · 128GB 主存 · Cycles CPU 16 线程</span><div class="row"><a href="#trial">实测条件与文件 ↓</a><a href="blender-room.html">旋转查看三维模型 ↗</a></div></div>
+<noscript>整机数据和试算需要启用 JavaScript。同款 M5 Max 40 核 GPU、512GB 存储的 Mac Studio，64GB 售 ¥27,499，128GB 售 ¥39,499。</noscript>
+<section id="diagnosis">
+  <div class="sectionhead"><div><h2>你的项目卡在哪一步？</h2><p>选最影响交付的一项，先确定要测什么。</p></div></div>
+  <div class="paper scenarios">
+    <div class="choices" role="group" aria-label="项目状况">
+      <button aria-pressed="true">单品与电商图</button><button aria-pressed="false">拖动、改模型卡</button>
+      <button aria-pressed="false">动画等太久</button><button aria-pressed="false">大场景装不下</button><button aria-pressed="false">同时跑本地 AI</button>
+    </div>
+    <div id="advice" aria-live="polite"><h3 id="tip"></h3><p id="why"></p><p id="try"></p></div>
+  </div>
+</section>
+<section id="compare">
+  <div class="sectionhead"><div><h2>同一个渲染测试，整机差多少钱？</h2><p>Blender Open Data 5.2.0，按设备汇总的 Cycles 中位分。分数越高，基准场景每分钟完成的采样越多。</p></div>
+    <a href="https://opendata.blender.org/benchmarks/query/?blender_version=5.2.0&amp;group_by=device_name">核对官方数据 ↗</a></div>
+  <div class="paper comparison">
+    <div class="row compare-tools"><div class="choices" role="group" aria-label="选择比较范围" id="view">
+      <button aria-pressed="true">常用方案</button><button aria-pressed="false">只看 Mac</button><button aria-pressed="false">全部配置</button></div>
+      <small>中国大陆 · 2026-12-30 快照</small></div>
+    <p id="context" aria-live="polite"></p>
+    <table>
+      <thead><tr><th>方案 / 渲染设备</th><th>内存与配置</th><th>整机预算</th><th>中位分 / 提交数</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">同一芯片各内存档共用一组成绩。5060 Ti 测试未区分 8GB 和 16GB，预算按 16GB。双路 E5 仅两次公开提交。跑分不能推算操作手感、AI 速度、单张出图秒数或整单工期。</p>
+    <details><summary>价格怎么算？能直接横比吗？</summary>
+      <p>苹果列出官网对应配置总价，MacBook Pro 为 16 英寸标准屏。台式机均未含显示器、键鼠等外设。Mac 的系统、CPU 和 GPU 共用统一内存，128GB 无法全部留给 GPU。PC 的主存与独立显存分开看。</p>
+      <p>PC 取 VRAMGlass 闲鱼显卡挂牌中位价，加上<a href="local-hardware.html#compare">本站装机预算</a>中的处理器、主板、64GB 主存、SSD、电源、机箱和散热，四舍五入到百元。挂牌与成交可能有差距，具体部件、存储、成色、保修及功耗不完全等同。若只换卡，先检查插槽、供电、散热和驱动，再按实际净支出计算。</p>
+      <ul id="parts"></ul>
+      <p><a href="https://opendata.blender.org/benchmarks/query/?blender_version=5.2.0&amp;group_by=device_name&amp;response_type=datatables">查看分组原始数据</a>。所有跑分来自第三方提交，按设备名称合并，机型、散热、驱动和内存容量会有差异。这里没有在 Mac 或 RTX 上跑收音机场景。</p>
+    </details>
+  </div>
+</section>
+<section id="cost">
+  <div class="sectionhead"><div><h2>每单要多赚多少，才能收回差价？</h2><p>先算能增加的净收益。渲染时能去做别的事，就别把全部等待时间算成人工费。</p></div></div>
+  <div class="paper maths">
+    <div class="fields">
+      <label class="full">比较哪两套设备<select id="pair"></select></label>
+      <small id="range" class="full"></small>
+      <label>实际净差价（元）<input type="number" id="amount" min="0" max="10000000" step=".01"></label>
+      <label>每月受益订单（单）<input type="number" id="orders" min="1" max="100000" value="10"></label>
+      <label>回收期限（月）<input type="number" id="months" min="1" max="120" value="24"></label>
+      <label>每单新增净收益（元）<input type="number" id="saving" min="0" max="1000000" step=".01" value="0"></label>
+      <small class="full">示例可改。净收益可计少租的算力或减少的外包费，扣掉新增开支。切换方案只重填差价，未计资金成本和期末残值。</small>
+    </div>
+    <div class="out" aria-live="polite"><span id="goal"></span><strong id="needed"></strong><p id="month"></p><p id="result"></p><a href="studio-lab.html#blender">去算建模订单的成本与利润 →</a><br><a href="studio-roadmap.html?step=mac">按实际新增订单评估 Mac →</a></div>
+  </div>
+</section>
+<section id="trial">
+  <div class="sectionhead"><div><h2>拿同一件商品去试机</h2><p>单品样例适合检查流程。决定买多大内存时，加测自己最重的工程。</p></div><a href="studio-examples/blender/upgrade-test/trial.zip" download>下载试机包与记录表 ↓</a></div>
+  <div class="paper trial">
+    <div><h3>01　先跑收音机样例</h3>
+      <p>本机 Blender 4.5.18 LTS，90 个网格物体、100,532 个三角面。现成脚本生成几何用时 0.521 秒。下表来自一次连续的后台运行。</p>
+      <table><thead><tr><th>图像</th><th>最高采样</th><th>耗时</th><th>峰值 MiB</th></tr></thead><tbody>
+        <tr><td>720×540</td><td>8</td><td>2.395 秒</td><td>587.54</td></tr>
+        <tr><td>1440×1080</td><td>28</td><td>19.245 秒</td><td>1,508.20</td></tr>
+      </tbody></table>
+      <p>峰值是 Windows 下 Blender 进程自启动以来的累计工作集峰值，不能当作显存、整机占用或最低配置。计时含降噪和 JPEG 写入，未计启动、设计与审核。独立解压试机包复跑，预览用时 2.430 秒，产品图用时 19.279 秒。结构图来自另一轮制作。</p>
+      <div class="row"><a href="studio-examples/blender/upgrade-test/sample/results.json">原始记录</a><a href="studio-examples/blender/scene.blend" download>下载 .blend 场景</a><a href="radio-run.html">看一整单的实测时间和利润试算 →</a></div>
+    </div>
+    <div><h3>02　再试最容易出问题的订单</h3>
+      <ol><li>固定 Blender 版本、素材、插件、分辨率和采样。打开、旋转、编辑、保存，分别记延迟。挑最重的一帧，先预热一次，再测三次取中位数。</li>
+      <li>试 GPU 时在偏好设置的系统页启用 Apple Metal 或 NVIDIA OptiX，勾选目标 GPU，并在渲染属性中选 GPU 计算。核对输出与 CPU 稿一致。</li>
+      <li>照常开剪辑软件和本地 AI。Mac 看活动监视器里的内存压力和交换量变化，PC 分开看主存和专用 GPU 内存。记录是否持续卡顿、报错或中断。</li>
+      <li>再试减小贴图、实例化重复物件、分层渲染或错峰运行。对比优化前后和两档机器的结果，把实际省下的成本填回上表。</li></ol>
+    </div>
+  </div>
+</section>
+<section id="sources">
+  <div class="sectionhead"><h2>规格和方法依据</h2></div>
+  <div class="paper refs">
+    <p><a href="https://www.blender.org/download/requirements/">Blender 硬件要求</a>给出的推荐内存是 32GB，Windows 推荐 8GB 显存。大规模模拟、雕刻或大量高分辨率贴图需另测。</p>
+    <p><a href="https://www.apple.com.cn/mac-studio/specs/">Mac Studio 规格</a>和<a href="https://www.apple.com.cn/macbook-pro/liquid-retina-xdr-display/specs/">笔电规格</a>可核对芯片。<a href="https://support.apple.com/zh-cn/125405">基础 M5 笔电</a>最高 32GB，M5 Pro 最高 64GB。要 128GB 可选 40 核 GPU 的 M5 Max，超过 128GB 可看 M5 Ultra 的 Mac Studio。<a href="https://developer.apple.com/documentation/metal/mtldevice/hasunifiedmemory">统一内存说明</a> · <a href="https://support.apple.com/zh-hans/guide/activity-monitor/actmntr34865/mac">内存压力怎么看</a></p>
+    <p><a href="https://opendata.blender.org/about/">跑分含义</a> · <a href="https://docs.blender.org/manual/en/5.2/render/cycles/gpu_rendering.html">Cycles GPU 设置和内存限制</a> · <a href="https://www.pugetsystems.com/solutions/3d-design-workstations/blender/hardware-recommendations/">建模、动画与渲染的硬件差异</a> · <a href="https://vramglass.com/zh/docs">显卡价格统计口径</a></p>
+  </div>
+</section>
+</main>
+<footer class="wrap between"><span>报价会变动，购机前请核对配置、供货和你的实际工程。</span><a href="studio-projects.html#blender">看产品建模怎么接单 →</a></footer>
+</body>
+</html>

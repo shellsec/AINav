@@ -1,0 +1,37 @@
+{
+  "engine": "node-llama-cpp 3.22.5",
+  "model": "Qwen3-0.6B Q8_0",
+  "threads": 10,
+  "device": "CPU",
+  "initS": 1.7652,
+  "calls": [
+    {
+      "task": "商单构思",
+      "prompt": "{\"name\":\"DUNE / 01 桌面收音机\",\"dimensionsMm\":{\"width\":180,\"depth\":90,\"height\":100},\"grilleHoles\":517,\"brief\":\"仅供外观展示。象牙白面板、橘色外壳、带橘色标线的旋钮，背面四颗螺钉。USB-C 仅为接口造型。没有实物性能测试。\",\"views\":[\"cover\",\"dial\",\"grille\",\"back\"]}。为桌面收音机外观设计配三页图文。title 从候选标题中选一个，front 写一句关于象牙白正面与橘色外壳的观察，question 写一句关于大家喜欢什么配色的问句。每句最多26个汉字。",
+      "result": {
+        "title": "橘色躲在哪",
+        "front": "象牙白面板与橘色外壳的对比",
+        "question": "您更喜欢橘色还是象牙白？"
+      },
+      "inputTokens": 209,
+      "outputTokens": 57,
+      "generateS": 3.0428,
+      "seconds": 3.3855,
+      "tokensPerSecond": 18.73
+    },
+    {
+      "task": "提案定位",
+      "prompt": "桌面设计工作室以收音机为提案样稿，标题是「橘色躲在哪」。写一句与品牌沟通的定位介绍 intro，说明如何用一组图展示产品的颜色和细节，不超过42个汉字。为合作邀请写一句询问品牌能否提供三视图与尺寸的问句 invite，最多36个字。不写营销承诺或实际数据。",
+      "result": {
+        "intro": "橘色躲在哪，色系与细节尽在图中。",
+        "invite": "三视图与尺寸请告知。"
+      },
+      "inputTokens": 128,
+      "outputTokens": 43,
+      "generateS": 1.932,
+      "seconds": 2.0605,
+      "tokensPerSecond": 22.26
+    }
+  ],
+  "seconds": 7.275
+}

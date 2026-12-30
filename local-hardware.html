@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地模型与硬件搭配 · 生成速度与成品成本 — AINav</title>
+  <meta name="description" content="X99、V100 与 128GB 主存跑 Qwen4，RTX 5060 Ti 16GB 跑 MiniMax H3。对比本地 AI 视频、图片、文案、编程、字幕与知识库的设备搭配和单件成本。">
+  <link rel="canonical" href="https://aiv123.com/local-hardware.html">
+  <link rel="stylesheet" href="local-ai.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("ainav-theme") || "system"; } catch {}
+  </script>
+  <script defer src="local-ai-data.js"></script>
+  <link rel="stylesheet" href="local-hardware.css">
+  <script defer src="local-hardware-data.js"></script>
+  <script defer src="local-capacity.js"></script>
+  <script defer src="local-cost.js"></script>
+  <script defer src="local-hardware.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-inference" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-knowledge" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="i-docs" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/><circle cx="8.5" cy="9" r="1.5"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#i-stack"/></svg>AINav</a>
+      <nav aria-label="相关页面"><a href="index.html">工具导航</a><a href="local-ai.html">本地部署</a><a href="local-hardware.html" aria-current="page">硬件搭配</a><a href="local-model-plan.html">本地模型</a></nav>
+      <label class="theme"><svg aria-hidden="true"><use href="#i-theme"/></svg><select id="theme" aria-label="页面主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>本地模型与硬件搭配</h1><p>看整机价格、出图和出片速度，再算每件成本。</p></div>
+      <div class="picks" aria-label="常用搭配">
+        <a href="?gpu=v16&amp;ram=128&amp;model=qwen4">X99 + V100 写文案</a>
+        <a href="?gpu=5060ti&amp;ram=64&amp;model=fasth3">5060 Ti 跑 H3</a>
+        <a href="?gpu=3060&amp;ram=32&amp;model=wan22">3060 做短片</a>
+        <a href="blender-hardware.html">建模要买 128GB Mac 吗？</a>
+        <a href="local-studio.html" class="studio-link">OPC 整套预算与产量 →</a>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript 进行搭配和估算，或阅读 <a href="local-model-plan.html">本地模型横评</a>。</noscript>
+    <div id="tasks" class="tabs" role="group" aria-label="选择要产出的内容"></div>
+    <div class="settings" id="settings">
+      <label>显卡或平台<select id="gpu"></select></label>
+      <label><span id="ram-name">主机内存</span><select id="ram"></select></label>
+      <label>模型与版本<select id="model"></select></label>
+    </div>
+    <div class="match-layout">
+      <div class="choice">
+        <section id="selected" aria-live="polite"></section>
+        <div id="device"></div>
+        <p id="evidence"></p>
+        <section id="trial">
+          <h3>动手试一次</h3>
+          <a id="reference-art" target="_blank" rel="noopener"><img id="trial-art" alt=""><span id="trial-caption"></span></a>
+          <p id="how"></p>
+          <div class="sample"><p id="sample"></p><button class="link" id="copy">复制试跑内容</button></div>
+          <p id="check"></p>
+          <button id="export" class="primary">下载试跑方案</button>
+        </section>
+      </div>
+      <section class="compare" id="compare">
+        <h2 id="compare-title"></h2>
+        <p>适配按当前 <span id="same-ram"></span> 主存初筛。点设备保留主存与模型，整机价始终按各行标注的预设主存估算。</p>
+        <p>点速度看原始测试。「另测」为同平台的其他模型，不能代入当前任务。tok/s 指每秒解码的 token 数。</p>
+        <table>
+          <thead><tr><th>显卡或平台</th><th>单卡样本</th><th>整机估算</th><th>速度与产出</th><th>适配初筛</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <a href="local-studio.html" id="bundle-link">把整机组合成 OPC 工作室 →</a>
+        <details>
+          <summary>整机配件预算与数据来源</summary>
+          <div id="price-notes"></div>
+        </details>
+        <details>
+          <summary>如何估算内存余量</summary>
+          <p>常规 GGUF 按单会话短上下文估算。显存预留 2 GiB 或 15%，主存预留 6 GiB 或 20%，均取较大值。先检查显存，再保守检查主存能否单独容纳权重。容量标称数近似按 GiB 计，视觉权重含投影文件。</p>
+          <p>分层推理、生成图片和视频单独按工作流初筛。推荐主存含本站预留量，实际峰值随模型格式、上下文、分辨率和并发变化。主存与显存不能简单相加。</p>
+        </details>
+      </section>
+    </div>
+    <section id="cost" aria-label="产能与成本估算"></section>
+  </main>
+  <footer class="wrap"><span>资料核对于 2026-12-29。示例和计算在浏览器内运行，不读取设备配置。使用模型前请核对对应许可。</span><a href="local-ai.html">查看部署工具库</a></footer>
+</body>
+</html>

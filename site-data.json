@@ -8,7 +8,7 @@
         {
           "key": "daily-0",
           "title": "DeepSeek",
-          "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
+          "subtitle": "网页对话与推理，API 可选 V4.1-Flash-1214 和 V4-Pro-0813",
           "avatar": "icon/DeepSeek.png",
           "link": "https://chat.deepseek.com/",
           "path": "",
@@ -35,7 +35,7 @@
         {
           "key": "daily-3",
           "title": "ChatGPT",
-          "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
+          "subtitle": "对话、数据分析和编程。开发者可另查 GPT-6.3 Astra 的 API 文档",
           "avatar": "icon/ChatGPT.png",
           "link": "https://chatgpt.com/",
           "path": "",
@@ -44,7 +44,7 @@
         {
           "key": "daily-4",
           "title": "Claude",
-          "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
+          "subtitle": "文档、代码与多步任务。对比 Sonnet 5.6 和 Opus 5.6",
           "avatar": "icon/Claude.png",
           "link": "https://claude.ai/",
           "path": "",
@@ -80,7 +80,7 @@
         {
           "key": "daily-8",
           "title": "智谱清言",
-          "subtitle": "GLM-5.3，开源生态强，Coding Plan 已切新模型",
+          "subtitle": "智谱 AI 助手，开发者可另查 GLM-5.4 的编程和工具调用能力",
           "avatar": "icon/智谱清言.png",
           "link": "https://chatglm.cn/",
           "path": "",
@@ -89,7 +89,7 @@
         {
           "key": "daily-9",
           "title": "Kimi",
-          "subtitle": "K3 旗舰 + Code 桌面版，1M 上下文，长文 / Agent / 编程",
+          "subtitle": "长文、工具调用与编程，开发接口可试 Kimi K3.2 Flash",
           "avatar": "icon/Kimi.png",
           "link": "https://www.kimi.com/",
           "path": "",
@@ -123,7 +123,7 @@
         {
           "key": "Claude",
           "title": "Claude",
-          "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
+          "subtitle": "文档、代码与多步任务。对比 Sonnet 5.6 和 Opus 5.6",
           "avatar": "icon/Claude.png",
           "link": "https://claude.ai/",
           "path": ""
@@ -131,7 +131,7 @@
         {
           "key": "DeepSeek",
           "title": "DeepSeek",
-          "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
+          "subtitle": "网页对话与推理，API 可选 V4.1-Flash-1214 和 V4-Pro-0813",
           "avatar": "icon/DeepSeek.png",
           "link": "https://chat.deepseek.com/",
           "path": "/detail/deepseek"
@@ -163,7 +163,7 @@
         {
           "key": "ChatGPT",
           "title": "ChatGPT",
-          "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
+          "subtitle": "对话、数据分析和编程。开发者可另查 GPT-6.3 Astra 的 API 文档",
           "avatar": "icon/ChatGPT.png",
           "link": "https://chatgpt.com/",
           "path": "/detail/chatgpt"
@@ -969,6 +969,34 @@
               "avatar": "icon/星火文档问答.png",
               "link": "https://chatdoc.xfyun.cn/",
               "path": ""
+            },
+            {
+              "key": "local-ai-mineru",
+              "title": "MinerU",
+              "subtitle": "识别扫描件里的表格、图注与公式，把复杂版面转成 Markdown",
+              "link": "https://github.com/opendatalab/MinerU",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-docling",
+              "title": "Docling",
+              "subtitle": "按阅读顺序提取 PDF 和办公文档，保留表格结构供程序处理",
+              "link": "https://github.com/docling-project/docling",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-stirling-pdf",
+              "title": "Stirling-PDF",
+              "subtitle": "在自己的服务器上合并、拆分和识别扫描版 PDF，支持批量处理",
+              "link": "https://github.com/Stirling-Tools/Stirling-PDF",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-paperless-ngx",
+              "title": "Paperless-ngx",
+              "subtitle": "把扫描票据自动归档，按正文、往来单位和标签找回原始文件",
+              "link": "https://github.com/paperless-ngx/paperless-ngx",
+              "added": "2026-12-29"
             }
           ]
         },
@@ -2743,6 +2771,62 @@
               "avatar": "",
               "link": "https://www.runninghub.cn/",
               "path": ""
+            },
+            {
+              "key": "local-ai-krita-ai-diffusion",
+              "title": "Krita AI Diffusion",
+              "subtitle": "在 Krita 画布上圈选重绘、扩图和放大，直接沿用现有图层",
+              "link": "https://github.com/Acly/krita-ai-diffusion",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-comfyui",
+              "title": "ComfyUI",
+              "subtitle": "连接节点搭建生图、修图和视频工作流，保存参数后随时复用",
+              "link": "https://github.com/Comfy-Org/ComfyUI",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-immich",
+              "title": "Immich",
+              "subtitle": "搭建家庭相册，自动备份手机照片，按画面内容或人物快速查找",
+              "link": "https://github.com/immich-app/immich",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-model-klein",
+              "title": "FLUX.2 klein 4B",
+              "subtitle": "图片创作 · 4 步蒸馏 · 生图和多参考图编辑 · ComfyUI",
+              "link": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-model-klein3",
+              "title": "FLUX 3 Image Klein",
+              "subtitle": "图片创作 · 16 步蒸馏 · 布局控制与图片编辑 · ComfyUI",
+              "link": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-model-qimage21",
+              "title": "Qwen-Image-2.1-Turbo",
+              "subtitle": "图片创作 · 7B · 8 步生图和编辑 · 仅研究评估 · ComfyUI",
+              "link": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-model-zimage",
+              "title": "Z-Image-Turbo",
+              "subtitle": "图片创作 · BF16 · 快速出图 · ComfyUI",
+              "link": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+              "added": "2026-12-29"
+            },
+            {
+              "key": "local-ai-model-sdxl",
+              "title": "SDXL 1.0 Base",
+              "subtitle": "图片创作 · FP16 推理 · 单图 · ComfyUI",
+              "link": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/sd_xl_base_1.0.safetensors",
+              "added": "2026-12-29"
             }
           ]
         },
@@ -3398,6 +3482,34 @@
           "avatar": "icon/怪兽AI数字人.png",
           "link": "https://www.guaishouai.com/",
           "path": ""
+        },
+        {
+          "key": "local-ai-model-fasth3",
+          "title": "MiniMax H3 · FastH3 V2",
+          "subtitle": "视频生成 · 8 步蒸馏版 · 文生视频 / 首尾帧 · ComfyUI",
+          "link": "https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-h3",
+          "title": "MiniMax H3 · 基础版",
+          "subtitle": "视频生成 · pruned_w6a8 / pruned_int8_convrot · ComfyUI",
+          "link": "https://docs.comfy.org/tutorials/video/minimax/minimax-h3",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-wan22",
+          "title": "Wan2.2 TI2V 5B",
+          "subtitle": "视频生成 · FP16 · 文生视频 / 图生视频 · ComfyUI",
+          "link": "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-wan21",
+          "title": "Wan2.1 T2V 1.3B",
+          "subtitle": "视频生成 · 480p · 轻量文生视频 · ComfyUI",
+          "link": "https://github.com/Wan-Video/Wan2.1",
+          "added": "2026-12-29"
         }
       ]
     },
@@ -4952,7 +5064,7 @@
         {
           "key": "DeepSeek",
           "title": "DeepSeek",
-          "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
+          "subtitle": "网页对话与推理，API 可选 V4.1-Flash-1214 和 V4-Pro-0813",
           "avatar": "icon/DeepSeek.png",
           "link": "https://chat.deepseek.com/",
           "path": "/detail/deepseek"
@@ -5276,6 +5388,104 @@
           "avatar": "icon/Replicate.png",
           "link": "https://replicate.com/",
           "path": ""
+        },
+        {
+          "key": "local-ai-model-qwen4",
+          "title": "Qwen4-35B-A3B",
+          "subtitle": "文案写作 · UD-Q4_K_M · Strata 分层推理 · Strata",
+          "link": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_M",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-qwen4xl",
+          "title": "Qwen4-35B-A3B · Q4 XL",
+          "subtitle": "文案写作 · UD-Q4_K_XL · llama.cpp 专家缓存 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_XL",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-qwen4iq",
+          "title": "Qwen4-35B-A3B · IQ4 XS",
+          "subtitle": "文案写作 · UD-IQ4_XS · 较小的四位量化 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-qwen4vl",
+          "title": "Qwen4-35B-A3B · 看图",
+          "subtitle": "看图提取 · UD-IQ4_XS + mmproj-BF16 · 图文理解 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-gemma4",
+          "title": "Gemma 4 E4B IT",
+          "subtitle": "文案写作 · Q4_K_M + mmproj-F16 · 轻量图文 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-flash",
+          "title": "Qwen3.8-Flash-Next",
+          "subtitle": "文案写作 · ISTA IQ3_XXS · 混合专家 · Strata",
+          "link": "https://github.com/Niko1221/Strata/blob/v0.2.45/docs/MODELS.md",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-qwen9",
+          "title": "Qwen3.5-9B",
+          "subtitle": "文案写作 · Q4_K_M · 文本模式 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-r14",
+          "title": "DeepSeek-R1-Distill-Qwen-14B",
+          "subtitle": "编程 · Q4_K_M · 推理与代码 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-qwen27",
+          "title": "Qwen3.8-27B",
+          "subtitle": "文案写作 · UD-Q4_K_M · 文本模式 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-r32",
+          "title": "DeepSeek-R1-Distill-Qwen-32B",
+          "subtitle": "编程 · Q4_K_M · 分步推理 · llama.cpp",
+          "link": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-gpt120",
+          "title": "gpt-oss-120b",
+          "subtitle": "编程 · MXFP4 · 大内存试验 · llama.cpp",
+          "link": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-vl4B",
+          "title": "Qwen3-VL-4B-Instruct",
+          "subtitle": "看图提取 · Q4_K_M + Q8_0 视觉编码器 · llama.cpp",
+          "link": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-vl8B",
+          "title": "Qwen3-VL-8B-Instruct",
+          "subtitle": "看图提取 · Q4_K_M + Q8_0 视觉编码器 · llama.cpp",
+          "link": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-vl32B",
+          "title": "Qwen3-VL-32B-Instruct",
+          "subtitle": "看图提取 · Q4_K_M + Q8_0 视觉编码器 · llama.cpp",
+          "link": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF/tree/main",
+          "added": "2026-12-29"
         }
       ]
     },
@@ -5940,6 +6150,24 @@
           "link": "https://huggingface.co/convaiinnovations/laya",
           "path": "",
           "added": "2026-09-23"
+        },
+        {
+          "key": "ext-AI-模型-API--路由聚合--推理云-0",
+          "title": "MOBIUS-1 Flash",
+          "subtitle": "开源多模态决策模型，批量分类、置信度和事实核验",
+          "avatar": "",
+          "link": "https://huggingface.co/vllm-sr/mobius-1-flash",
+          "path": "",
+          "added": "2026-12-30"
+        },
+        {
+          "key": "ext-AI-模型-API--路由聚合--推理云-1",
+          "title": "Orca (stablyai)",
+          "subtitle": "多 Agent 工作台，在独立工作区并行调度 Codex 等编程助手",
+          "avatar": "",
+          "link": "https://orca.dev/",
+          "path": "",
+          "added": "2026-12-30"
         }
       ]
     },
@@ -6370,6 +6598,43 @@
           "link": "https://www.anthropic.com/news/claude-science-ai-workbench",
           "path": "",
           "added": "2026-07-07"
+        },
+        {
+          "key": "ext-AI-智能体--工作流与自动化-0",
+          "title": "Orca (stablyai)",
+          "subtitle": "多 Agent 工作台，在独立工作区并行调度 Codex 等编程助手",
+          "avatar": "",
+          "link": "https://orca.dev/",
+          "path": "",
+          "added": "2026-12-30"
+        },
+        {
+          "key": "local-ai-opencode",
+          "title": "OpenCode",
+          "subtitle": "在终端里选用本机 Ollama 模型，阅读项目代码并生成修改建议",
+          "link": "https://github.com/anomalyco/opencode",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-localdive",
+          "title": "localdive",
+          "subtitle": "语音控制桌面，也能只在屏幕上圈出下一步要点的位置",
+          "link": "https://github.com/EschatiaLabs/localdive",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-open-jet",
+          "title": "OpenJet",
+          "subtitle": "按硬件配置离线编程助手，也能把本机模型接入其他编程工具",
+          "link": "https://github.com/L-Forster/open-jet",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-linger",
+          "title": "Linger",
+          "subtitle": "用本地模型整理会议后续事项，交给桌面助手分步处理",
+          "link": "https://github.com/simplexai-labs/linger",
+          "added": "2026-12-29"
         }
       ]
     },
@@ -6861,6 +7126,20 @@
           "avatar": "",
           "link": "https://vespa.ai/",
           "path": ""
+        },
+        {
+          "key": "local-ai-model-emb0.6B",
+          "title": "Qwen3-Embedding-0.6B",
+          "subtitle": "知识检索 · Q8_0 · 文本嵌入 · llama.cpp",
+          "link": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/tree/main",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-emb4B",
+          "title": "Qwen3-Embedding-4B",
+          "subtitle": "知识检索 · Q8_0 · 文本嵌入 · llama.cpp",
+          "link": "https://huggingface.co/Qwen/Qwen3-Embedding-4B-GGUF/tree/main",
+          "added": "2026-12-29"
         }
       ]
     },
@@ -6982,6 +7261,27 @@
           "link": "https://www.pinecone.io/blog/pinecone-nexus-public-preview/",
           "path": "",
           "added": "2026-07-07"
+        },
+        {
+          "key": "local-ai-sag-wiki",
+          "title": "SAG Wiki",
+          "subtitle": "离线搜索文件夹里的文档与笔记，无需向量模型就能定位原文",
+          "link": "https://github.com/Zleap-AI/SAG-Wiki",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-weknora",
+          "title": "WeKnora",
+          "subtitle": "把团队资料整理成知识库和维基，回答问题时能回查引用段落",
+          "link": "https://github.com/Tencent/WeKnora",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-open-notebook",
+          "title": "Open Notebook",
+          "subtitle": "在研究笔记本中对照多份资料，用本地模型梳理观点和分歧",
+          "link": "https://github.com/lfnovo/open-notebook",
+          "added": "2026-12-29"
         }
       ]
     },
@@ -7019,7 +7319,7 @@
           "title": "llama.cpp",
           "subtitle": "CPU/GPU 高效推理实现，生态最广的 GGUF 栈",
           "avatar": "",
-          "link": "https://github.com/ggerganov/llama.cpp",
+          "link": "https://github.com/ggml-org/llama.cpp",
           "path": ""
         },
         {
@@ -7053,6 +7353,118 @@
           "avatar": "",
           "link": "https://github.com/sgl-project/sglang",
           "path": ""
+        },
+        {
+          "key": "local-ai-strata",
+          "title": "Strata",
+          "subtitle": "显存放不下大模型时，让显卡和内存分担推理，也能接入编程助手",
+          "link": "https://github.com/Niko1221/Strata",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-llmfit",
+          "title": "llmfit",
+          "subtitle": "按本机内存和显存筛选模型，比较量化版本、可用上下文与预估速度",
+          "link": "https://github.com/AlexsJones/llmfit",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-flyx",
+          "title": "FLYX",
+          "subtitle": "在 NVIDIA 显卡上运行本地模型，实时查看显存分配与生成速度",
+          "link": "https://github.com/enwove/flyx",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-polystrata",
+          "title": "PolyStrata",
+          "subtitle": "按模型切换推理引擎，给本机应用提供 OpenAI 和 Anthropic 兼容接口",
+          "link": "https://github.com/simplexai-labs/PolyStrata",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-rustingstrata",
+          "title": "RustingStrata",
+          "subtitle": "用 Rust 引擎跑 GGUF，显卡放不下的专家交给 CPU 并行计算",
+          "link": "https://github.com/RustingStudio/RustingStrata",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-open-webui",
+          "title": "Open WebUI",
+          "subtitle": "把 Ollama 等本地模型接到浏览器，给自己或团队提供统一对话界面",
+          "link": "https://github.com/open-webui/open-webui",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-omlx",
+          "title": "oMLX",
+          "subtitle": "在苹果芯片 Mac 上合并处理并发请求，用 SSD 缓存复用长提示词",
+          "link": "https://github.com/jundot/omlx",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-openset-llm",
+          "title": "openset-llm",
+          "subtitle": "让没有独显的电脑用 CPU 跑 Bonsai 三值模型，提供本机对话接口",
+          "link": "https://github.com/opensetlabs/openset-llm",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-lemonade",
+          "title": "Lemonade",
+          "subtitle": "集中管理聊天、语音和绘图模型，按设备选择 CPU、GPU 或 NPU",
+          "link": "https://github.com/lemonade-sdk/lemonade",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-llama-macos",
+          "title": "Llama（macOS）",
+          "subtitle": "从 Mac 菜单栏运行 GGUF 模型，按硬件推荐并在闲置时自动卸载",
+          "link": "https://github.com/ggml-org/Llama-macOS",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-ktransformers",
+          "title": "KTransformers",
+          "subtitle": "将混合专家模型的计算分给 CPU 和 GPU，缓解单卡显存压力",
+          "link": "https://github.com/kvcache-ai/ktransformers",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-llama-swap",
+          "title": "llama-swap",
+          "subtitle": "用同一接口按需切换多个模型，自动停掉闲置服务以腾出显存",
+          "link": "https://github.com/mostlygeek/llama-swap",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-localai",
+          "title": "LocalAI",
+          "subtitle": "把文字、图像和语音模型接入一套自托管 API，支持账号与配额管理",
+          "link": "https://github.com/mudler/LocalAI",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-docker-model-runner",
+          "title": "Docker Model Runner",
+          "subtitle": "像管理镜像一样拉取和分发模型，让容器应用调用本机推理服务",
+          "link": "https://github.com/docker/model-runner",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-gpustack",
+          "title": "GPUStack",
+          "subtitle": "统一管理多台 GPU 服务器，分配推理任务并查看每张卡的负载",
+          "link": "https://github.com/gpustack/gpustack",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-semantic-router",
+          "title": "vLLM Semantic Router",
+          "subtitle": "按任务、延迟和成本选择模型后端，给多个编程助手提供统一入口",
+          "link": "https://github.com/vllm-project/semantic-router",
+          "added": "2026-12-30"
         }
       ]
     },
@@ -7236,6 +7648,48 @@
           "avatar": "",
           "link": "https://cartesia.ai/",
           "path": ""
+        },
+        {
+          "key": "local-ai-yogurt",
+          "title": "Yogurt",
+          "subtitle": "在自己电脑上转写和总结会议，还能跨多次会议提问并追溯出处",
+          "link": "https://github.com/FrigadeHQ/yogurt",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-handy",
+          "title": "Handy",
+          "subtitle": "按住快捷键说话，松开就把本机识别的文字填到当前输入框",
+          "link": "https://github.com/cjpais/Handy",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-meetily",
+          "title": "Meetily",
+          "subtitle": "同步录制麦克风和系统声音，转成逐字稿后用本地模型整理行动项",
+          "link": "https://github.com/Zackriya-Solutions/meetily",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-whisper-cpp",
+          "title": "whisper.cpp",
+          "subtitle": "在本地用命令行把录音转成带时间码的字幕，可集成到批处理脚本",
+          "link": "https://github.com/ggml-org/whisper.cpp",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-small",
+          "title": "Whisper small",
+          "subtitle": "语音字幕 · 多语言版 · CPU 可用 · whisper.cpp",
+          "link": "https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-small.bin",
+          "added": "2026-12-29"
+        },
+        {
+          "key": "local-ai-model-turbo",
+          "title": "Whisper large-v3-turbo",
+          "subtitle": "语音字幕 · Q8_0 · 多语言字幕 · whisper.cpp",
+          "link": "https://huggingface.co/ggerganov/whisper.cpp/tree/main",
+          "added": "2026-12-29"
         }
       ]
     },
@@ -9689,7 +10143,7 @@
     },
     "DeepSeek": {
       "title": "DeepSeek",
-      "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
+      "subtitle": "网页对话与推理，API 可选 V4.1-Flash-1214 和 V4-Pro-0813",
       "avatar": "icon/DeepSeek.png",
       "link": "https://chat.deepseek.com/",
       "path": "/detail/deepseek"
@@ -9703,14 +10157,14 @@
     },
     "Claude": {
       "title": "Claude",
-      "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
+      "subtitle": "文档、代码与多步任务。对比 Sonnet 5.6 和 Opus 5.6",
       "avatar": "icon/Claude.png",
       "link": "https://claude.ai/",
       "path": ""
     },
     "ChatGPT": {
       "title": "ChatGPT",
-      "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
+      "subtitle": "对话、数据分析和编程。开发者可另查 GPT-6.3 Astra 的 API 文档",
       "avatar": "icon/ChatGPT.png",
       "link": "https://chatgpt.com/",
       "path": "/detail/chatgpt"
@@ -13869,5 +14323,5 @@
     }
   },
   "builtFrom": "local",
-  "generatedAt": "2026-12-27T08:28:37.420Z"
+  "generatedAt": "2026-12-30T09:42:35.613Z"
 }

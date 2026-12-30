@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>松石标签机 · 售后查证台</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="policy.js"></script>
+<script defer src="exam.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<div class="shell">
+<header>
+  <svg aria-hidden="true" viewBox="0 0 78 65" width="66" height="55" fill="none">
+    <rect x="11" y="11" width="56" height="36" rx="10" fill="#77cdb7"/>
+    <rect x="21" y="2" width="36" height="25" rx="3" fill="white"/>
+    <path d="M27 7H50M27 11H43" stroke="#448377" stroke-width="2"/>
+    <rect x="6" y="17" width="66" height="34" rx="9" fill="#d3f7ea"/>
+    <circle cx="61" cy="26" r="3" fill="#e99d4c"/>
+    <rect x="15" y="32" width="48" height="8" rx="4" fill="#145049"/>
+    <path d="M20 36h38v24l-6-3-6 3-7-3-6 3-6-3-7 3z" fill="#fff"/>
+    <path d="M26 42v9m4-9v9m6-9v9m3-9v9m5-9v9m7-9v9" stroke="#155046" stroke-width="2"/>
+    <path d="M33 42v9m15-9v9" stroke="#155046"/>
+  </svg>
+  <div><h1>松石标签机 · 售后查证台</h1><p>虚构手册，本地规则演示。未接模型和线上客服。</p></div>
+</header>
+<nav aria-label="工作区"><button aria-pressed="true" data-view="query">查问题</button><button aria-pressed="false" data-view="manual">30 条问答</button><button aria-pressed="false" data-view="test">验收测试</button></nav>
+<main>
+<section id="query">
+  <form id="search">
+    <label for="model">设备型号</label><label for="question">客户提问</label>
+    <select id="model"><option>T1</option><option>T2</option><option value="">未知</option></select>
+    <input type="text" id="question" maxlength="160" required autocomplete="off" placeholder="请只输入一个问题" value="主机保修多久？">
+    <button class="primary" type="submit">查证</button>
+  </form>
+  <div class="samples" id="samples" role="group" aria-label="载入示例"></div>
+  <div class="slip" id="slip" aria-live="polite" aria-atomic="true">
+    <div class="line"><b id="state"></b><span id="device"></span></div>
+    <h2 id="answer"></h2>
+    <div id="record"></div>
+    <div class="line bottom"><small id="foot"></small><button class="action" id="download">下载答复</button></div>
+  </div>
+  <p class="hint">试试切换 T1 / T2 看同一问题的不同答案。请勿输入真实客户资料。</p>
+</section>
+<section id="manual" hidden>
+  <div class="line"><h2>可引用的问答</h2><button class="action" id="faq">导出 30 条 CSV</button></div>
+  <input type="search" aria-label="搜索手册" id="filter" placeholder="搜型号、问题或原文，例如 T2 备机">
+  <p id="count" role="status"></p>
+  <div id="catalog"></div>
+</section>
+<section id="test" hidden>
+  <h2>对照固定答案，重跑 30 题</h2>
+  <p class="note">20 道有依据题中，至少 18 题答复与出处都正确。10 道边界题全部按预期追问或转人工，并核对原因。</p>
+  <div class="actions"><button class="primary" id="run">开始验收</button><button class="action" id="report" hidden>下载验收 CSV</button></div>
+  <div id="summary" role="status"></div>
+  <p class="hint">仅测试内置规则和固定题，不代表客户盲测成绩。按行可带回查证台复核。</p>
+  <div id="scores"></div>
+</section>
+<noscript>请启用 JavaScript，或在离线包中打开 faq.csv。</noscript>
+</main>
+</div>
+</body>
+</html>

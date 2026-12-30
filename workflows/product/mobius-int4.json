@@ -1,0 +1,103 @@
+{
+  "model": "vllm-sr/mobius-1-flash-INT4",
+  "modelscopeRevision": "c60b2da35931ebe2203eff2805d997797a1f160e",
+  "huggingfaceRevision": "b80dd0a0c4114d877f6028a2162efae7212431e5",
+  "files": {
+    "FINGERPRINT.json": {
+      "bytes": 263,
+      "sha256": "9ecaf3d23bf0a827be1bb19892ad2fe6619039122f0c601c76ed09bf1538492a"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE": {
+      "bytes": 676,
+      "sha256": "a09a8f3da6bdee6dc43c68aff1915cf9543eab7ce4da48d6ad5d965f1fa05ce5"
+    },
+    "QUANT.json": {
+      "bytes": 357,
+      "sha256": "cca664dae2f1735520953517750e590f545c9766818ad295c1e169539b9f948f"
+    },
+    "config.json": {
+      "bytes": 3469,
+      "sha256": "bc6289554e33ee5d707a0f2b80d01298d809edf0cfbcf700bbc001da96bf60e2"
+    },
+    "decision_config.json": {
+      "bytes": 4996,
+      "sha256": "7a560a168db21a6addeb0d2ae6d891898e7e2b3217414f80456ac8495a3b69d2"
+    },
+    "mobius_boxes.py": {
+      "bytes": 3178,
+      "sha256": "5a97466c674b841c146b438b6b88e4deb355a9537309a9c46cc0ced5180e1ef3"
+    },
+    "mobius_extensions.py": {
+      "bytes": 11879,
+      "sha256": "2a1b6ae18ddeff32c5f77fcb6843dfaa11e2b011e0b1f26ac018a34dece2f7b7"
+    },
+    "mobius_media.py": {
+      "bytes": 57489,
+      "sha256": "a593693fc35b6e2684643954713ffd4308e973805acc18c6a0ddb4202fe559c5"
+    },
+    "mobius_network.py": {
+      "bytes": 23815,
+      "sha256": "65f0611ba732792d483ac89b4347e2dfa46db9635515682c0091fd22f74efc42"
+    },
+    "mobius_prompt.py": {
+      "bytes": 11471,
+      "sha256": "ff5248ba30e1c48b5f460fde3e3a0b4958806ea766f61a5559fa038a6ec8658f"
+    },
+    "mobius_quant.py": {
+      "bytes": 5465,
+      "sha256": "82080e1084ab085241ccaab5f9630cad515adb770f2d402ed5a5fbfe27ee8679"
+    },
+    "mobius_request.py": {
+      "bytes": 24747,
+      "sha256": "b24ba2803ee59e8ce12b04890ed10caee713c3a33d38dda015920f030eb1f10c"
+    },
+    "mobius_spans.py": {
+      "bytes": 17457,
+      "sha256": "776136205c51256cf2ce7e86508f2c1ce260069f5fc0bcdcc5621efa5b0fdda2"
+    },
+    "mobius_values.py": {
+      "bytes": 13266,
+      "sha256": "b1602e8a7f38a82587da3eed1d432687a3c81d7b013c22113b1eff349449f951"
+    },
+    "mobius_vision.py": {
+      "bytes": 10548,
+      "sha256": "59779380836d519b821060d1b0604d2a0e880f65334fd9ffd57de35728a3f4a5"
+    },
+    "model-00001-of-00004.safetensors": {
+      "bytes": 2664870688,
+      "sha256": "7c12ea316bf6e942fa8ffd78d1d716895ba6b6dd763bbd50e64f4cdd00b156e1"
+    },
+    "model-00002-of-00004.safetensors": {
+      "bytes": 1203444096,
+      "sha256": "7c152aacec33b8dd2b36e0ef82061fc8ab8e3e91219c81e90945c64f6a6127bb"
+    },
+    "model-00003-of-00004.safetensors": {
+      "bytes": 1188091768,
+      "sha256": "f147c806c2d4464598d83e5bb8a865fbdb806f8e2a8ba42a13622aa90c430929"
+    },
+    "model-00004-of-00004.safetensors": {
+      "bytes": 880766712,
+      "sha256": "1e0207cfa073330011c660a2c50057a2153f8c5e5b21d4a9c5aa697ad1f2ba55"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 83238,
+      "sha256": "a0189939f024f739de6f443413df114903fa53b715791b7b8783ff267d2adc8f"
+    },
+    "modeling_mobius.py": {
+      "bytes": 10547,
+      "sha256": "78c4f875c3e3c5c97b4d4f9c06e8b6be7dd35605d58a86ec4a873310bdf57766"
+    },
+    "readout.safetensors": {
+      "bytes": 4178032,
+      "sha256": "cc8002216b85fa04989a7d545d1a7ce8dc2af694f6da6109fc37b9e4c22113b5"
+    },
+    "tokenizer.json": {
+      "bytes": 12807982,
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    }
+  }
+}

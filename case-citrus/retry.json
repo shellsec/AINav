@@ -1,0 +1,8 @@
+{
+  "start": "2026-12-30T03:42:05.961+00:00",
+  "end": "2026-12-30T03:42:46.106+00:00",
+  "seconds": 40.156,
+  "stage": "visual",
+  "error": "Unknown input format: rawvideo",
+  "fix": "调整 PATH 顺序，避免 ffprobe 同目录内的精简版 ffmpeg 覆盖完整版本。重新从用户输入开始。"
+}

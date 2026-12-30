@@ -1,6 +1,6 @@
 **语言 / Language:** 中文 | [English](README.en.md)
 
-[aiv123.com](https://aiv123.com/) · AI 工具导航，600+ 工具一网打尽
+[aiv123.com](https://aiv123.com/) · AI 工具导航、模型与硬件选型、本地部署指南
 
 ## 🚀 推荐使用 [ofox.ai](https://ofox.io/x/aiv123)
 
@@ -67,6 +67,57 @@ npm run check:dead       # HTTP 探测热门 + 优先白名单外链（加 --ext
 CI（`.github/workflows/ci.yml`）在 push / PR 时会跑：`build` → `audit-links` → `check:hints` → `check:dead`（死链步骤允许失败以免偶发网络误伤）。
 
 ## 页面功能（纯前端）
+
+### 本地 AI 部署和成品成本
+
+- [硬件搭配](local-hardware.html) 可按视频、文案、编程、图片、看图、字幕或检索选择模型。切换平台会带入主存预设，在对比表点另一张卡可保留当前模型和内存。试跑方案可下载为 Markdown。
+- [部署指南](local-ai.html) 可按任务、环境和主要安装方式筛选工具，查看版本、安装说明和数据去向。勾选进度按工具和版本保存在当前浏览器，支持导出单项或组合清单。
+- [OPC 本地算力池](local-studio.html) 对比单机与多机方案。调整交付物、设备数量、已有设备、速度和人工后可下载整套预算。相同机器上的任务串行计时，独立设备按多单并行估算，最后计入人工上限。
+- 三页均支持直接打开本地文件，不采集硬件参数。挂牌样本只供比价，整机新增投入、电价、功率、耗时、可用率和目标件数都能调整。社区实测仅对应所列配置。
+
+维护工具时改 `local-ai-data.js`，收录日期与 GitHub Release 的 UTC 发布日分开填写。维护硬件、任务和权重时改 `local-hardware-data.js`。在 `local-capacity.js` 维护整机预算、测速条件和出处，在 `local-plans.js` 维护服务组合和计算公式。支持新平台时先检查运行时和精度兼容性，再核对容量。更新价格时同步样本日期和链接。
+
+`node build-html-data.js` 会按链接合并已有条目，并重建菜单中键名以 `local-ai-` 开头的条目。新增分类或首页搜索别名时检查该脚本中的 `localSections` 和 `presets`。构建后执行以下回归测试。
+
+```bash
+node --test scripts/test-local-ai.cjs scripts/test-local-hardware.cjs scripts/test-local-cost.cjs scripts/test-local-studio.cjs
+python scripts/check-internal-links.py
+```
+
+### 一人工作室接单
+
+- [工作室投入路线图](studio-roadmap.html) 从现有双路 E5 起步，按业务量比较加卡、分机和选购大内存 Mac。按项目在本浏览器保存验收和试算，读取接单项目库最近两个 30 天的手填核销记录。只有已核销且实收为正的记录计入单量，模拟试算和未获客户确认的需求不作为回款。切换项目可用 `?project=blender&step=gpu`，阶段支持 `start`、`gpu`、`node` 和 `mac`。
+- [工坊扩展示例](studio-lab.html#media-radio) 涵盖新品合作图文、品牌招商、门店换价、订单核对、售后查证、员工培训与网站验收。与原有五项共用组合报价，单独标注各自使用的脚本、人工验收和适合 AI 辅助的部分。只有原有商品上新链路接入本地 n8n。项目库可用 `studio-projects.html?panel=track#blender` 直接跟进对应订单。
+- `node --test scripts/test-studio-roadmap.cjs` 核对投入估算、回款周期和七套样例。用 `node studio-examples/knowledge/verify.cjs` 复查售后题库，`python -X utf8 scripts/build-workshop-samples.py` 重新打包菜单、对账与验收。
+
+[接单台](studio-desk.html) 提供 7 类服务的 17 个公开挂牌与雇主预算，标注币种、范围和样本类别。服务按钮上的试报价均为可改的演算输入。页面可在本地初筛需求，下载供客户确认的报价草案与内部 JSON 工单。打印版只保留交付范围、约定与价格。客户原文不会传入其他页面。
+
+- [399 元陶杯上新实战](studio-case.html) 展示模拟客户原话、9 项派工、六张图、普通话配音、15 秒竖片和两轮计时。可下载[客户交付包](case399/morning-blue.zip)，也可按[操作说明](workflows/cup399/README.md)在独立目录复跑。图片和配乐首次在线生成，复跑使用已确认的素材。
+- [工作室 60 问](studio-playbook.html) 及[离线手册](studio-examples/playbook/guide.pdf) 按 10 个环节查找问题，支持按卡点选择练习、记录结果和导出。个人记录保存在浏览器。手册用 `python -X utf8 scripts/build-studio-booklet.py` 从网页问答数据生成，需要 Node、Chrome 和 Python 的 playwright、PyMuPDF。
+- [流量实战](traffic.html) 提供同一份模拟菜单的[图文素材](studio-examples/traffic/sample.zip)与[30 秒配音演示](studio-examples/traffic/demo.mp4)，为 36 个项目生成可改写的首周计划。模拟转化与手填数据分开，手填表需自行按统一观察窗口去重，关闭页面前请导出 CSV。
+- [想象力实验室](imagination.html) 用[可复跑的菜单模拟实验](studio-examples/imagination/README.md)练习先预测、再核对。可从项目库带入题目，检索反例、借用跨行业做法、锁定验证门槛并记录复盘。草稿和实验只保留在当前浏览器，外部搜索由读者手动打开。
+- [AI 接单项目库](studio-projects.html) 以 10 类 36 个项目串起找单、交付、整改、估算与复盘。含[图文合作样稿](studio-examples/radio-media/README.md)、[博主招商卡](studio-examples/media-kit/index.html)、[门店菜单](studio-examples/menu/index.html) 和 [CSV 对账](studio-examples/reconcile/index.html)。试算与手填记录不会发给客户。各服务独立跟进一条业务，记录保存在当前浏览器，可导出为文本。
+- [实战工坊](studio-lab.html) 另含商品上新、原创微短剧、H5 游戏、自提小程序原型和 [Blender 商品建模](studio-lab.html#blender)。静态版支持试玩、组合报价与下载。新商品制作需先按[本机安装说明](workflows/product/README.md)准备模型和 n8n，执行 `python -X utf8 workflows/product/start.py --open`。工单与模型存放在项目外。
+- [AI 组队选型](agent-teams.html) 可按项目和协作方式导出分工，转到工作台生成任务与验收清单。[生产与验收](studio-line.html) 支持工序核对、产能试算和本机交付包复核。
+- [三维展台](blender-room.html) 可旋转查看 GLB，下载[场景与复现脚本](studio-examples/blender/README.md)。通过 HTTP 打开可使用本地打包的 Three.js。[本机双击打开场景](studio-examples/blender/open-scene.cmd) 只查找本次在 Windows 临时目录中使用过的便携 Blender 4.5.18 并核对可执行文件摘要。临时目录清理后可在自己的 Blender 中直接打开 `studio-examples/blender/scene.blend`。如需重建浏览器脚本，先执行 `npm install --prefix <临时目录> --ignore-scripts three@0.180.0 esbuild@0.25.11`，再执行 `node scripts/build-blender-webgl.cjs <临时目录>`。
+- [决策模型](decision-model-plan.html#mobius) 支持浏览器规则、本机千问和[独立 MOBIUS 文本服务](workflows/product/mobius-local.md)。[多 Agent 工作台](harness-lab.html#orca-run) 提供 Orca 工作树分工演练、游戏补丁和验收记录，页面不会启动外部助手。
+- [算力池](local-studio.html) 和接单台通过链接片段传递设备、数量与核算设置。切换示例会载入新的预设。接单台在基本复核上增加沟通、制作、修改及获客等开支，单独计算含人工的日交付上限。调度机只增加投入。
+- 调整报价和接单规则改 `studio-orders.js`，渠道价格证据改 `studio-market.js`。用 `node --test scripts/test-studio-*.cjs scripts/test-check-delivery.cjs` 验证。系统能直接调用 FFmpeg 与 ffprobe 时会跑真实视频测试。
+- [n8n 导入与本地 Ollama 接入](workflows/README.md) 说明演练与生产的区别。导入 [工作流](workflows/studio-intake.json) 可从样单跑到人审和派工，不会启动 GPU、访问客户账号或自动发货。竖屏成片可用 `node workflows/check-delivery.cjs "成片.mp4" --seconds 15` 在本地核验。
+
+### 重置监控和页面配图
+
+[重置监控](resets.html) 与首页读取同一份 `reset-ledger.js`。首页直接显示 Codex 最近重置、下次预告和可选个人提醒。时间按北京展示。普通用量周期与临时重置分开，个人时间按设备时区输入并保留在本机，可导出日历。
+
+1. `node scripts/refresh-reset-scan.cjs` 直读 Codex 与 Antigravity 的 RSS 和 Claude 帮助中心，生成 `reset-scan.js` 供监控页展示检查时间、异常和候选链接。只查看结果可用 `node scripts/watch-reset-sources.cjs`。空结果不保证没有重置。
+2. 可用 `node scripts/refresh-reset-scan.cjs --watch` 在维护机前台每 30 分钟检查一次免费来源，出错延至 60 分钟，Ctrl+C 停止。静态站需随站点发布新快照才能对外更新。仓库未安装常驻或定时任务。
+3. 团队发帖是独立渠道。已知链接可用 `node scripts/watch-reset-sources.cjs --ledger` 或 `--verify-post 原帖URL` 调用 [X oEmbed](https://docs.x.com/x-for-websites/oembed-api) 核对帖子和作者。未知帖检索可在维护机设置环境变量 `X_BEARER_TOKEN`，再单次运行 `node scripts/watch-reset-sources.cjs --x`。使用 [X 近 7 天搜索](https://docs.x.com/x-api/posts/search-posts-recent)，含回复，最多 100 条，[按量计费](https://docs.x.com/x-api/getting-started/pricing)。不把令牌交给网页。使用 `refresh-reset-scan.cjs --x` 会把候选链接也写入本地快照。
+4. 审核套餐、时区和是否要手动领券后更新 `reset-ledger.js` 的 `activity` 和核对时间 `checked`，再执行 `node build-html-data.js`。已确认的团队公告用 `reset`，用户回报用 `report`，发放未核实用 `pending`，重置卡用 `credit`。预告用 `preview` 写带偏移的起止时间，窗口结束后自动撤下预告。若提前落地或撤回，请更新原记录，避免重复。旧快照会标注存档。
+
+- 在本地文件或回环地址打开时，可按需读取 [AI HOT 公开接口](https://aihot.news/agent?tab=api)。先查所选平台的 status，版本变化时才查 recent。页面可见且用户启用后才持续检查，最短间隔 10 分钟。公告快照最多保留 24 小时，支持条件请求、退避和撤回。仓库不打包上游数据。
+- 本站含广告及推广。根据 [AI HOT 公开使用规则](https://aihot.news/terms)，公开版的外部参考区只提供 AI HOT 链接。主记录与首页不使用该站的接口、译文或实测时间。
+- 更新首页改 `build-html-data.js`、`home-focus.css`，更新专题配图和范例改 `art/`、`plan-examples.js` 与 `plan-examples.css`。配图为 AI 生成示意，不作为指定模型或设备实测。
+- 重置模块测试执行 `node --test scripts/test-reset-*.cjs`。
 
 ### 首页 `index.html`
 

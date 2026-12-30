@@ -1,0 +1,92 @@
+{
+  "title": "DUNE / 01",
+  "software": "4.5.18 LTS",
+  "renderer": "Cycles CPU",
+  "threads": 32,
+  "heroSamples": 28,
+  "claySamples": 18,
+  "blendReopened": true,
+  "externalFiles": [],
+  "meshObjects": 90,
+  "perforations": 517,
+  "dimensionsMm": {
+    "width": 180.0,
+    "depth": 90.0,
+    "height": 100.0
+  },
+  "cameraMm": 65.0,
+  "lights": 3,
+  "glbReimported": true,
+  "glbDimensionsMm": {
+    "width": 180.0,
+    "depth": 90.0,
+    "height": 100.0
+  },
+  "glbTriangles": 100532,
+  "glbMeshes": 90,
+  "glbMaterials": 11,
+  "glbAxes": "Y up, +Z front, metres",
+  "imagePixels": {
+    "hero.jpg": [
+      1440,
+      1080
+    ],
+    "wire.jpg": [
+      1280,
+      960
+    ]
+  },
+  "seconds": {
+    "modeling": 0.62,
+    "lighting": 0.007,
+    "saveBlend": 0.024,
+    "exportGlb": 0.64,
+    "hero": 16.724,
+    "wire": 10.304,
+    "verifyBlend": 0.067,
+    "verifyGlb": 0.706,
+    "verifyImages": 0.047,
+    "turntableRender": 293.545,
+    "turntableEncode": 5.344
+  },
+  "totalSeconds": 328.028,
+  "files": {
+    "scene.blend": {
+      "bytes": 1018122,
+      "sha256": "99413ce31a74264edade08fe4afcb03eab9f0eab5dac029cb5646bcff6df4896"
+    },
+    "model.glb": {
+      "bytes": 2760748,
+      "sha256": "2611908650c6d517d8a80d89e2d4685b1cb18aebda67208c49cc0bac91e9a59d"
+    },
+    "hero.jpg": {
+      "bytes": 244349,
+      "sha256": "0a9b6ad0d0025b9522e8a5f1d8e7bef38b0b966e5806ee2601fee50c18364f35"
+    },
+    "wire.jpg": {
+      "bytes": 169684,
+      "sha256": "e17811abceb55f0cc872cfe7fcf3ba35a3130bc04c6e6ed00ca9d3b110ea626c"
+    },
+    "turntable.mp4": {
+      "bytes": 1971995,
+      "sha256": "7ade466373489cfbe7daa296f56571e310e5ee7e85b93749b17e03f4adf6d157"
+    }
+  },
+  "staticSeconds": 29.139,
+  "video": {
+    "frames": 144,
+    "fps": 24,
+    "seconds": 6,
+    "width": 896,
+    "height": 672,
+    "samples": 5,
+    "codec": "H.264",
+    "audio": false,
+    "decodedFrames": 144,
+    "pixelFormat": "yuv420p",
+    "elapsedSeconds": 298.889
+  },
+  "timingNote": "Sum of measured stages. Stills and turntable ran concurrently in separate Blender processes. Setup, development, art direction and packaging excluded.",
+  "hostCPU": "2 × Intel Xeon E5-2699 v3",
+  "publication": "公开副本已移除本机路径并重新封装。文件摘要对应公开副本，执行时间沿用原始记录。"
+}

@@ -1,0 +1,88 @@
+.dg-breadcrumb,.dg-row,.dg-samples,.dg-submit {display:flex;align-items:center;gap:.65rem 1.15rem;flex-wrap:wrap}
+.dg-breadcrumb {font-size:.84rem;margin-bottom:.85rem}
+.dg-breadcrumb h1 {margin:0 auto 0 0}
+#mobius,#mobius-hardware,#decision-basics {scroll-margin-top:7rem}
+#mobius {font-size:.91rem;line-height:1.7;overflow-wrap:anywhere}
+.dg-intro {display:grid;align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4%;padding:clamp(1.3rem,2.6vw,2rem);border-radius:1rem 1rem 0 0;color:#edf7ff;background:linear-gradient(115deg,#12223d,#092c43)}
+.dg-kicker {color:#8edce7;font:600 .77rem/1.45 Consolas,monospace;letter-spacing:.06em}
+.dg-intro h2 {font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.17;margin:.55rem 0;letter-spacing:-.03em}
+.dg-intro p {color:#cbdee9;margin:.55rem 0 1rem;max-width:39em}
+.dg-row a {color:#95e7e3;font-size:.84rem;font-weight:600}
+.dg-map {width:100%;height:auto;display:block}
+.dg-test {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);border:1px solid var(--border);border-top:none;border-radius:0 0 1rem 1rem;background:var(--panel);overflow:hidden}
+.dg-test>* {padding:clamp(1rem,2.2vw,1.8rem);min-width:0}
+#mobius h3 {font-size:1.22rem;margin:0 0 .8rem}
+.dg-test textarea,.dg-test select,.dg-test button {font:inherit;border:1px solid var(--border);border-radius:.45rem;color:var(--text);background:var(--card);max-width:100%;min-width:0}
+.dg-test button,.dg-test select {cursor:pointer;line-height:1.35;padding:.61rem .85rem}
+.dg-test button:disabled,.dg-test select:disabled {opacity:.62;cursor:not-allowed}
+.dg-test button:hover:not(:disabled),.dg-samples [aria-pressed="true"] {border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+.dg-test :focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.dg-samples {gap:.38rem}
+.dg-samples button {font-size:.8rem;padding:.43rem .68rem}
+.dg-test label {display:block;font-weight:600;font-size:.84rem;margin-top:.7rem}
+.dg-test label span {font-weight:400;font-size:.77rem;color:var(--muted)}
+.dg-test textarea {display:block;width:100%;padding:.52rem .68rem;line-height:1.55;resize:vertical;margin-top:.22rem}
+.dg-submit {margin-top:.84rem;gap:.5rem}
+.dg-submit select {flex:1 1 13rem}
+#dg-send {padding-inline:1.35rem;font-weight:650;color:#fff;background:#1262c6;border-color:transparent}
+#dg-send:not(:disabled):hover {background:#124f93}
+.dg-result {border-left:1px solid var(--border);background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+#dg-mode,.dg-result p,.dg-explain {font-size:.82rem;color:var(--muted);margin:.7rem 0 0}
+#dg-run-label {display:block;color:var(--muted);font-size:.83rem}
+#mobius #dg-action {font-size:clamp(1.38rem,2.15vw,1.84rem);line-height:1.35;margin:.45rem 0 1rem;font-weight:700}
+#dg-action[data-state="produce"] {color:var(--accent2)}
+#dg-action[data-state="review"] {color:var(--warn)}
+#dg-action[data-state="route"] {color:var(--accent)}
+.dg-metrics {border-block:1px solid var(--border);padding-block:.78rem;display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:.35rem;color:var(--muted);font-size:.8rem}
+.dg-metrics b {display:block;font-size:.99rem;color:var(--text);font-variant-numeric:tabular-nums}
+#dg-reasons {padding-left:1.25rem;font-size:.88rem;margin:1rem 0}
+#dg-reasons li+li {margin-top:.48rem}
+#mobius summary {cursor:pointer;font-weight:600;color:var(--accent)}
+#dg-raw {font-size:.82rem;margin-bottom:1rem}
+#dg-json {background:var(--bg);border:1px solid var(--border);font:.8rem/1.63 Consolas,monospace;padding:.8rem;white-space:pre-wrap;max-height:21rem;overflow:auto}
+#dg-next,#dg-split {font-weight:650;font-size:.89rem}
+#dg-split {margin-left:.7rem}
+#dg-next[hidden],#dg-split[hidden]{display:none}
+.dg-local{margin:1.15rem 0;padding:clamp(1rem,3vw,2rem);border:1px solid var(--border);border-radius:1rem;background:var(--panel)}
+.dg-local h3{margin-top:0}
+.dg-local p{font-size:.91rem;line-height:1.8;margin:.75rem 0}
+.dg-bench{margin:1rem 0;display:grid;gap:.6rem}
+.dg-bench>div{display:grid;grid-template-columns:5rem 1fr 5rem 7rem;align-items:center;gap:.85rem;font-size:.9rem}
+.dg-bench span{background:#819eae2b;border-radius:1rem;overflow:hidden}
+.dg-bench i{display:block;height:.63rem;background:#1f9e92;border-radius:1rem}
+.dg-bench em{font-style:normal}
+.dg-bench strong{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:34rem){.dg-bench>div{grid-template-columns:1fr 4.5rem 6rem;gap:.3rem;font-size:.81rem}.dg-bench span{grid-row:2;grid-column:1/-1}.dg-bench em{text-align:right}}
+.dg-note {margin:1rem 0 1.8rem;color:var(--muted);font-size:.85rem;border-left:3px solid var(--warn);padding-left:.9rem}
+.dg-note b {color:var(--text)}
+.dg-sizes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin:1rem 0}
+.dg-sizes article {border:1px solid var(--border);background:var(--panel);padding:1rem 1.2rem;border-radius:.7rem;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.dg-sizes h4 {margin:0;display:flex;justify-content:space-between;align-items:center;gap:.4rem;color:var(--text);font-size:1.13rem}
+.dg-rail {height:.36rem;border-radius:4px;background:var(--border);margin:.65rem 0 .85rem}
+.dg-rail i {display:block;height:100%;background:var(--accent);border-radius:4px}
+.dg-guide {border-block:1px solid var(--border);padding:.96rem 0;margin-top:1rem;font-size:.89rem}
+.dg-guide p {margin:.75rem 0 0}
+.dg-guide.dg-observed {margin:-.5rem 0 1.6rem}
+@media(max-width:54rem){
+  .dg-test {grid-template-columns:1fr}
+  .dg-result {border-left:none;border-top:1px solid var(--border)}
+  .dg-intro {grid-template-columns:1fr}
+  .dg-map {display:none}
+  .dg-sizes {gap:.6rem}
+  .dg-sizes article {padding:.9rem}
+}
+@media(max-width:43rem){
+  .dg-sizes {grid-template-columns:1fr}
+  .dg-breadcrumb {font-size:.76rem;gap:.3rem .68rem}
+  .dg-breadcrumb h1 {width:100%}
+  .dg-kicker {font-size:.68rem}
+  .dg-intro {padding:1.1rem}
+  .dg-intro h2 {font-size:clamp(1.52rem,7.9vw,2rem)}
+  .dg-intro p {font-size:.87rem}
+  .dg-intro .dg-row {gap:.3rem .72rem}
+  .dg-row a {font-size:.77rem}
+  .dg-test textarea,.dg-test select {font-size:1rem}
+  .dg-test select,#dg-send {flex:1 1 100%;width:100%}
+  .dg-samples button {padding:.58rem .54rem;font-size:.82rem}
+  .dg-metrics b {font-size:.85rem}
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orca 与多 Agent 工作台 · 本地任务拆解与交接 — AINav</title>
+<meta name="description" content="从五个实战项目拆分并行工作区，生成任务书和验收清单。比较 Orca、Paradev、cmux 和底层 Agent Harness，理解与 n8n 的分工。">
+<link rel="canonical" href="https://aiv123.com/harness-lab.html">
+<link rel="stylesheet" href="studio-lab.css"><link rel="stylesheet" href="harness-lab.css">
+<script defer src="studio-transfer.js"></script><script defer src="harness-lab.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="index.html">AINav</a><b>多 Agent 工作台</b><nav><a href="agent-teams.html">AI 组队选型</a><a href="studio-line.html">生产与验收</a><a href="studio-lab.html">实战工坊</a><a href="#tools">工具选型</a><a href="decision-model-plan.html#mobius">决策模型</a></nav></div></header>
+<main class="wrap">
+<section class="lead"><div>
+<h1>一份需求，怎样分给多个 Agent？</h1>
+<p>先划清谁能改哪些文件，再让不同会话并行工作。最后由一个人合并成果，按同一套标准验收。</p></div>
+<a href="#orca-run">实跑 Orca · 两路改一款游戏 ↓</a></section>
+<div class="picker" aria-label="选择项目模板">
+<a id="product" href="#product"><img src="case-citrus/photos/01.jpg" alt="">商品上新</a>
+<a id="drama" href="#drama"><img src="studio-examples/drama/poster.jpg" alt="">微短剧</a>
+<a id="game" href="#game"><img src="studio-examples/shop/miniprogram/art/orange.png" alt="">H5 游戏</a>
+<a id="blender" href="#blender"><img src="studio-examples/blender/hero.jpg" alt="">三维建模</a>
+<a id="shop" href="#shop"><img src="studio-examples/shop/miniprogram/art/pear.png" alt="">自提小程序</a>
+</div>
+<noscript>请启用 JavaScript 使用本地拆单与文件下载。下方操作指南可直接阅读。</noscript>
+<div class="desk">
+<section class="input">
+<div class="line"><h2>项目需求</h2><a id="sample">查看样例 ↗</a></div>
+<label>一句话描述交付目标<textarea id="need" rows="4" maxlength="600"></textarea></label>
+<div class="line"><button id="auto" class="text">按关键词选择模板</button><button id="reset" class="text">恢复本例</button></div>
+<label>底层执行工具<select id="runner"><option>OpenCode</option><option>Codex</option><option>Claude Code</option><option>人工与本地脚本</option></select></label>
+<label>并行安排<select id="parallel"><option value="2">两个工作区同时做</option><option value="1">单会话按顺序做</option></select></label>
+<div class="row"><button id="md" class="cta">下载任务书</button><button id="json" class="text">导出 JSON</button></div>
+<small>仅浏览器内按模板拆分。输入和勾选只保留到刷新，导出含需求原文，请先脱敏。此处不调用模型、不启动 Orca、不自动提交。</small>
+<div id="status" role="status"></div>
+</section>
+<section class="board">
+<div class="line"><h2>工作区与交接顺序</h2><span id="count" aria-live="polite"></span></div>
+<div id="tasks"></div>
+<small>勾选表示你已验收对应成果。撤销上游验收会重置依赖项。改需求将清空本例的验收记录。</small>
+</section>
+</div>
+<div class="artifact" id="artifact"></div>
+<section id="orca-run" class="sheet">
+  <div class="line"><h2>Orca 实跑记录 · 店庆多加一档挑战</h2><a href="studio-examples/game/index.html" target="_blank" rel="noopener">试玩成品 ↗</a></div>
+  <div class="run-layout">
+    <div>
+      <p>“想给老玩家加个高手挑战，30 秒拿 25 分。原来的 12 分保留，两档分开记成绩，暂停时不能换。”</p>
+      <ol>
+        <li><b>A　先约定接口</b>　保留原玩法。前端提供难度选择框 <code>level</code>，逻辑只在新一局读取目标分数。</li>
+        <li><b>B　游戏逻辑 · 43.44 秒</b>　工作区创建用时 4.18 秒。一个 Codex 助手修改 orchard.js，分别存储最高分，锁定暂停状态。<a href="workflows/harness/game-b.patch" download>下载逻辑改动 ↓</a></li>
+        <li><b>C　手机界面 · 37.12 秒</b>　工作区创建用时 3.75 秒。另一个助手同期调整 index.html，检查两种小屏尺寸。<a href="workflows/harness/game-c.patch" download>下载界面改动 ↓</a></li>
+        <li><b>D　合并验收</b>　在原版副本应用两份补丁，检查语法，再用 Chrome 在 320 和 390 像素宽度各完成两局。换档、暂停锁定与分开记分均通过。<a href="workflows/harness/game-results.json">四局记录 ↗</a></li>
+      </ol>
+      <small>Windows · Orca 1.4.298 无界面运行。Orca 在独立测试配置内创建工作树，两个助手由 Codex 分配。B、C 分别从首次读取计到独立检查通过，时段重叠，不含运行时准备、工作树创建、协调和合并验收。测试仅用样例代码。</small>
+    </div>
+    <div class="captures">
+      <figure><img loading="lazy" src="workflows/harness/game-select.png" alt="选择 25 分高手挑战"><figcaption>选择难度</figcaption></figure>
+      <figure><img loading="lazy" src="workflows/harness/game-playing.png" alt="计分、剩余时间和暂停按钮"><figcaption>局内目标</figcaption></figure>
+      <figure><img loading="lazy" src="workflows/harness/game-win.png" alt="自动化试玩 44 分，通过 25 分高手挑战"><figcaption>高手通关</figcaption></figure>
+    </div>
+  </div>
+  <p>另测高手档可达性。脚本根据画面颜色和位置控制鼠标，一局 31 次移篮，16.67 秒时已达到目标，最终 44 分。此项只验证目标可达，真人难度还需试玩。<a href="workflows/harness/game-end.png">未通关时的提示 ↗</a></p>
+  <details><summary>从原版复现这笔变更</summary>
+    <p>下载<a href="workflows/harness/original-game.zip" download>原版 ZIP</a>，解压到新文件夹。把 B、C 两个补丁下载到同一个文件夹。在该目录运行下列命令，检查成功后用浏览器打开 index.html。这里无需启动助手。也可以直接<a href="studio-examples/game/game.zip" download>下载合并版</a>。</p>
+<pre>git apply --check game-b.patch game-c.patch
+git apply game-b.patch game-c.patch
+node --check orchard.js</pre>
+    <p>要自己分派任务，可将原版游戏单独保存为本地 Git 项目，确认主分支为 main，在 Orca 中添加并打开项目。在该项目的终端中分别执行下列命令。它们会创建两个工作区，跳过仓库的安装钩子。随后将 B 和 C 的任务说明分别交给助手。</p>
+<pre>orca worktree create --name studio-game-b --branch studio-game-b --base-branch main --no-parent --setup skip --json
+orca worktree create --name studio-game-c --branch studio-game-c --base-branch main --no-parent --setup skip --json</pre>
+    <p>若游戏项目只含解压的三份文件，任务路径只保留文件名。两个工作区完成后，在各自目录检查 <code>git diff --check</code> 和 <code>git diff</code>，把改动导出到验收副本。不要在正式项目直接覆盖。</p>
+  </details>
+</section>
+<section id="guide" class="sheet">
+<h2>谁决策，谁执行，谁负责验收</h2>
+<div class="layers">
+<div><b>你 · 决策</b>定范围、预算、授权和交付标准。<a href="decision-model-plan.html#mobius">回看决策与反馈</a></div>
+<div><b>Orca · 管理会话</b>给并行任务分配 Git 工作树，查看不同会话的状态和文件差异。</div>
+<div><b>Harness · 执行环境</b>OpenCode 等工具管理模型上下文、读写文件、运行测试和请求权限。</div>
+<div><b>n8n · 固定流程</b>把稳定工序连成节点。商品单按拆单、图、音、视频、打包顺序运行。</div>
+</div>
+<h3>一个人，一台电脑，第一次这样做</h3>
+<ol>
+<li>先确认报价和授权，下载上面的任务书。用已保存到 Git 的项目副本，排除客户隐私、密钥和历史订单。工作树从提交版本创建，未提交文件需单独准备。</li>
+<li>按<a href="https://orca.dev/docs/install">官方安装说明</a>准备 Orca 和需要的命令行助手。在设置的 Agents → Agent permissions 选择 Manual（手动确认），检查启动参数。<a href="https://orca.dev/docs/agents/supported">官方列出部分助手默认预填跳过授权的参数</a>。工作树仅隔开代码，文件、网络与进程权限仍须另管。</li>
+<li>先完成 A，再用 <a href="https://orca.dev/docs/worktrees">Git 工作树</a>创建 B、C 两个独立工作目录。分别粘贴任务说明，连同 A 的已确认结论。单机显存紧时让渲染排队，另一路做文案或测试。</li>
+<li>检查两份改动，手动合入同一个临时验收分支。执行 D 的检查，保存结果，失败则退回对应任务。正式发布、支付和对外发送另行确认。</li>
+</ol>
+<details><summary>检查 Orca 与本地项目 · 命令行示例</summary>
+<p>以下命令只用于检查。先在 Orca 打开项目、选中一个工作树，再从项目根目录执行。Linux 把 orca 改为 orca-ide。</p>
+<p>导出 JSON 后还可以用 <a href="workflows/harness/check.cjs" download>本地校验脚本</a> 检查前置项。将下载的 JSON 放在项目根目录，按实际文件名替换最后一行参数。校验只读任务状态，不执行文件内的指令。</p>
+<pre>orca status --json
+orca worktree show --worktree active --json
+git worktree list
+git status --short
+node workflows/harness/check.cjs studio-product.json</pre>
+<p><a href="https://orca.dev/docs/cli/reference">CLI 命令参考</a>　<a href="https://orca.dev/docs/cli/orchestration">实验性编排说明</a>。实际可用性取决于版本与实验开关。本页采用手动分发，无需实验功能。<a href="#orca-run">查看本机 Orca 工作树实测</a>。</p>
+</details>
+</section>
+<section class="sheet" id="tools">
+<div class="line"><h2>统一管理工具怎么选</h2><a href="agent-teams.html">选 Orca 还是 T3 Code？按场景组队 ↗</a></div>
+<p>接到固定规格的商品单，让 n8n 按顺序调用本机模型就够了。像这次游戏改版，计分规则与界面可以独立修改，才值得用 Orca 分工作区。若两路要改同一份数据结构，先让一个人定好接口，再拆任务。一张显卡跑渲染时，其他会话可以做文案和测试，暂时不用为 Agent 另买机器。</p>
+<div class="compare">
+<div><a href="https://github.com/stablyai/orca">Orca ↗</a><small>MIT · Windows、macOS、Linux</small><p>同屏管理多个代码助手。需要给前端和逻辑各开一条分支，再逐份检查差异，可从这里开始。</p></div>
+<div><a href="https://github.com/ParadevAI/Paradev">Paradev ↗</a><small>原 Superset · MIT</small><p>本地工作区可免费用。桌面端以 macOS 为主，Linux 为实验版。云端工作区与自动化另计。</p></div>
+<div><a href="https://github.com/manaflow-ai/cmux">cmux ↗</a><small>GPL · macOS</small><p>偏终端工作流。通过垂直标签、通知和浏览器分屏切换，适合已有命令行脚本的人。</p></div>
+</div>
+<p><a href="https://github.com/BloopAI/vibe-kanban">Vibe Kanban</a> 的看板、工作区与差异评审值得参考。官方仓库已公告逐步停止运营，选新工具前留意迁移成本。</p>
+<p>升级前先查 <a href="https://github.com/stablyai/orca/releases">Orca 发布记录</a>，核对权限、CLI 参数和工作树兼容性，再拿上面的游戏副本复测。<a href="local-ai.html">在本地部署库查看版本与安装步骤 ↗</a></p>
+<details open><summary>如何让本地模型与官方模型共用一台工作站？</summary>
+<p>用 <a href="https://github.com/anomalyco/opencode">OpenCode（MIT）</a> 按<a href="https://opencode.ai/docs/providers/#ollama">供应商配置</a>连接 Ollama 本地服务，先处理脱敏需求和草稿。复杂代码可另开已授权的官方助手会话，只提供必要上下文。工具装在本地不保证推理也在本地，逐个检查模型地址、文件范围、日志和费用。</p>
+<p>商品制作台的混合路线经本单授权后只将抽取的品名用于官方润色。工作台是否采用云助手是独立选择。图库、语音和打包仍由本地程序执行。<a href="studio-lab.html#architecture">查看现有流程</a>　<a href="workflows/product/n8n/product.json" download>下载商品工作流</a></p></details>
+</section>
+<footer><span>2026-12-30 核对官方文档 · 选择工具名查看原始资料</span><a href="studio-lab.html">返回实战工坊</a></footer>
+</main></body></html>

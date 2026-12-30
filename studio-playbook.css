@@ -1,0 +1,33 @@
+.start{margin:24px 0 20px;display:grid;grid-template-columns:1.6fr 1fr;gap:25px;background:#113c41;border-radius:18px;color:#fff;overflow:hidden;align-items:center;padding:29px clamp(18px,3vw,39px)}
+.start h2{font-size:clamp(1.6rem,2.8vw,2.25rem)}.start p{color:#cee9e3;font-size:.94rem;margin:8px 0 18px}
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.paths button,.paths a{color:#e6f3ef;border:1px solid #6b9490;padding:8px 3px;border-radius:8px;font-size:clamp(.8rem,1.35vw,.9rem)}
+.paths a{display:grid;place-items:center;color:#b9f2d5;border-style:dashed;font-weight:600}
+.paths [aria-pressed=true],.paths button:hover{background:var(--amber);color:#38260f;border-color:var(--amber)}
+.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;align-items:center}
+.evidence img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.evidence a{display:grid;text-align:center;gap:7px;color:#e4f9f4;font-size:.8rem}
+.filters{display:grid;grid-template-columns:minmax(220px,1.9fr) 1fr 1fr 1fr auto;gap:10px;margin:18px 0}
+.filters input,.filters select{margin:0;background:#fff}.filters button{font-size:.9rem}
+.desk{display:grid;grid-template-columns:minmax(320px,.94fr) minmax(0,1.65fr);gap:18px;align-items:start}
+.stack{background:#fff;border-radius:14px;min-width:0;overflow:hidden}
+.stack>.between,.completion{padding:16px 19px}.stack .link{font-size:.87rem}#scope{margin:-7px 19px 14px;color:var(--muted);font-size:.84rem}
+#queue{overflow-y:auto;max-height:min(70vh,680px);scrollbar-width:thin;border-block:1px solid var(--line)}
+#queue button{width:100%;display:block;text-align:left;padding:13px 17px;border-bottom:1px solid #ecf0ef;font-size:.94rem}
+#queue button small{display:block;font-weight:400;color:var(--muted);font-size:.79rem;margin-bottom:3px}
+#queue button:hover{background:#f6f9f8}
+#queue [aria-current=true],#queue [aria-current=true]:hover{background:#def2e8;box-shadow:inset 4px 0 var(--green)}
+.completion label{font-size:.83rem;margin:0}.completion progress{display:block;width:100%;height:10px;accent-color:var(--green);margin-top:7px}
+#question{scroll-margin-top:14px}
+#tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#tags span{font-size:.82rem;background:#eaf1ef;padding:2px 9px;border-radius:6px;color:var(--muted)}
+#tags span:first-child{color:var(--green);background:#dcf5e9;font-weight:600}
+#short{margin:15px 0;font-size:1.04rem;color:#294e50}
+dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px 5px;padding:18px 0;border-block:1px solid var(--line);font-size:.96rem}
+dt{font-weight:700;color:var(--green)}dd{margin:0}
+.answer .row{font-size:.89rem}.go:hover{text-decoration:none}.log{margin-top:25px;border-top:1px solid var(--line);padding-top:18px}
+.log h3{font-size:1.05rem}.log label{margin:9px 0}.log .row{gap:8px}.log button:not(.link){padding:7px 13px;border-radius:7px;background:#eef4f2}
+.log button[aria-pressed=true]:not(.link){background:var(--ink);color:white}
+#next{margin-left:auto}#message{display:block;margin-top:8px}.guide{margin:15px 2px;font-size:.84rem;color:var(--muted)}
+@media(max-width:980px){.filters{grid-template-columns:1fr 1fr 1fr auto}.filters input{grid-column:1/-1}.start{grid-template-columns:1.4fr 1fr}.desk{grid-template-columns:285px minmax(0,1fr)}dl{grid-template-columns:1fr;gap:5px}dd+dt{margin-top:9px}}
+@media(max-width:760px){.start{grid-template-columns:1fr;padding:18px;gap:16px;margin:14px 0}.start h2{font-size:1.5rem}.start p{font-size:.87rem;margin:6px 0 12px}.paths button,.paths a{font-size:.82rem;padding:6px}.paths{grid-template-columns:repeat(2,1fr)}.evidence{display:flex;justify-content:space-between;gap:6px}.evidence a{display:flex;align-items:center;gap:5px;font-size:.78rem}.evidence img{width:31px}.desk{display:block}.filters{grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.filters select{font-size:.85rem;padding:7px}.completion{padding:9px 15px}#queue{max-height:243px}.stack{margin-bottom:13px}.stack>.between{padding:12px 15px}#queue button{padding:10px 15px}#short{font-size:.96rem}.answer .row{gap:9px}.log button:not(.link){padding:6px 10px}#q{font-size:1.25rem}}

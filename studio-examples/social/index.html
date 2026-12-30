@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DUNE / 01 图文商单校样 · AINav</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="proof.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 58 42" aria-hidden="true"><path d="M4 16v12 M16 9v25 M28 4v34 M40 9v25 M52 16v12" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>DUNE / 01</h1>
+    <nav aria-label="样稿操作">
+      <button data-panel="proof" aria-pressed="true">成稿</button>
+      <button data-panel="edits" aria-pressed="false">改稿</button>
+      <button data-panel="rights" aria-pressed="false">授权</button>
+      <button data-panel="pitch" aria-pressed="false">提案</button>
+    </nav>
+  </header>
+  <div class="view">
+    <figure>
+      <button id="zoom" aria-label="放大成稿查看细节">
+        <img id="art" src="../radio-media/01.jpg" alt="给桌面留一抹橘，象牙白收音机的正面和橙色侧面" width="1080" height="1440">
+      </button>
+      <figcaption>
+        <div role="group" aria-label="选择图片" id="photos">
+          <button aria-pressed="true" data-shot="0">封面</button>
+          <button aria-pressed="false" data-shot="1">特写</button>
+          <button aria-pressed="false" data-shot="2">背面</button>
+        </div>
+        <button id="magnify" aria-label="放大当前图片" title="放大当前图片"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6M13 13l5 5"/></svg></button>
+      </figcaption>
+    </figure>
+    <section id="proof">
+      <div class="line"><b>图文稿 · 未发布</b><button id="copy">复制全文</button></div>
+      <div class="scroll" tabindex="0" aria-label="全文"><article id="text">给桌面留 18 厘米，放一台橘色收音机
+
+品牌合作模拟稿｜AI 辅助撰稿，配图为 Blender 原创外观渲染，未发布。
+
+画这台 DUNE / 01 的时候，我先定了一个小规矩。桌上那抹橘色，从正面看只能露一点点。
+
+于是把正脸留给了象牙白。看第二张，刻度窗里的橘色指针停在 96 和 100 之间。顺着它往下看，旋钮上的小短线歪了一点，像在跟它打招呼。机身左边的网罩开了 517 个小孔。
+
+翻到背后，橘色才铺满整个画面。我最喜欢那四颗螺钉，像给一张小卡片钉上了图钉。
+
+模型的外廓是宽 18、深 9、高 10 厘米，旋钮和底脚都算在内。这还是外观设计，背面的 USB-C 也只是接口造型。没有做实机试听或充电测试。
+
+如果摆在你的桌上，你会把橘色留在侧面，还是想让整张正脸也变成橘色？
+
+#桌面布置 #工业设计 #收音机 #Blender建模 #橘色搭配</article></div>
+    </section>
+    <section id="edits" hidden>
+      <div class="line"><b>第 2 张的两处修正</b></div>
+      <div class="scroll" tabindex="0">
+        <h2>这句话，图片能证明吗？</h2>
+        <p class="old">亮一点的细纹藏在旋钮侧面。</p>
+        <p>初稿写到了滚花，特写里却看不清。改写成能对照刻度窗核实的细节。</p>
+        <p class="new">橘色指针停在 96 和 100 之间。</p>
+        <button class="inspect" data-detail="dial">放大核对指针 ↗</button>
+        <h2>圆形网罩缺了一截</h2>
+        <p>原来用 446 × 380 的框裁切方图，丢了顶排小孔。改成 412 × 412 后，确认上下边缘都在画面内。</p>
+        <button class="inspect" data-detail="grille">放大核对网罩 ↗</button>
+        <p><a href="../radio-media/audit.md" download>下载改稿记录</a></p>
+      </div>
+    </section>
+    <section id="rights" hidden>
+      <div class="line"><b id="count" role="status">核对进度 0 / 5</b><button id="clear">重置</button></div>
+      <div class="scroll" tabindex="0">
+        <p id="notice">按真实合作流程演练，勾选不产生授权。切换案例或刷新后清空。</p>
+        <form autocomplete="off">
+          <label><input type="checkbox"><span>核对外观和参数<small>模型尺寸、颜色，接口仅为造型。</small></span></label>
+          <label><input type="checkbox"><span>确认素材许可<small>账号、平台、期限、转载和投放。</small></span></label>
+          <label><input type="checkbox"><span>确认结算约定<small>费用、修改次数与回款节点。</small></span></label>
+          <label><input type="checkbox"><span>复核标识<small>标明合作性质、概念渲染与 AI 辅助。</small></span></label>
+          <label><input type="checkbox"><span>留存书面签样<small>记录签样人、时间及版本。换稿重审。</small></span></label>
+        </form>
+        <a href="../radio-media/review.csv" download>下载授权与复盘表（原始模板）</a>
+      </div>
+    </section>
+    <section id="pitch" hidden>
+      <div class="line"><b>从样稿到品牌提案</b></div>
+      <div class="scroll" tabindex="0">
+        <h2>桌边观察室</h2>
+        <p class="new">虚构账号，数据与价格仅为示例。</p>
+        <p>带上一件能说明风格的作品，写明目标读者、能交什么、哪些授权要另算。</p>
+        <p>没有运营账号，也可单独提供三张图和一篇配文，由品牌自行发布。</p>
+        <p><a href="../media-kit/sample.pdf" target="_blank" rel="noopener">看两页提案 PDF ↗</a></p>
+        <p><a href="../media-kit/index.html" target="_blank" rel="noopener">填写自己的媒体卡 ↗</a></p>
+        <small>正式使用需新建空白卡，换用经授权的作品、脱敏后台数据和实际报价。</small>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <span id="hint" role="status">模拟合作 · 已校稿，未签样</span>
+    <a id="package" href="../radio-media/sample.zip" download>样稿包 ↓</a>
+  </footer>
+</main>
+<dialog aria-label="查看原图细节">
+  <div class="controls"><button id="size">实际尺寸</button><a id="original" href="../radio-media/01.jpg" download>下载图片</a><button id="close">关闭 ×</button></div>
+  <div id="window" tabindex="0"><img id="large" alt=""></div>
+</dialog>
+</body>
+</html>

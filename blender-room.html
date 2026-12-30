@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUNE / 01 · 三维样品室 — AINav</title>
+<meta name="description" content="拖动查看橘白桌面收音机的实际 GLB 模型，对照 Blender 商业渲染图与结构图。">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e7eae2;color:#123b3c;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+body{display:grid;grid-template-rows:1fr auto}
+main{position:relative;min-height:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#faf9f4,#dce4dd)}
+main img,main canvas,main video{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:contain}
+canvas{cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+[hidden]{display:none!important}
+nav,#tools,footer{display:flex;align-items:center;gap:5px;justify-content:center;flex-wrap:wrap}
+footer{padding:10px 10px 12px;justify-content:space-between;background:#fff}
+button,a{background:transparent;color:inherit;font:inherit;font-size:.9rem;font-weight:600;display:inline-block;text-decoration:none;padding:.5rem .73rem;border:0;border-radius:7px;cursor:pointer}
+button:hover,a:hover{background:#e3efea}
+button[aria-pressed=true]{background:#153e3e;color:#fff}
+#tools{position:absolute;bottom:8px;left:0;right:0;pointer-events:none}
+#tools button{background:#fffc;pointer-events:auto}
+#tools button:hover{background:#fff}
+#status{font-size:.84rem;text-align:center;color:#496762}
+#file{color:#09674f}
+#status:empty{display:none}
+@media(max-width:750px){#status{flex-basis:100%;order:3}footer{padding:8px;row-gap:4px}}
+@media(max-width:500px){button,a{font-size:.82rem;padding:7px 4px}nav{gap:2px} #tools{bottom:4px}#status{font-size:.76rem}}
+</style>
+</head>
+<body>
+<main id="surface">
+<img id="render" alt="DUNE / 01 桌面收音机产品渲染" src="studio-examples/blender/hero.jpg">
+<video id="rotate" hidden playsinline controls muted loop preload="none" poster="studio-examples/blender/hero.jpg" src="studio-examples/blender/turntable.mp4" aria-label="6 秒收音机环绕视频"></video>
+<canvas id="scene" hidden aria-label="三维模型，拖动旋转，滚轮缩放"></canvas>
+<div id="tools" hidden><button data-angle="front">正面</button><button data-angle="side">侧面</button><button data-angle="back">背面</button><button data-angle="top">俯视</button><button data-angle="home">复位</button></div>
+</main>
+<footer>
+<nav aria-label="查看模型"><button aria-pressed="true" data-view="hero">成品图</button><button aria-pressed="false" data-view="wire">结构图</button><button aria-pressed="false" data-view="video">转台</button><button aria-pressed="false" data-view="scene">拖动看 3D</button></nav>
+<span id="status" role="status">Blender 渲染 · 原创外观样品</span>
+<a href="blender-hardware.html" target="_top">购机对比</a>
+<a id="file" href="studio-examples/blender/model.glb" download>GLB ↓</a>
+</footer>
+<script src="blender-room.js"></script></body></html>

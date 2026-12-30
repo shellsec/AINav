@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
   <title>AI 模型推荐器 — 我该用哪个大模型？— AINav</title>
-  <meta name="description" content="回答 3 个问题，从国内+海外旗舰模型中挑出最适合你的：编程、Agent、长文档、对话、视觉、客服、端侧。支持国内直连与预算约束。无需注册。">
+  <meta name="description" content="按场景、设备和优先项挑选 AI 模型。对比电脑本地 Qwen4、MiniCPM5、手机端 Gemma 4、国内与海外 API 的使用条件。">
   <meta name="keywords" content="AI模型推荐,选哪个大模型,LLM选型,编程模型推荐,Agent模型,长上下文模型,国内直连大模型">
   <link rel="canonical" href="https://aiv123.com/model-finder.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI 模型推荐器 — 我该用哪个大模型？">
-  <meta property="og:description" content="3 个问题选出最适合你的旗舰模型：质量、成本、速度、长上下文可加权。">
+  <meta property="og:description" content="3 个问题比较电脑本地、手机端侧与云端模型，查看编辑推荐理由和官方资料。">
   <meta property="og:url" content="https://aiv123.com/model-finder.html">
   <meta property="og:site_name" content="AINav">
   <meta name="twitter:card" content="summary">
@@ -42,7 +42,7 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .cp-top { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: var(--panel); position: sticky; top: 0; z-index: 10; }
-    .cp-top-inner { max-width: 52rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; justify-content: space-between; }
+    .cp-top-inner { max-width: 76rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; justify-content: space-between; }
     .cp-nav a { font-weight: 600; margin-right: 1rem; font-size: 0.88rem; }
     .cp-toolbar { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
     .theme-btn { font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 5px; border: 1px solid var(--border);
@@ -107,6 +107,24 @@
       border-color: color-mix(in srgb, var(--accent2) 28%, transparent); }
     .mf-score { margin-left: auto; font-size: 0.78rem; color: var(--muted); }
     .mf-score strong { color: var(--accent2); font-size: 0.95rem; }
+    .mf-rating { display: grid; gap: .35rem; grid-template-columns: repeat(4,minmax(0,1fr)); font-size: .77rem; color: var(--muted); margin: .7rem 0; }
+    .mf-rating b { color: var(--text); font-weight: 600; }
+    .mf-rating i { display: block; height: .36rem; border-radius: .4rem; background: var(--border); margin-top: .2rem; }
+    .mf-rating i::before { content: ""; display: block; height: 100%; width: var(--value); border-radius: inherit; background: var(--accent); }
+    .mf-rating .primary i::before { background: var(--accent2); }
+    .mf-rating .primary { color: var(--accent2); font-weight: 600; }
+    .mf-wrap { overflow-wrap: anywhere; }
+    .mf-opt:disabled { opacity: .55; cursor: not-allowed; }
+    .mf-promo button { background: var(--panel); border: 1px solid var(--border); border-radius: .4rem; padding: .45rem .75rem; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+    .mf-promo button:hover { border-color: var(--accent); }
+    .mf-promo { margin-top: .75rem; }
+    .mf-rank-name { min-width: 0; }
+    @media (max-width: 540px) {
+      .mf-rating { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+      .mf-promo { align-items: stretch; }
+      .mf-promo button { flex: auto; }
+      .mf-promo strong { width: 100%; }
+    }
     .mf-rank-body { padding: 0.75rem 0.9rem; font-size: 0.86rem; }
     .mf-blurb { margin: 0 0 0.45rem; }
     .mf-why { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.82rem; }
@@ -137,15 +155,15 @@
   </div>
 
   <div class="mf-wrap">
-    <div class="mf-promo">
-      <strong>国内直连</strong> <span style="color:var(--muted)">·</span>
-      <span style="color:var(--muted)">旗舰横评 + 约束过滤，不是纯 API 价目榜</span>
-      <a href="model-plan.html" style="font-weight:600;">看完整横评 →</a>
-    </div>
-
     <h1>你该用哪个大模型？</h1>
     <p class="mf-sub">选场景、使用条件和优先项，比较最多 3 款模型。无需注册，可复制结果链接。</p>
-    <p class="mf-updated">数据对齐 <a href="model-plan.html">模型选型横评</a> · 最后更新：<span id="mf-updated">—</span></p>
+    <p class="mf-updated">编辑评估 · 核对于 <span id="mf-updated">—</span>　<a href="local-model-plan.html">本地模型横评</a> · <a href="model-plan.html">云端模型横评</a></p>
+    <div class="mf-promo" id="mf-shortcuts">
+      <strong>快速选设备</strong>
+      <button type="button" data-hot="hq-local">电脑本地 · Qwen4 等</button>
+      <button type="button" data-hot="hq-mobile">手机离线</button>
+      <a href="local-hardware.html">查显存与整机价 →</a>
+    </div>
 
     <div class="mf-steps" id="mf-steps" aria-label="进度">
       <span class="mf-step-pill is-on" data-step-pill="1">1. 场景</span>
@@ -164,8 +182,8 @@
     </div>
 
     <div class="mf-panel" id="step-2" hidden>
-      <h2>有什么硬约束？</h2>
-      <p class="mf-hint">国内直连、预算、端侧等会直接过滤候选池。</p>
+      <h2>要在哪里运行，或有什么限制？</h2>
+      <p class="mf-hint">选一项。电脑和手机分开筛选，当前场景没有匹配模型的条件会置灰。</p>
       <div class="mf-grid cols-2" id="constraint-opts"></div>
       <div class="mf-actions">
         <button type="button" class="mf-btn" id="btn-back-1">上一步</button>
@@ -175,7 +193,7 @@
 
     <div class="mf-panel" id="step-3" hidden>
       <h2>更看重什么？</h2>
-      <p class="mf-hint">在质量、成本、速度、长上下文之间选一个主权重。</p>
+      <p class="mf-hint">场景匹配占 60%，选择的优先项占 40%。分数来自编辑判断，具体表现请用自己的任务验证。</p>
       <div class="mf-grid cols-2" id="priority-opts"></div>
       <div class="mf-actions">
         <button type="button" class="mf-btn" id="btn-back-2">上一步</button>
@@ -185,6 +203,7 @@
 
     <div id="step-result" hidden>
       <div class="mf-result-meta" id="result-meta" tabindex="-1"></div>
+      <p class="mf-hint">编辑匹配分满分 100。场景占 60%，所选优先项占 40%。各项均为主观判断，省钱分越高表示预计使用成本越低。点模型名可核对来源。</p>
       <div class="mf-actions mf-share">
         <button type="button" class="mf-btn primary" id="btn-copy">复制结果链接</button>
         <button type="button" class="mf-btn" id="btn-adjust">调整条件</button>
@@ -202,7 +221,7 @@
 
     <div class="mf-hot" id="hot-block">
       <h2>热门问题</h2>
-      <p class="mf-hint">跳过问卷，直接看排好名的答案。</p>
+      <p class="mf-hint">跳过问卷，直接看选型建议。</p>
       <div class="mf-hot-grid" id="hot-opts"></div>
     </div>
 
@@ -210,11 +229,11 @@
       <h2>常见问题</h2>
       <details>
         <summary>推荐器是怎么挑模型的？</summary>
-        <p>先按场景契合度筛选，再叠加你选的优先项（质量 / 成本 / 速度 / 长上下文）加权。国内直连、端侧、预算等硬约束会直接剔除不符合的模型。</p>
+        <p>先排除运行条件不符或场景分低于 3 的模型。场景、质量、省钱、速度和长上下文能力各按 1–10 分估计。最终匹配分 = 场景分 × 6 + 所选优先项分 × 4。同分优先展示场景分较高的模型。模型卡与官方文档用于核对功能和部署方式，评分由本站编辑给出。</p>
       </details>
       <details>
-        <summary>和 Ofox 模型推荐器有什么不同？</summary>
-        <p>Ofox 面向 API 网关实时价目与一键调用；AINav 面向选型决策：国内可达性、套餐/工具串联、与旗舰横评互链。两者可互补使用。</p>
+        <summary>电脑本地和手机离线怎么选？</summary>
+        <p>电脑本地优先考虑独显、主存与统一内存。手机离线仅展示收录了移动端路径的模型。模型可能支持更多设备，选项只覆盖本站已整理的部署方式。初次下载文件通常要联网，断网前应核对应用、插件和外部工具是否会调用云服务。</p>
       </details>
       <details>
         <summary>为什么有时只推荐一两款模型？</summary>
@@ -227,13 +246,13 @@
     </div>
 
     <div class="cp-footer">
-      <p>评分基于公开能力与横评编辑判断 · 非实时 API 价目</p>
+      <p>本页提供编辑估计，API 价格、可用区和入口请以厂商当前说明为准。</p>
       <p><a href="index.html">← 返回 AINav 首页</a> · <a href="model-plan.html">模型选型</a> · <a href="local-model-plan.html">本地模型</a> · <a href="coding-plan.html">编程套餐</a> · <a href="agent-plan.html">Agent 横评</a> · <a href="free-tier.html">免费额度</a></p>
     </div>
   </div>
 
   <script id="mf-data" type="application/json">
-{"updated":"2026-11-26","scenarios":[{"id":"coding","zh":"编程 / 写完整应用","en":"Coding","hint":"工程交付、前后端、长程 Coding","related":"coding-plan.html"},{"id":"agent","zh":"AI 智能体 / 多步工作流","en":"Agents","hint":"工具调用、长程 Agent、编排","related":"agent-plan.html"},{"id":"rag","zh":"长文档 / RAG","en":"Long docs / RAG","hint":"百万字论文、法规、知识库","related":"model-plan.html"},{"id":"chat","zh":"通用对话","en":"Chat","hint":"助手、闲聊、日常问答","related":"model-plan.html"},{"id":"vision","zh":"视觉 / 多模态","en":"Vision","hint":"图像、视频、文档理解","related":"image-plan.html"},{"id":"writing","zh":"写作 / 内容创作","en":"Writing","hint":"文案、创意、多语言","related":"model-plan.html"},{"id":"support","zh":"客服 / 高并发","en":"Support","hint":"低延迟、流式、7×24","related":"model-plan.html"},{"id":"edge","zh":"端侧 / 离线隐私","en":"On-device","hint":"本地部署、IoT、无云","related":"edge-model-plan.html"},{"id":"decision","zh":"结构化决策","en":"Decision making","hint":"选择工具、路由、打分、判断分支","related":"decision-model-plan.html"}],"constraints":[{"id":"any","zh":"不限","en":"Any"},{"id":"cn","zh":"国内直连优先","en":"CN direct"},{"id":"budget","zh":"预算敏感 / 性价比","en":"Budget"},{"id":"free","zh":"想先免费试用","en":"Free tier","hint":"含可自托管的开放权重，部署和 API 可能收费"},{"id":"edge","zh":"必须端侧 / 离线","en":"On-device only"}],"priorities":[{"id":"quality","zh":"质量优先","en":"Quality"},{"id":"cost","zh":"成本优先","en":"Cost"},{"id":"speed","zh":"速度优先","en":"Speed"},{"id":"context","zh":"长上下文优先","en":"Long context"}],"hotQuestions":[{"id":"hq-coding","zh":"最适合编程的模型","en":"Best for coding","scenario":"coding","constraint":"any","priority":"quality"},{"id":"hq-agent","zh":"最适合 Agent 的模型","en":"Best for agents","scenario":"agent","constraint":"any","priority":"quality"},{"id":"hq-rag","zh":"长上下文最强","en":"Best long context","scenario":"rag","constraint":"any","priority":"context"},{"id":"hq-cheap","zh":"性价比最高","en":"Best value","scenario":"chat","constraint":"budget","priority":"cost"},{"id":"hq-cn","zh":"国内直连旗舰","en":"Best CN-accessible","scenario":"coding","constraint":"cn","priority":"quality"},{"id":"hq-fast","zh":"最快 / 低延迟","en":"Fastest","scenario":"support","constraint":"any","priority":"speed"},{"id":"hq-vision","zh":"最佳视觉理解","en":"Best vision","scenario":"vision","constraint":"any","priority":"quality"},{"id":"hq-edge","zh":"端侧 / 隐私本地","en":"On-device","scenario":"edge","constraint":"edge","priority":"quality"}],"models":[{"id":"deepseek-v4-pro","name":"DeepSeek-V4-Pro","vendor":"DeepSeek","region":"cn","badge":"长上下文","active":true,"cn":true,"edge":false,"freeish":true,"quality":8,"cost":8,"speed":5,"context":10,"fit":{"coding":7,"agent":8,"rag":10,"chat":6,"vision":4,"writing":6,"support":4,"edge":1},"blurb":"1M 上下文 + 开源权重。8/16 起峰谷价：低峰 $0.66/$1.98，高峰 $1.32/$3.96。","why":["1M 上下文 + CSA/HCA","开源 Agent 底座友好","不适合极低延迟与端侧"],"link":"https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro","plan":"model-plan.html"},{"id":"glm-5-3","name":"GLM-5.3","vendor":"智谱","region":"cn","badge":"长程 Coding","active":true,"cn":true,"edge":false,"freeish":true,"quality":9,"cost":7,"speed":6,"context":9,"fit":{"coding":10,"agent":9,"rag":7,"chat":6,"vision":4,"writing":6,"support":5,"edge":1},"blurb":"5.2 底座 + 后训练；Coding Plan 全量切到 5.3，对标 Opus 5。","why":["常开思考 · 长程工程","Coding Plan 积分制","思考关不掉"],"link":"https://z.ai/blog/glm-5.3","plan":"coding-plan.html"},{"id":"kimi-k3","name":"Kimi K3","vendor":"月之暗面","region":"cn","badge":"Agent","active":true,"cn":true,"edge":false,"freeish":true,"quality":9,"cost":6,"speed":6,"context":9,"fit":{"coding":8,"agent":10,"rag":8,"chat":7,"vision":7,"writing":7,"support":5,"edge":1},"blurb":"多步 Agent 与长仓工程强；开源前沿旗舰。Arena Agent #7（K3 Max）。","why":["2.8T · 1M · 原生多模态","适合复杂工作流","极致低价批量可换 Flash 档"],"link":"https://www.kimi.com/zh-cn/blog/kimi-k3","plan":"agent-plan.html"},{"id":"qwen-3-8-max","name":"Qwen 3.8 Max","vendor":"阿里通义","region":"cn","badge":"开源旗舰","active":true,"cn":true,"edge":false,"freeish":true,"quality":9,"cost":7,"speed":6,"context":9,"fit":{"coding":8,"agent":8,"rag":8,"chat":7,"vision":6,"writing":8,"support":6,"edge":1},"blurb":"2.4T Max 档首次开源；API $2/$6。单卡请改 Qwen3.8-27B。","why":["开源能力榜第一档","编码/Cowork 强","不是 24GB GGUF"],"link":"https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421","plan":"model-plan.html"},{"id":"hy4-preview","name":"Hy4 preview","vendor":"腾讯混元","region":"cn","badge":"开源 Agent","active":true,"cn":true,"edge":false,"freeish":true,"quality":8,"cost":9,"speed":6,"context":10,"fit":{"coding":8,"agent":8,"rag":8,"chat":6,"vision":4,"writing":6,"support":5,"edge":1},"blurb":"770B MoE / 49B 激活，Apache 2.0。API $0.83/$2.50。Arena Agent #10。","why":["国内直连开源 Agent","任务成本中位约 $0.27","preview，尚未 GA"],"link":"https://huggingface.co/tencent/Hy4-preview","plan":"model-plan.html"},{"id":"minimax-m2-7","name":"MiniMax M2.7","vendor":"MiniMax","region":"cn","badge":"速度","active":true,"cn":true,"edge":false,"freeish":true,"quality":6,"cost":8,"speed":10,"context":4,"fit":{"coding":4,"agent":4,"rag":3,"chat":8,"vision":3,"writing":5,"support":10,"edge":1},"blurb":"约 30 tok/s，实时对话与高并发客服优先。","why":["流式低延迟","高并发 API","不适合超长文档深度推理"],"link":"https://www.minimaxi.com","plan":"model-plan.html"},{"id":"gemma-4","name":"Gemma 4","vendor":"Google","region":"cn","badge":"端侧","active":true,"cn":true,"edge":true,"freeish":true,"quality":6,"cost":10,"speed":8,"context":3,"fit":{"coding":3,"agent":2,"rag":2,"chat":6,"vision":5,"writing":5,"support":7,"edge":10},"blurb":"端侧 / 离线 / 隐私本地的平台级开源方案。","why":["E2B 端侧 · Apache 2.0","140+ 语言","不做 1M 长任务"],"link":"https://ai.google.dev/gemma","plan":"edge-model-plan.html"},{"id":"gpt-6-2-sol","name":"GPT-6.2 Sol","vendor":"OpenAI","region":"intl","badge":"通用旗舰","active":true,"cn":false,"edge":false,"freeish":false,"quality":9,"cost":4,"speed":7,"context":8,"fit":{"coding":8,"agent":8,"rag":6,"chat":10,"vision":8,"writing":9,"support":6,"edge":1},"blurb":"Work 与 Codex 可选；API Standard 短上下文 $2/$10（每百万输入/输出 Token）。","why":["支持 Responses API 与 Chat Completions","工具调用通过 Responses API","复杂推理可选 Astra"],"link":"https://openai.com/index/introducing-gpt-6-2-astra-sol/","plan":"model-plan.html"},{"id":"claude-opus-5-5","name":"Claude Opus 5.5","vendor":"Anthropic","region":"intl","badge":"深度推理","active":true,"cn":false,"edge":false,"freeish":false,"quality":10,"cost":4,"speed":5,"context":9,"fit":{"coding":10,"agent":9,"rag":8,"chat":7,"vision":6,"writing":8,"support":4,"edge":1},"blurb":"适合编码和知识工作；标准价 $4/$20，缓存读取 $0.20（每百万 Token）。","why":["Claude Code 复杂工程","日常轻量任务可选 Sonnet 5.5","支持 API"],"link":"https://www.anthropic.com/claude-opus-5-5","plan":"coding-plan.html"},{"id":"claude-fable-5-2","name":"Claude Fable 5.2","vendor":"Anthropic","region":"intl","badge":"长程 Agent","active":true,"cn":false,"edge":false,"freeish":false,"quality":10,"cost":2,"speed":4,"context":9,"fit":{"coding":10,"agent":10,"rag":8,"chat":6,"vision":6,"writing":7,"support":3,"edge":1},"blurb":"11 月 9 日发布，用于复杂编码和长程任务。标准价 $8/$40，缓存读取 $0.20（每百万 Token）。","why":["复杂编码","长程任务","常规编码可选 Opus 5.5"],"link":"https://www.anthropic.com/claude-fable-and-mythos-5-2","plan":"agent-plan.html"},{"id":"gemini-3-8-flash","name":"Gemini 3.8 Flash","vendor":"Google","region":"intl","badge":"速度/Agent","active":true,"cn":false,"edge":false,"freeish":true,"quality":8,"cost":8,"speed":9,"context":8,"fit":{"coding":7,"agent":7,"rag":6,"chat":8,"vision":8,"writing":7,"support":8,"edge":1},"blurb":"9/2 接档 3.7；$0.75/$3.75 引入价至 12/31，2027-01-01 翻倍。","why":["同价同速、工程与 Agent 加码","Arena Agent #17（3.7 已落到 #35）","1M 研究可仍看 3.1 Pro"],"link":"https://gemini.google.com","plan":"model-plan.html"},{"id":"grok-4-7","name":"Grok 4.7","vendor":"xAI","region":"intl","badge":"Coding/Agent","active":true,"cn":false,"edge":false,"freeish":false,"quality":9,"cost":7,"speed":7,"context":7,"fit":{"coding":9,"agent":10,"rag":6,"chat":6,"vision":6,"writing":6,"support":5,"edge":1},"blurb":"2026 年 9 月发布，适合长时间运行的编程和多步 Agent 任务。","why":["长跑 Agent 更强","高性价比第二梯队","非中文生态首选"],"link":"https://x.ai/","plan":"coding-plan.html"},{"id":"jev-typesafe","name":"Jev","vendor":"TypeSafe AI","region":"intl","badge":"决策 System One","active":true,"cn":false,"edge":false,"freeish":false,"quality":8,"cost":9,"speed":10,"context":5,"fit":{"coding":1,"agent":1,"rag":1,"chat":1,"vision":1,"writing":1,"support":1,"edge":1,"decision":9},"blurb":"不聊天的决策模型；输入约 $0.042/MTok，输出免费。可走 typesafe.ai / OpenRouter typesafe/jev。详见决策模型专题。","why":["软件内结构化决策","不能聊天/写代码","Early Access / OpenRouter"],"link":"https://typesafe.ai/","plan":"decision-model-plan.html"},{"id":"laya-convai","name":"Laya","vendor":"Convai Innovations","region":"intl","badge":"开源决策","active":true,"cn":false,"edge":true,"freeish":true,"quality":7,"cost":10,"speed":10,"context":4,"fit":{"coding":1,"agent":1,"rag":1,"chat":1,"vision":1,"writing":1,"support":1,"edge":1,"decision":8},"blurb":"Apache 2.0 开源决策权重；Choice/Score/Noul；自托管。详见决策模型专题。","why":["可自托管再训","基座需微调才强","不是聊天模型"],"link":"https://huggingface.co/convaiinnovations/laya","plan":"decision-model-plan.html"},{"id":"mimo-v2-6","name":"MiMo-V2.6","vendor":"Xiaomi","region":"cn","badge":"开源全模态","active":true,"cn":true,"edge":false,"freeish":true,"quality":9,"cost":8,"speed":7,"context":8,"fit":{"coding":8,"agent":8,"rag":6,"chat":7,"vision":8,"writing":6,"support":7,"edge":2},"blurb":"2026 年 9 月 22 日开源 Pro / Flash，支持多模态任务。","why":["适合多模态理解","不建议默认按 24GB 单卡部署","选购前核对套餐内的具体模型版本"],"link":"https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL","plan":"model-plan.html"}]}
+{"updated":"2026-12-29","scenarios":[{"id":"coding","zh":"编程 / 写完整应用","en":"Coding","hint":"工程交付、前后端、长程 Coding","related":"coding-plan.html"},{"id":"agent","zh":"AI 智能体 / 多步工作流","en":"Agents","hint":"工具调用、长程 Agent、编排","related":"agent-plan.html"},{"id":"rag","zh":"长文档 / RAG","en":"Long docs / RAG","hint":"长文摘要、资料核对、知识库问答","related":"model-plan.html"},{"id":"chat","zh":"通用对话","en":"Chat","hint":"助手、闲聊、日常问答","related":"model-plan.html"},{"id":"vision","zh":"视觉 / 多模态","en":"Vision","hint":"图像、视频、文档理解","related":"image-plan.html"},{"id":"writing","zh":"写作 / 内容创作","en":"Writing","hint":"文案、创意、多语言","related":"model-plan.html"},{"id":"support","zh":"客服 / 高并发","en":"Support","hint":"低延迟、流式、7×24","related":"model-plan.html"},{"id":"edge","zh":"本地部署 / 离线隐私","en":"On-device","hint":"电脑本地推理或手机端侧运行","related":"local-model-plan.html"},{"id":"decision","zh":"结构化决策","en":"Decision making","hint":"选择工具、路由、打分、判断分支","related":"decision-model-plan.html"}],"constraints":[{"id":"any","zh":"不限","en":"Any","hint":"按任务选择，不限平台"},{"id":"cn","zh":"国内平台 API","en":"CN direct","hint":"只看提供国内服务的平台，核对账号权限"},{"id":"local","zh":"电脑本地运行","en":"Desktop local","hint":"开放权重 · 台式机、笔记本、Mac"},{"id":"mobile","zh":"手机 / 平板离线","en":"Mobile local","hint":"仅看有移动端路径的模型"},{"id":"budget","zh":"预算敏感 / 性价比","en":"Budget","hint":"成本主观分至少 7 分"},{"id":"free","zh":"先试开放权重或免费入口","en":"Free tier","hint":"下载及运行仍可能有设备、网络和电费"},{"id":"edge","zh":"离线，设备不限","en":"On-device only","hint":"同时比较电脑与移动端"}],"priorities":[{"id":"quality","zh":"质量优先","en":"Quality"},{"id":"cost","zh":"成本优先","en":"Cost"},{"id":"speed","zh":"速度优先","en":"Speed"},{"id":"context","zh":"长上下文优先","en":"Long context"}],"hotQuestions":[{"id":"hq-local","zh":"电脑本地写作与推理","en":"Local desktop","scenario":"edge","constraint":"local","priority":"quality"},{"id":"hq-mobile","zh":"手机端离线助手","en":"Local mobile","scenario":"edge","constraint":"mobile","priority":"quality"},{"id":"hq-coding","zh":"编程和代码审查","en":"Best for coding","scenario":"coding","constraint":"any","priority":"quality"},{"id":"hq-agent","zh":"多步智能体","en":"Best for agents","scenario":"agent","constraint":"any","priority":"quality"},{"id":"hq-rag","zh":"长文档与检索","en":"Best long context","scenario":"rag","constraint":"any","priority":"context"},{"id":"hq-cheap","zh":"低成本对话","en":"Best value","scenario":"chat","constraint":"budget","priority":"cost"},{"id":"hq-cn","zh":"国内平台编程","en":"Best CN-accessible","scenario":"coding","constraint":"cn","priority":"quality"},{"id":"hq-fast","zh":"低延迟客服","en":"Fastest","scenario":"support","constraint":"any","priority":"speed"},{"id":"hq-vision","zh":"图像理解","en":"Best vision","scenario":"vision","constraint":"any","priority":"quality"},{"id":"hq-edge","zh":"离线模型，设备不限","en":"On-device","scenario":"edge","constraint":"edge","priority":"quality"}],"models":[{"id":"qwen4-35b-a3b","name":"Qwen4-35B-A3B","vendor":"阿里通义","region":"local","badge":"多模态与代码","active":true,"cn":false,"edge":true,"freeish":true,"quality":9,"cost":7,"speed":8,"context":10,"fit":{"coding":9,"agent":9,"rag":9,"chat":9,"vision":9,"writing":9,"support":7,"edge":10,"decision":1},"blurb":"可下载的千问 4。适合把商品资料整理成文案、分镜，或让本地助手检查代码。","why":["X99 + V100 16GB + 128GB 主存可尝试 Strata 分层推理","Unsloth UD-Q4_K_M 两片合计约 35.18GB，另为视觉组件和缓存留空间","实际可用上下文受硬件和运行时限制"],"link":"https://huggingface.co/Qwen/Qwen4-35B-A3B","plan":"local-model-plan.html","devices":["local"],"hardware":"local-hardware.html?gpu=v16&ram=128&model=qwen4"},{"id":"minicpm5-15b-a2.5b","name":"MiniCPM5-15B-A2.5B","vendor":"OpenBMB","region":"local","badge":"本地工具调用","active":true,"cn":false,"edge":true,"freeish":true,"quality":8,"cost":9,"speed":9,"context":8,"fit":{"coding":8,"agent":9,"rag":7,"chat":8,"vision":1,"writing":8,"support":8,"edge":9,"decision":1},"blurb":"适合处理订单备注、调用本地工具、生成结构化待办。面向文本输入。","why":["常规 Q4_K_M 文件约 9.12GB，电脑可从 12–16GB 独显和短上下文试起","先校验工具参数，再允许自动执行"],"link":"https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF","plan":"local-model-plan.html","devices":["local"]},{"id":"minicpm5-2b","name":"MiniCPM5-2B","vendor":"OpenBMB","region":"local","badge":"小内存文本","active":true,"cn":false,"edge":true,"freeish":true,"quality":6,"cost":10,"speed":9,"context":6,"fit":{"coding":4,"agent":5,"rag":5,"chat":8,"vision":1,"writing":7,"support":7,"edge":9,"decision":1},"blurb":"已有电脑先用小模型提取工单字段、整理短文本和离线问答。","why":["Q4_K_M 文件约 1.56GB，支持 llama.cpp","带一组已知答案的短样本，检查遗漏与格式错误"],"link":"https://huggingface.co/openbmb/MiniCPM5-2B-GGUF","plan":"local-model-plan.html","devices":["local"]},{"id":"muse-glimmer-1.5-30b","name":"Muse Glimmer 1.5 30B","vendor":"Meta","region":"local","badge":"桌面图文理解","active":true,"cn":false,"edge":true,"freeish":true,"quality":9,"cost":6,"speed":6,"context":7,"fit":{"coding":9,"agent":8,"rag":7,"chat":7,"vision":10,"writing":7,"support":4,"edge":8,"decision":1},"blurb":"根据界面截图排查排版问题，结合代码提出修改建议。","why":["建议 24–32GB 独显起试","INT4 GGUF 和视觉投影约 17.4GB，草稿模型另约 1.9GB"],"link":"https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md","plan":"local-model-plan.html","devices":["local"]},{"id":"minicpm-o-5.5","name":"MiniCPM-o 5.5","vendor":"OpenBMB","region":"local","badge":"实时音视频","active":true,"cn":false,"edge":true,"freeish":true,"quality":8,"cost":6,"speed":7,"context":6,"fit":{"coding":4,"agent":7,"rag":5,"chat":8,"vision":9,"writing":5,"support":7,"edge":8,"decision":1},"blurb":"用本地摄像头和语音交互，适合产品演示或边看边问。","why":["官方示例使用 M5 32GB 与 llama.cpp-omni","需配置视觉、音频、语音合成等模块，建议预留至少 35GB 磁盘"],"link":"https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/llama.cpp-omni/minicpmo_5_5_llamacpp_omni.md","plan":"local-model-plan.html","devices":["local"]},{"id":"gemma-4-e4b","name":"Gemma 4 E4B","vendor":"Google","region":"local","badge":"移动端多模态","active":true,"cn":false,"edge":true,"freeish":true,"quality":7,"cost":9,"speed":8,"context":6,"fit":{"coding":5,"agent":7,"rag":5,"chat":8,"vision":9,"writing":7,"support":6,"edge":10,"decision":1},"blurb":"手机或平板上做图像问答、短文摘要与语音理解。","why":["先确认应用支持对应的音频和视觉组件","下载完成后断网试一次，核对是否依赖云端工具"],"link":"https://huggingface.co/google/gemma-4-E4B-it","plan":"edge-model-plan.html","devices":["mobile"]},{"id":"gemma-4-e2b","name":"Gemma 4 E2B","vendor":"Google","region":"local","badge":"轻量端侧","active":true,"cn":false,"edge":true,"freeish":true,"quality":6,"cost":10,"speed":9,"context":5,"fit":{"coding":4,"agent":5,"rag":4,"chat":8,"vision":7,"writing":6,"support":6,"edge":9,"decision":1},"blurb":"优先考虑移动端资源占用时，可试本地聊天和看图提取。","why":["按设备可用内存和应用支持选择移动端量化包","连续多轮后检查耗电、发热和等待时间"],"link":"https://huggingface.co/google/gemma-4-E2B-it","plan":"edge-model-plan.html","devices":["mobile"]},{"id":"deepseek-v4.1-flash-1214","name":"DeepSeek-V4.1-Flash-1214","vendor":"DeepSeek","region":"cn","badge":"高频任务","active":true,"cn":true,"edge":false,"freeish":false,"quality":8,"cost":9,"speed":9,"context":10,"fit":{"coding":8,"agent":9,"rag":9,"chat":9,"vision":8,"writing":8,"support":9,"edge":1,"decision":1},"blurb":"国内 API 使用 deepseek-flash，适合批量信息整理和工具调用。","why":["官方列出 1M 上下文，长提示按账单核对开销","这条建议按云端 API 计算，开放权重需另评估服务器资源"],"link":"https://api-docs.deepseek.com/zh-cn/quick_start/pricing/","plan":"model-plan.html"},{"id":"deepseek-v4-pro","name":"DeepSeek-V4-Pro","vendor":"DeepSeek","region":"cn","badge":"长上下文","active":true,"cn":true,"edge":false,"freeish":false,"quality":8,"cost":8,"speed":5,"context":10,"fit":{"coding":7,"agent":8,"rag":10,"chat":6,"vision":1,"writing":6,"support":4,"edge":1},"blurb":"长文档和复杂推理可对照 deepseek-v4-pro，按官方当前计费规则估算。","why":["官方列出 1M 上下文","建议先用相同文档与 Flash 版比对质量和总费用"],"link":"https://api-docs.deepseek.com/zh-cn/quick_start/pricing/","plan":"model-plan.html"},{"id":"glm-5.4","name":"GLM-5.4","vendor":"智谱","region":"cn","badge":"复杂编码","active":true,"cn":true,"edge":false,"freeish":false,"quality":9,"cost":6,"speed":7,"context":10,"fit":{"coding":10,"agent":9,"rag":8,"chat":7,"vision":8,"writing":7,"support":6,"edge":1,"decision":1},"blurb":"适合长程开发、跨文件修改和多步骤工具调用。","why":["可处理图像、视频和文件","标准 API 与 Coding Plan 的接入和计费分开核对"],"link":"https://docs.bigmodel.cn/cn/update/new-releases","plan":"coding-plan.html"},{"id":"kimi-k3.2-flash","name":"Kimi K3.2 Flash","vendor":"月之暗面","region":"cn","badge":"快速图文提取","active":true,"cn":true,"edge":false,"freeish":false,"quality":8,"cost":9,"speed":9,"context":10,"fit":{"coding":8,"agent":9,"rag":9,"chat":8,"vision":9,"writing":8,"support":10,"edge":1,"decision":1},"blurb":"高频文档处理和图片、视频理解可试 kimi-k3.2-flash。","why":["支持 100 万 token 上下文和流式输出","工具调用前先验证输出格式和推理强度"],"link":"https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart","plan":"agent-plan.html"},{"id":"qwen4-max","name":"Qwen4-Max","vendor":"阿里通义","region":"cn","badge":"云端多模态","active":true,"cn":true,"edge":false,"freeish":false,"quality":9,"cost":6,"speed":7,"context":10,"fit":{"coding":9,"agent":9,"rag":9,"chat":8,"vision":10,"writing":9,"support":7,"edge":1,"decision":1},"blurb":"通过百炼调用 qwen4-max，适合长材料写作、图像与视频理解。","why":["官方列出 100 万 token 上下文","需要离线运行时，请在电脑本地选项中查看 Qwen4-35B-A3B"],"link":"https://help.aliyun.com/zh/model-studio/qwen4-max","plan":"model-plan.html"},{"id":"hy4","name":"混元 Hy4","vendor":"腾讯","region":"cn","badge":"图文与办公","active":true,"cn":true,"edge":false,"freeish":false,"quality":8,"cost":7,"speed":7,"context":9,"fit":{"coding":8,"agent":9,"rag":8,"chat":7,"vision":8,"writing":7,"support":6,"edge":1,"decision":1},"blurb":"面向办公和多步任务，支持截图理解与长文档分析。","why":["正式版加入视觉能力，可结合工具进行电脑操作","大规模开放权重需单独评估部署资源"],"link":"https://huggingface.co/tencent/Hy4","plan":"model-plan.html"},{"id":"minimax-m4","name":"MiniMax M4","vendor":"MiniMax","region":"cn","badge":"长程开发","active":true,"cn":true,"edge":false,"freeish":false,"quality":9,"cost":6,"speed":7,"context":10,"fit":{"coding":9,"agent":10,"rag":8,"chat":7,"vision":9,"writing":7,"support":6,"edge":1,"decision":1},"blurb":"适合结合视觉输入的多步工程任务。API 使用 MiniMax-M4。","why":["官方列出 100 万 token 上下文","追求响应速度时可另评估 Highspeed 版本的成本"],"link":"https://platform.minimax.io/docs/guides/text-generation","plan":"agent-plan.html"},{"id":"mimo-v2-6","name":"MiMo-V2.6","vendor":"Xiaomi","region":"cn","badge":"开源全模态","active":true,"cn":true,"edge":false,"freeish":false,"quality":9,"cost":8,"speed":7,"context":8,"fit":{"coding":8,"agent":8,"rag":6,"chat":7,"vision":8,"writing":6,"support":7,"edge":2},"blurb":"MiMo-V2.6 系列提供 Pro 和 Flash，具体输入类型以所选版本为准。","why":["按实际的任务样本比较两个档位","在本页按云端使用条件筛选"],"link":"https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL","plan":"model-plan.html"},{"id":"gpt-6.3-astra","name":"GPT-6.3 Astra","vendor":"OpenAI","region":"intl","badge":"复杂推理","active":true,"cn":false,"edge":false,"freeish":false,"quality":10,"cost":3,"speed":6,"context":10,"fit":{"coding":10,"agent":9,"rag":9,"chat":8,"vision":10,"writing":8,"support":4,"edge":1,"decision":1},"blurb":"面向复杂代码改造、视觉设计与资料研究。","why":["支持图片和音频等输入","复杂推理上线前先测首字延迟、完成时间与实际费用"],"link":"https://developers.openai.com/api/docs/models/gpt-6.3-astra","plan":"model-plan.html"},{"id":"gpt-6-2-sol","name":"GPT-6.2 Sol","vendor":"OpenAI","region":"intl","badge":"通用旗舰","active":true,"cn":false,"edge":false,"freeish":false,"quality":9,"cost":4,"speed":7,"context":8,"fit":{"coding":8,"agent":8,"rag":6,"chat":10,"vision":8,"writing":9,"support":6,"edge":1},"blurb":"日常对话、编程和文本整理可先试 Sol。","why":["支持 Responses API 与 Chat Completions","复杂任务可与 Astra 对照同一份样本"],"link":"https://openai.com/index/introducing-gpt-6-2-astra-sol/","plan":"model-plan.html"},{"id":"claude-opus-5.6","name":"Claude Opus 5.6","vendor":"Anthropic","region":"intl","badge":"编程与视觉","active":true,"cn":false,"edge":false,"freeish":false,"quality":10,"cost":4,"speed":6,"context":9,"fit":{"coding":10,"agent":10,"rag":9,"chat":8,"vision":10,"writing":9,"support":4,"edge":1,"decision":1},"blurb":"适合跨文件编程、前端界面与复杂图表理解。","why":["可用同一组截图和测试用例复核修改效果","高频轻任务另试 Sonnet 5.6"],"link":"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6","plan":"coding-plan.html"},{"id":"claude-sonnet-5.6","name":"Claude Sonnet 5.6","vendor":"Anthropic","region":"intl","badge":"日常知识工作","active":true,"cn":false,"edge":false,"freeish":true,"quality":9,"cost":6,"speed":8,"context":9,"fit":{"coding":9,"agent":9,"rag":8,"chat":9,"vision":8,"writing":9,"support":7,"edge":1,"decision":1},"blurb":"适合需求明确的开发、文稿改写和资料整理。","why":["Claude 应用提供免费方案入口，受地区和额度限制","API 用量独立计费"],"link":"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6","plan":"model-plan.html"},{"id":"claude-fable-5-2","name":"Claude Fable 5.2","vendor":"Anthropic","region":"intl","badge":"长程 Agent","active":true,"cn":false,"edge":false,"freeish":false,"quality":10,"cost":2,"speed":4,"context":9,"fit":{"coding":10,"agent":10,"rag":8,"chat":6,"vision":6,"writing":7,"support":3,"edge":1},"blurb":"用于复杂编码和长程智能体任务。","why":["适合难度高、步骤多的任务","日常开发可先比较 Opus 5.6 和 Sonnet 5.6"],"link":"https://www.anthropic.com/claude-fable-and-mythos-5-2","plan":"agent-plan.html"},{"id":"gemini-helium","name":"Gemini Helium","vendor":"Google","region":"intl","badge":"高频多模态","active":true,"cn":false,"edge":false,"freeish":true,"quality":8,"cost":7,"speed":9,"context":9,"fit":{"coding":8,"agent":8,"rag":8,"chat":9,"vision":9,"writing":8,"support":9,"edge":1,"decision":1},"blurb":"面向高频对话、信息处理与多步工作流。","why":["Gemini 应用免费用户可经自动路由使用，实际模型由服务选择","API 权限与用量规则需要另查"],"link":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/","plan":"model-plan.html"},{"id":"grok-4-7","name":"Grok 4.7","vendor":"xAI","region":"intl","badge":"Coding/Agent","active":true,"cn":false,"edge":false,"freeish":false,"quality":9,"cost":7,"speed":7,"context":7,"fit":{"coding":9,"agent":10,"rag":6,"chat":6,"vision":6,"writing":6,"support":5,"edge":1},"blurb":"适合代码开发和多步工具调用。","why":["可调整推理强度","先测试长任务的上下文占用和成本"],"link":"https://docs.x.ai/","plan":"coding-plan.html"},{"id":"jev-typesafe","name":"Jev","vendor":"TypeSafe AI","region":"intl","badge":"决策 System One","active":true,"cn":false,"edge":false,"freeish":false,"quality":8,"cost":9,"speed":10,"context":5,"fit":{"coding":1,"agent":1,"rag":1,"chat":1,"vision":1,"writing":1,"support":1,"edge":1,"decision":9},"blurb":"专门做路由、分类和结构化决策。","why":["适合从候选项中选择下一步","按所选版本确认决策接口"],"link":"https://openrouter.ai/typesafe/jev","plan":"decision-model-plan.html"},{"id":"laya-convai","name":"Laya","vendor":"Convai Innovations","region":"local","badge":"开源决策","active":true,"cn":false,"edge":true,"freeish":true,"quality":7,"cost":10,"speed":10,"context":4,"fit":{"coding":1,"agent":1,"rag":1,"chat":1,"vision":1,"writing":1,"support":1,"edge":1,"decision":8},"blurb":"可自托管的结构化决策权重，适合分类、路由与评分。","why":["Apache 2.0 许可","用带标签的样本检查准确率与置信度"],"link":"https://huggingface.co/convaiinnovations/laya","plan":"decision-model-plan.html","devices":["local"]}]}
   </script>
 
   <script>
@@ -263,6 +282,7 @@
       elSteps[3].hidden = n !== 3;
       elSteps.result.hidden = n !== 4;
       hotBlock.hidden = n === 4;
+      document.getElementById("mf-shortcuts").hidden = n !== 1;
       document.querySelectorAll("[data-step-pill]").forEach(function (p) {
         var v = Number(p.getAttribute("data-step-pill"));
         p.classList.toggle("is-on", v === n);
@@ -285,6 +305,7 @@
         var btn = e.target.closest(".mf-opt");
         if (!btn) return;
         state[key] = btn.dataset.id;
+        if (key === "scenario" && state.constraint && !hasCandidate(state.constraint)) state.constraint = null;
         refreshOpts();
       });
     }
@@ -294,9 +315,10 @@
         var selected = state[btn.dataset.key] === btn.dataset.id;
         btn.classList.toggle("is-active", selected);
         btn.setAttribute("aria-pressed", String(selected));
+        if (btn.dataset.key === "constraint") btn.disabled = !hasCandidate(btn.dataset.id);
       });
       document.getElementById("btn-to-2").disabled = !state.scenario;
-      document.getElementById("btn-to-3").disabled = !state.constraint;
+      document.getElementById("btn-to-3").disabled = !state.constraint || !hasCandidate(state.constraint);
       document.getElementById("btn-run").disabled = !state.priority;
     }
 
@@ -311,27 +333,32 @@
       if (!m.active) return false;
       if (c === "cn") return !!m.cn;
       if (c === "edge") return !!m.edge;
+      if (c === "local" || c === "mobile") return !!m.edge && (m.devices || []).includes(c);
       if (c === "free") return !!m.freeish;
       if (c === "budget") return m.cost >= 7;
       return true;
     }
 
-    function scoreModel(m, scenario, priority, constraint) {
-      var fit = (m.fit && m.fit[scenario]) || 1;
-      if (fit < 3) return null;
-      var score = fit * 12;
-      if (priority === "quality") score += m.quality * 8;
-      else if (priority === "cost") score += m.cost * 8;
-      else if (priority === "speed") score += m.speed * 8;
-      else if (priority === "context") score += m.context * 8;
-      else score += m.quality * 4;
+    function eligible(m, scenario, constraint) {
+      return passesConstraint(m, constraint) && (scenario !== "edge" || m.edge) &&
+        (!scenario || m.fit[scenario] >= 3);
+    }
 
-      score += fit * 2;
-      if (constraint === "budget" || constraint === "free") score += m.cost * 2;
-      if (constraint === "cn" && m.cn) score += 6;
-      if (constraint === "edge" && m.edge) score += 10;
-      if (scenario === "coding" && m.region === "cn") score += 2;
-      return Math.round(score);
+    function hasCandidate(c) {
+      return DATA.models.some(function (m) { return eligible(m, state.scenario, c); });
+    }
+
+    function scoreModel(m, scenario, priority) {
+      return m.fit[scenario] * 6 + m[priority] * 4;
+    }
+
+    function rating(m) {
+      var metrics = {quality:"质量",cost:"省钱",speed:"速度",context:"长上下文"};
+      return '<div class="mf-rating">' + Object.keys(metrics).map(function (key) {
+        return '<div class="' + (key === state.priority ? "primary" : "") + '">' +
+          metrics[key] + ' <b>' + m[key] + '/10</b><i aria-hidden="true" style="--value:' +
+          m[key] * 10 + '%"></i></div>';
+      }).join("") + "</div>";
     }
 
     function labelOf(list, id) {
@@ -383,17 +410,17 @@
     function runRecommend() {
       var ranked = [];
       DATA.models.forEach(function (m) {
-        if (!passesConstraint(m, state.constraint)) return;
-        var s = scoreModel(m, state.scenario, state.priority, state.constraint);
-        if (s == null) return;
+        if (!eligible(m, state.scenario, state.constraint)) return;
+        var s = scoreModel(m, state.scenario, state.priority);
         ranked.push({ model: m, score: s });
       });
-      ranked.sort(function (a, b) { return b.score - a.score; });
+      ranked.sort(function (a, b) {
+        return b.score - a.score || b.model.fit[state.scenario] - a.model.fit[state.scenario];
+      });
       ranked = ranked.slice(0, 3);
 
-      var meta = "场景：" + labelOf(DATA.scenarios, state.scenario) +
-        " · 约束：" + labelOf(DATA.constraints, state.constraint) +
-        " · 优先：" + labelOf(DATA.priorities, state.priority);
+      var meta = labelOf(DATA.scenarios, state.scenario) + " · " + labelOf(DATA.constraints, state.constraint) +
+        " · " + labelOf(DATA.priorities, state.priority);
       document.getElementById("result-meta").textContent = meta;
 
       var list = document.getElementById("result-list");
@@ -403,32 +430,35 @@
         list.innerHTML = ranked.map(function (r, idx) {
           var m = r.model;
           var top = idx === 0 ? " is-top" : "";
-          var regionBadge = m.cn
-            ? '<span class="mf-badge cn">国内可达</span>'
-            : '<span class="mf-badge intl">海外</span>';
+          var usage = m.edge ? (m.devices.includes("mobile") ? "手机离线" : "电脑本地") :
+            (m.cn ? "国内平台" : "海外平台");
+          var regionBadge = '<span class="mf-badge ' + (m.edge || m.cn ? "cn" : "intl") + '">' + usage + '</span>';
           var why = (m.why || []).map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("");
           return '<article class="mf-rank' + top + '">' +
             '<div class="mf-rank-head">' +
               '<span class="mf-rank-num">#' + (idx + 1) + "</span>" +
               '<span class="mf-rank-name"><a href="' + esc(m.link) + '" target="_blank" rel="noopener noreferrer">' + esc(m.name) + "</a></span>" +
               '<span class="mf-badge">' + esc(m.badge) + "</span>" + regionBadge +
-              '<span class="mf-score">得分 <strong>' + r.score + "</strong></span>" +
+              '<span class="mf-score">场景 ' + m.fit[state.scenario] + '/10 · 匹配 <strong>' + r.score + "</strong></span>" +
             "</div>" +
             '<div class="mf-rank-body">' +
-              '<p class="mf-blurb">' + esc(m.blurb) + "</p>" +
+              '<p class="mf-blurb">' + esc(m.blurb) + "</p>" + rating(m) +
               '<ul class="mf-why">' + why + "</ul>" +
               '<div class="mf-rank-links">' +
                 '<a href="' + esc(m.plan || "model-plan.html") + '">相关横评</a>' +
-                '<a href="' + esc(m.link) + '" target="_blank" rel="noopener noreferrer">官网 / 发布页</a>' +
-                (idx === 0 ? '<a href="https://token2roi.com/" target="_blank" rel="noopener noreferrer">AI 代充（自营）</a> <a href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer sponsored">统一 API 试用（赞助）</a>' : "") +
+                '<a href="' + esc(m.link) + '" target="_blank" rel="noopener noreferrer">来源与用法 ↗</a>' +
+                (m.hardware ? '<a href="' + esc(m.hardware) + '">试跑配置</a>' : "") +
+                (idx === 0 && !m.edge ? '<a href="https://token2roi.com/" target="_blank" rel="noopener noreferrer">AI 代充（自营）</a> <a href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer sponsored">统一 API 试用（赞助）</a>' : "") +
               "</div>" +
             "</div></article>";
         }).join("");
       }
 
       var rel = relatedHref(state.scenario);
-      document.getElementById("result-related").innerHTML =
-        "接着看：" +
+      var offline = state.scenario === "edge" || ["local","edge","mobile"].includes(state.constraint);
+      document.getElementById("result-related").innerHTML = offline ?
+        '<a href="local-model-plan.html">本地模型横评</a><a href="edge-model-plan.html">手机端侧</a>' +
+        '<a href="local-hardware.html">整机价格与速度</a><a href="local-studio.html">OPC 算力池</a>' :
         (rel !== "model-plan.html" && rel !== "coding-plan.html" ? "<a href=\"" + esc(rel) + "\">场景相关横评</a>" : "") +
         "<a href=\"model-plan.html\">旗舰模型选型</a>" +
         "<a href=\"free-tier.html\">免费额度</a>" +
@@ -454,7 +484,7 @@
     renderOpts("scenario-opts", DATA.scenarios, "scenario");
     renderOpts("constraint-opts", DATA.constraints, "constraint");
     renderOpts("priority-opts", DATA.priorities, "priority");
-    document.getElementById("hot-opts").addEventListener("click", function (e) {
+    document.querySelector(".mf-wrap").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-hot]");
       if (!btn) return;
       applyHot(btn.getAttribute("data-hot"));
@@ -499,7 +529,7 @@
     // Also accept the original ?s=coding&c=cn&p=quality and ?hot=hq-coding links.
     function restoreSelection() {
       var params = new URLSearchParams(location.hash.slice(1));
-      if (!params.has("s")) params = new URLSearchParams(location.search);
+      if (!params.has("s") && !params.has("hot")) params = new URLSearchParams(location.search);
       if (params.has("hot")) return applyHot(params.get("hot"));
       var s = params.get("s"), c = params.get("c"), p = params.get("p");
       if (!DATA.scenarios.some(function (it) { return it.id === s; }) ||

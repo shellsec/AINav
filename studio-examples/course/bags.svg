@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 188" role="img" aria-label="两袋水果放在取货柜台，分别贴着 A016 和 A061 的封签">
+<defs>
+ <path id="leaf" d="M0 0Q-22-25-49-12Q-21 12 0 0Z" fill="#177359"/>
+ <g id="orange"><circle r="22" fill="#ff872c"/><path d="M-20 8Q10 24 20-7Q26 8 13 19Q-10 30-20 8" fill="#e9662a"/><use href="#leaf" transform="translate(-1 -18) scale(.56)"/><path d="M-14-2q0-6 7-9" stroke="#ffcc76" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+ <g id="pear"><path fill="#b7cd51" d="M-9-20q12-6 18 0C12-3 28 0 20 19Q5 32-14 24C-35 15-11-6-9-20Z"/><path d="M1-18Q-6-36 2-37" stroke="#745122" stroke-width="3" fill="none"/><use href="#leaf" transform="translate(1 -27) rotate(136) scale(.45)"/></g>
+ <g id="bag">
+ <path d="M20 66V28c1-31 71-30 72 1v36" fill="none" stroke="#aa6b38" stroke-width="7"/>
+ <path d="M-5 51L20 36H131L117 54Z" fill="#ab6432"/>
+ <use href="#orange" x="18" y="34"/><use href="#pear" x="55" y="26"/><use href="#orange" x="95" y="32"/>
+ <path fill="#c58845" d="M116 53L132 36L127 142L109 157L90 88Z"/>
+ <path fill="#f7ca86" d="M-5 51L4 54L12 50L22 54L32 50L42 54L50 51L60 54L69 50L78 54L88 50L97 54L109 50L116 53L110 157H1Z"/>
+ <path d="M0 139Q36 132 111 142L110 157H1" fill="#eab370"/>
+ <path d="M31 65V40c1-28 49-29 49 0v25" fill="none" stroke="#ffeecc" stroke-width="6" stroke-linecap="round"/>
+ <rect x="11" y="72" width="90" height="55" rx="4" fill="#fffef5"/>
+ <path d="M20 85H93" stroke="#c5d7c6" stroke-width="4" stroke-dasharray="2 2 1 4 3 1"/>
+ </g>
+</defs>
+<rect width="520" height="188" fill="#ddf1e6"/>
+<path d="M0 0H520V143H0" fill="#d6eee5"/>
+<path d="M0 29H520M0 79H520M0 129H520M42 0V143M142 0V143M242 0V143M342 0V143M442 0V143" stroke="#f2fbf3" stroke-width="2" fill="none"/>
+<rect y="141" width="520" height="47" fill="#fbe7b1"/>
+<g fill="#d8aa6c" opacity=".5"><ellipse cx="178" cy="162" rx="88" ry="11"/><ellipse cx="357" cy="163" rx="86" ry="10"/></g>
+<g transform="translate(100 5) rotate(-3 70 100)">
+<use href="#bag"/><text x="56" y="115" font-size="26" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" fill="#11463d">A016</text>
+</g>
+<g transform="translate(290 7) rotate(3 70 100)">
+<use href="#bag"/><text x="56" y="115" font-size="26" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" fill="#11463d">A061</text>
+</g>
+<use href="#orange" x="76" y="148"/><use href="#leaf" transform="translate(445 151) rotate(124) scale(.82)"/><use href="#leaf" transform="translate(438 150) rotate(163) scale(.6)"/>
+</svg>

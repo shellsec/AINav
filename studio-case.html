@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一笔 399 元的陶杯上新单 · AINav 工作室实录</title>
+<meta name="description" content="从一句需求到可下载的商品图、文案和成片。查看本地千问、Kokoro、三维渲染与工具调用的逐步耗时、返工和交付记录。">
+<link rel="canonical" href="https://aiv123.com/studio-case.html">
+<link rel="stylesheet" href="studio-case.css">
+<script defer src="case399/report.js"></script>
+<script defer src="case399/replay.js"></script>
+<script defer src="studio-case.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html">AINav</a><a href="studio-lab.html">换图跑新单</a><a href="local-studio.html">算力池</a><a href="#timeline">耗时实录 ↓</a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="story">
+      <div class="tag">一人工作室　/　模拟订单 001</div>
+      <h1>一只陶杯，<br>一笔 <em>399</em> 元的订单。</h1>
+      <p>从咖啡店的一句话，到六张商品图和一条有声音的上新短片。打开工单，看看模型做了什么，哪一步需要返工。</p>
+      <div class="stats"><div>首轮拆单到打包<b id="elapsed">10 分 47 秒</b></div><div>复用素材再跑<b id="repeat">见运行记录</b></div></div>
+      <div class="bar"><a class="btn" download href="case399/morning-blue.zip">下载整单 ZIP</a><a class="plain" href="#gallery">查看六张图 ↓</a></div>
+      <small>2026 年 12 月 30 日 · 本地制作与在线生成结合 · 未对外发货</small>
+      <small id="save-hint" hidden>本地预览时，单个文件可在新标签页按 Ctrl + S 保存。</small>
+    </div>
+    <figure><video id="film" controls playsinline preload="metadata" poster="case399/poster.jpg" aria-label="晨蓝陶杯上新短片，普通话配音，片内含中文字幕">
+      <source src="case399/morning-blue.mp4" type="video/mp4">
+    </video><figcaption>15 秒成片　/　1080 × 1920　<a href="case399/morning-blue.mp4" download>下载 MP4 ↓</a></figcaption></figure>
+  </section>
+  <noscript>启用 JavaScript 可查看分步计时、工单和图库。成片与交付包可直接下载。</noscript>
+  <section class="block">
+    <h2><i>01</i> 客户只发来这一句</h2>
+    <blockquote id="brief"></blockquote>
+    <div class="split">
+      <div><h3>从需求到九项任务</h3><p>先用规则识别服务和数量，按预设试报价。Qwen3-0.6B Q8_0 下载完成后，在 CPU 上独立提取九个字段，再和原文交叉核对。通过后才生成最终派工清单。</p>
+        <p>小模型把配音要求截成了“普通话”。校验节点要求语言和配音同时出现，程序从原句补回“含普通话配音”，并补齐修改次数和交期的单位。</p>
+        <details><summary>对比模型原文与校验结果</summary><div id="compare"></div></details>
+        <details><summary>展开九项派工与验收条件</summary><ol id="tasks"></ol></details>
+        <div class="bar"><a href="case399/trace/dispatch.json" download>下载内部工单</a><a href="workflows/studio-intake.json" download>n8n 模板</a></div>
+      </div>
+      <div class="invoice"><h3>晨蓝陶杯 · 试报价</h3><div class="price">¥399 <small>整单含一轮修改</small></div>
+        <p>一份商品文案、六张方图、一条 15 秒竖片和配音。资料与样稿确认后 3 个工作日交付。</p>
+        <p id="estimate"></p>
+        <div class="bar"><a href="case399/quote.txt" download>下载报价单</a><a href="studio-desk.html?plan=solo#cost">自己改报价 ↗</a></div>
+      </div>
+    </div>
+    <p class="caption">需求和样片审批为演练设定，旁白按 15 秒安排。实单还需确认授权、旁白长度和素材保留期。直接执行 n8n 模板里的校验及派工代码，未运行 n8n 服务器。报价沿用接单台的 5060 Ti 购机假设，实际运行在双路 Xeon E5-2699 v3 上，未测电表或发生交易。</p>
+  </section>
+  <section class="block" id="gallery">
+    <h2><i>02</i> 一款商品，六个画面</h2>
+    <p>以<a href="local-studio-cup.png">现有陶杯示意图</a>为参考，用 ImageGen 分三路并行生成。每个画面保留自己的提示词和等待时间。点击看大图。</p>
+    <div id="shots"></div>
+    <div class="bar"><a href="case399/gallery.jpg" download>下载六图总览</a><a href="case399/trace/images.json" download>六条完整提示词与计时</a></div>
+    <p class="caption">这是创意样片。静帧和动画中的杯耳、釉色和比例存在细微差异，正式上架前需对照实物样张确认。</p>
+  </section>
+  <section class="block">
+    <h2><i>03</i> 把拍摄想法做成一条短片</h2>
+    <div class="split">
+      <div class="editorial">
+        <span>千问初稿</span><p id="draft"></p>
+        <span>编辑定稿</span><h3 id="headline"></h3><p id="story"></p>
+        <a href="case399/copy.txt" download>下载商品文案与分镜 ↓</a>
+      </div>
+      <div class="player">
+        <h3>普通话配音</h3>
+        <audio aria-label="普通话干声" controls preload="none" src="case399/voice.mp3"></audio>
+        <div class="bar"><a download href="case399/voice.wav">WAV</a><a download href="case399/voice.mp3">MP3</a><a download href="case399/captions.srt">字幕 SRT</a></div>
+        <h3>晨光 · 原创配乐</h3>
+        <audio aria-label="原创配乐" controls preload="none" src="case399/score.mp3"></audio>
+        <div class="bar"><a download href="case399/score.wav">WAV</a><a download href="case399/score.mp3">MP3</a></div>
+      </div>
+    </div>
+    <div class="scenes" id="scenes"></div>
+    <p>镜头使用 C++ 在 CPU 上重建杯身、圈足、把手与咖啡液面。窗影和相机随时间移动。三个镜头各渲染 120 帧，再用 FFmpeg 混入配音、配乐和字幕。</p>
+    <div class="bar"><a href="case399/storyboard.jpg" download>下载三镜头预览</a><a href="case399/trace/film.json" download>查看逐镜头渲染记录</a></div>
+  </section>
+  <section class="block" id="timeline">
+    <h2><i>04</i> 时间花在哪里</h2>
+    <div class="switch" role="group" aria-label="查看实测批次"><button id="first" aria-pressed="true">首次制作</button><button id="second" aria-pressed="false">本地自动复跑</button><a id="csv" download="晨蓝陶杯-两轮用时.csv">下载两轮用时 CSV ↓</a></div>
+    <p id="timing-note" aria-live="polite"></p>
+    <p class="legend"><span>本机执行</span><span>在线生成或下载</span>点任一行看原始记录 ↗</p>
+    <div id="timeline-list"></div>
+    <p class="caption">千问首轮从加载到完成初稿共 8.333 秒。提取需求时平均每秒输出 25.42 个 token，文案为 25.30 个，均含处理输入的时间。<a href="case399/trace/llm.json">查看模型输入输出 ↗</a></p>
+    <details><summary>环境准备、重试与人工判断</summary>
+      <ul>
+        <li>下载 Qwen3-0.6B Q8_0 权重，切换来源后成功一轮耗时 188.01 秒。Kokoro 模型及音色下载与核验 48.84 秒。两个下载与制作部分重叠。</li>
+        <li>第一次拆单时程序只认“天”，没有识别“工作日”。修正后重跑。首轮从修正后首次拆单开始计时，之前环境检查和之后案例页开发分开。</li>
+        <li>模型起草文案，Codex 改写成适合上架的短文，定下分镜与口播。生成图片时已提供参考图。视频使用定制三维场景，与图片并行处理，未调用 H3。</li>
+        <li>初版 Kokoro 用 0.82 倍语速，句首出现多余音节。重做时按这三句口播逐句标音，用 0.93 倍合成，再调速和裁切。自动检查只判格式，试听和画面复核单独进行。</li>
+      </ul>
+      <div class="bar"><a href="case399/trace/llm-setup.json">千问准备记录</a><a href="case399/trace/tts-setup.json">语音准备记录</a><a href="case399/trace/tts-take1.json">首版配音记录</a></div>
+    </details>
+  </section>
+  <section class="block end">
+    <h2><i>05</i> 验收与交付</h2>
+    <p>已逐张检查六张图，抽查三个镜头并试听整条混音。程序核对 360 帧、视频流、音轨、字幕和图片尺寸，完整解码成片，并对压缩包逐文件校验。交付包不含内部成本、模型权重或账户信息。</p>
+    <div class="bar"><a download class="btn" href="case399/morning-blue.zip" id="zip">整单下载</a><a href="case399/trace/quality.json">技术验收记录</a><a href="case399/trace/package.json">首轮文件校验值</a><a href="case399/trace/replay-package.json">复跑文件校验值</a><a href="workflows/cup399/README.md">复跑说明</a></div>
+  </section>
+</main>
+<footer class="wrap bar"><a href="index.html">返回首页</a><a href="studio-desk.html">换一笔生意试算 →</a></footer>
+<dialog id="viewer"><form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form><img id="full" alt=""><a id="download" download>下载原图 ↓</a></dialog>
+</body></html>

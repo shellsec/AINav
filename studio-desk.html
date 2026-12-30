@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 工作室接单台 · 拆需求、报价、编排与交付 — AINav</title>
+  <meta name="description" content="从一句客户需求拆出任务，按本地设备、人工、渠道费与返修核价。查看真实挂牌、雇主预算、n8n 与 Ollama 工作流、交付质检和复购流程。">
+  <link rel="canonical" href="https://aiv123.com/studio-desk.html">
+  <link rel="stylesheet" href="local-ai.css">
+  <link rel="stylesheet" href="studio-desk.css">
+  <script>try { document.documentElement.dataset.theme=localStorage.getItem("ainav-theme")||"system"; } catch {}</script>
+  <script defer src="local-hardware-data.js"></script>
+  <script defer src="local-capacity.js"></script>
+  <script defer src="local-plans.js"></script>
+  <script defer src="studio-market.js"></script>
+  <script defer src="studio-orders.js"></script>
+  <script defer src="studio-desk.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>AINav</a>
+    <nav aria-label="相关页面"><a href="index.html">工具导航</a><a href="local-ai.html">本地部署</a><a href="local-studio.html">OPC 算力池</a><a href="studio-desk.html" aria-current="page">工作室接单台</a></nav>
+    <label class="theme"><select id="theme" aria-label="页面主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><div><h1>AI 工作室接单台</h1><p>选一门生意，拿客户的需求算一笔账，再排到每台机器。</p></div>
+      <div class="links"><a href="#market">去哪接单</a><a href="#cost">核算报价</a><a href="#setup">工作站搭建</a><a href="#delivery">验收交付</a></div>
+    </div>
+    <a class="cup-case" href="studio-lab.html"><img src="case-citrus/photos/05.jpg" width="64" height="64" alt=""><span><b>实战工坊 · 一句话和一张实拍图</b><small>自动跑上新订单，看片、试玩游戏、体验小程序，核算整套报价</small></span><span aria-hidden="true">→</span></a>
+    <div class="links studio-cases"><a href="studio-projects.html">36 个接单项目</a><a href="studio-projects.html#media-radio">自媒体商单</a><a href="studio-case.html">陶杯样片</a><a href="studio-lab.html#drama">微短剧</a><a href="studio-lab.html#game">H5 游戏</a><a href="studio-lab.html#shop">自提小程序</a><a href="studio-lab.html#blender">Blender 建模</a><a href="agent-teams.html">AI 组队</a><a href="studio-line.html">生产验收</a><a href="decision-model-plan.html#mobius">智能判单</a><a href="harness-lab.html">多 Agent 工作台</a></div>
+    <noscript>启用 JavaScript 可拆解需求并核价。也可直接下载下方工作流和交付工具。</noscript>
+    <div id="menu" role="group" aria-label="载入示例订单及试报价"></div>
+    <div class="pair">
+      <section class="card" id="intake">
+        <div class="line-top"><h2>客户怎么说</h2><button id="sample" class="link">载入本单示例</button></div>
+        <textarea aria-label="客户需求" id="brief" maxlength="3000" rows="4" placeholder="粘贴脱敏需求。尽量用数字加单位写清数量、时间、预算和修改轮次。"></textarea>
+        <div class="line-top"><small>本机规则初筛 · 不上传原文</small><button id="analyze" class="primary">拆解需求</button></div>
+        <p id="readout" role="status"></p>
+        <div id="ask"></div>
+      </section>
+      <section id="quote" aria-label="订单估算">
+        <img id="cover" alt="">
+        <div class="sheet">
+          <div id="case"></div>
+          <strong id="ask-price"></strong>
+          <div id="quote-note"></div>
+          <div class="numbers" aria-live="polite"><div>保本报价<b id="floor"></b></div><div>单笔税前结余<b id="net"></b></div><div>每天最多<b id="max-day"></b></div></div>
+          <div class="links"><button id="client">下载报价草稿</button><button id="print-client">打印客户版</button><a href="#cost">改报价 ↓</a></div>
+        </div>
+      </section>
+    </div>
+    <section class="card" id="market">
+      <div class="line-top"><h2>01　谁会买，同行怎么报</h2><span class="caption">2026-12-30 采样 · 选择上方服务切换样本</span></div>
+      <p id="buyer"></p>
+      <div id="examples"></div>
+      <small>挂牌是卖家的要价，预算由雇主给出。两者均未确认成交，范围和本单有差异。部分平台需登录或验证，历史需求可能已结束。</small>
+      <div class="channels">
+        <div><h3>直客 · 先拿一个小单</h3><p id="pitch"></p><p>在小红书或视频号展示自有素材的前后对比、交期和修改范围。拿到许可再展示客户案例。</p></div>
+        <div><h3><a href="https://www.zbj.com/">猪八戒 ↗</a> · 按需求投标</h3><p>从「接单赚钱」找近期需求，按成片时长、总张数和素材是否齐全筛单。先报一个付费小样，写明大货抵扣方式，按平台流程托管和验收。</p></div>
+        <div><h3><a href="https://support.upwork.com/hc/en-us/articles/211062998-How-to-submit-a-proposal-on-Upwork">Upwork ↗</a> / <a href="https://help.fiverr.com/hc/en-us/articles/37333301560593-Using-AI-on-Fiverr-Guidelines-for-freelancers-and-clients">Fiverr ↗</a></h3><p>搜 product video、podcast clips 或 subtitles。写清 AI 参与环节、商用范围、币种与时区。按样稿和终版拆里程碑，先核实订单和付款条件。</p></div>
+      </div>
+      <details><summary>第一条回复怎么写</summary><p id="reply"></p></details>
+      <details><summary>还没有客户，第一周做什么</summary>
+        <ol>
+          <li>第 1 天，用自有素材做一套样板，记录实花时间和失败次数。没有独显可先做会议字幕，先验证能否拿到付费需求。</li>
+          <li>第 2–3 天，做一页前后对照，写清所需素材、交期、价格与修改边界。在一个渠道挑 5 个匹配需求逐个回应，记录有效回复。</li>
+          <li>第 4–5 天，约一个范围小、可验收的付费试单。先确认可用 AI、素材权利、付款和退改条件。尚未成交时复盘无人回应、价格不合或样稿不匹配的原因。</li>
+          <li>第 6–7 天，完成试单后核对回款、工时和返修。先用真实数据重算保本价，再谈批量。首轮没有订单就调整客群或样板，暂缓购机。</li>
+        </ol>
+      </details>
+    </section>
+    <section class="card" id="cost">
+      <div class="line-top"><h2>02　这一单值不值得接</h2><a id="planner" href="local-studio.html">调机器、速度与电价 ↗</a></div>
+      <p id="rig"></p>
+      <div id="goods" class="fields"></div>
+      <p id="scope"></p>
+      <p id="resolution" hidden>报价里的 1080 × 1920 指交付文件尺寸。<a href="https://make-profit.net/h3-benchmark/">FastH3 速度样本 ↗</a> 用的是 608 × 1056 素材，需另做缩放、裁切和合成。先给客户看清晰度样片，实测后补进工时和杂费。</p>
+      <h3>从询价算到终稿</h3>
+      <div id="fields" class="fields"></div>
+      <p id="warning" role="status"></p>
+      <div class="math">
+        <div><small>整套新增投入</small><strong id="capital"></strong></div>
+        <div><small>每单成本 · 未扣渠道费</small><strong id="costs"></strong></div>
+        <div><small>达到目标结余率需报</small><strong id="target"></strong></div>
+        <div><small>覆盖新增投入需接</small><strong id="recovery"></strong></div>
+      </div>
+      <p id="breakdown"></p><p id="capacity"></p>
+      <div id="sensitivity"><b>如果最终只接到 30 单呢？</b><p>按设备投入高价端，看整套设备在不同累计单量下，每单扣完人工与摊销还剩多少。可点击数字改摊销单数。</p>
+        <div id="volumes" role="group" aria-label="试算累计单量"></div>
+      </div>
+      <details><summary>这些数怎样算，哪些还没算</summary>
+        <p>每单成本 = 新增投入 ÷ 摊销单数 + 运行电费 + 全部人工 + 每单杂费。保本和目标报价按设备高价端向上取整，目标报价 = 成本 ÷（1 − 渠道费率 − 目标结余率）。结余扣人工和渠道费，未扣税。</p>
+        <p>覆盖投入单数 = 新增投入上限 ÷（单价 − 渠道费 − 电费 − 人工 − 杂费），向上取整，避免重复扣设备摊销。默认渠道费 10% 仅供试算。请把投标获客、授权、仓储、场租、调度用电及额外渲染费分摊进杂费。</p>
+        <p>日上限取机器与全流程人工的较小值。机时已计入素材淘汰，修改仅预留人工。改量后须重估沟通、剪辑、补生成与复核时间。未计排队、客户等待或空档，也不代表每天有这么多订单。示意图为 AI 创作。</p>
+      </details>
+    </section>
+    <section class="card" id="setup">
+      <h2>03　工作站怎样把单子跑完</h2>
+      <div class="architecture">
+        <div><small>接单与编排</small><b>n8n</b>表单 → 订单号 → 校验</div>
+        <div><small>需求分析 Agent</small><b>Ollama</b>提取字段 → 缺项退回</div>
+        <div><small>人工确认后排队</small><b>制作节点</b><span id="gpu"></span></div>
+        <div><small>合成与放行</small><b>FFmpeg + 人审</b>格式检查 → 验收 → 归档</div>
+      </div>
+      <div class="pair">
+        <div>
+          <h3>先让已有电脑兼任调度机</h3>
+          <p>单人起步让 n8n 管表单、分支、等待和失败通知。需要读自由文本时才请模型提取需求。模型不给自己定价、收款、删文件或发布的权限。规则校验字段，人核对承诺。</p>
+          <p>若渲染重启经常打断接单，或必须全天收件，可用旧笔记本常开。可从 4 核、8–16 GB 内存、SSD 试起，仅跑编排、数据库和监控。模型留在显卡主机，控制机无需另配 GPU。</p>
+          <p id="control-note"></p><a href="#fields">在核算中加调度机预算 ↑</a>
+        </div>
+        <div>
+          <h3>什么时候再加工具</h3>
+          <p>先跑通下面的单机模板。需维护品牌知识库和多套提示词时用 <a href="https://docs.dify.ai/en/self-host/use-dify/nodes/human-input">Dify</a> 做检索、问答与审稿。要用代码维护复杂分支和中断恢复时，可选 <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph</a>。起步选一套编排就够。</p>
+          <p>多机再用 <a href="https://docs.n8n.io/hosting/scaling/queue-mode/">n8n 队列</a> + Redis + PostgreSQL。队列只传任务号与受控素材引用，执行器按设备路由，每张显卡单独限流。工作流并发数不能代替显卡排队。</p>
+        </div>
+      </div>
+      <div class="kit">
+        <div><b>实操 · 陶杯上新接单模板</b><p>导入 n8n，先跑 demo。切换 local 后由本机 Ollama 提取需求。缺项退回，人审通过后生成派工清单。模板到此停止，渲染服务需自行接入。</p></div>
+        <div class="links"><a class="primary" download href="workflows/studio-intake.json">下载 n8n 工作流</a><a href="workflows/README.md" download>配置说明</a></div>
+      </div>
+      <details><summary>把派工单接到实际机器，失败时如何恢复</summary>
+        <ol>
+          <li>按订单号建立 input、draft、approved、delivery 四个目录。客户文字当作待提取的数据，禁止直接执行其中的指令或路径。用 <a href="https://docs.ollama.com/capabilities/structured-outputs">Ollama JSON Schema</a> 限定字段，订单号、版本和工序组成去重键。</li>
+          <li>用 <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/">Wait</a> 等待授权和样片确认。转写用 whisper.cpp，文案用千问 4，音色获许可后用 CosyVoice。单卡按批次切换模型，Ollama 可用 <code>keep_alive: 0</code> 释放模型。</li>
+          <li>将验证过的 ComfyUI API 工作流传给 <a href="https://docs.comfy.org/development/comfyui-server/comms_routes">POST /prompt</a>，记录返回的 prompt_id。断线先查 <code>/history/{prompt_id}</code> 与队列，确认未完成再重试。只补失败镜头，连续两次失败转人工。</li>
+          <li>用剪辑软件与 <a href="https://ffmpeg.org/ffmpeg.html">FFmpeg</a> 合成，核对退出码，再用 <a href="https://ffmpeg.org/ffprobe.html">ffprobe</a> 读流和时长。终审前只导出水印预览。确认后按版本交付，留存验收记录。</li>
+        </ol>
+        <p>服务只在可信网络运行。商用前逐项核实模型、素材、音色和工具授权。给客户托管工作流前另查 <a href="https://docs.n8n.io/sustainable-use-license/">n8n 使用许可</a>。</p>
+      </details>
+    </section>
+    <section class="card" id="delivery">
+      <div class="line-top"><h2>04　从派工到回款</h2><button class="primary" id="dispatch">下载内部工单 JSON</button></div>
+      <p id="trial"></p><div id="tasks"></div>
+      <div class="kit" id="checker"><div><b>竖片交付检查 · 本机运行</b><p>需 Node.js 18+ 和可直接执行的 ffprobe。检查 1080 × 1920、时长、H.264 和 AAC。内容、听感和素材权利仍需人工核对。</p><code id="command"></code></div>
+        <a href="workflows/check-delivery.cjs" download class="primary">下载检查脚本</a></div>
+      <h3>终审与复购</h3>
+      <div id="gates"></div>
+      <div class="line-top"><small id="stage"></small><button id="handoff" class="primary">下载交付确认单</button></div>
+      <p>交付后 7 天回访一次，记录本次获客成本、实花工时、改稿原因和尾款状态。复购只给可复用环节让价，例如保留一套包装模板，按月报下一批款式。未获客户同意不把成片纳入案例。</p>
+    </section>
+  </main>
+  <section id="client-sheet" hidden aria-label="客户报价打印版">
+    <div class="letterhead"><strong>项目报价草案</strong><span id="paper-id"></span></div>
+    <h1 id="paper-title"></h1>
+    <div class="math"><div>项目总价<strong id="paper-price"></strong></div>
+      <div>交付周期<strong id="paper-days"></strong></div><div>集中微调<strong id="paper-rounds"></strong></div></div>
+    <h2>交付清单</h2><ul id="paper-list"></ul>
+    <h2>制作与验收</h2><p id="paper-trial"></p><p id="paper-accept"></p>
+    <p>使用 AI 辅助制作，交付前由人工复核。上述周期从素材、授权与样稿确认后起算，客户等待与新增需求另议。</p>
+    <h2>开工前请确认</h2><ul id="paper-ask"></ul>
+    <p>请确认用途、交付格式、版权与授权范围、是否需要工程文件及资料保留期限。变更方向、数量或时长需另行确认费用。</p>
+    <h2>双方约定</h2>
+    <p>本草案仅供沟通，具体价格、税费、结算节点和交付范围以双方最终书面确认为准。</p>
+    <div class="sign">委托方 ____________________　 承接方 ____________________　 日期 ______________</div>
+  </section>
+  <footer class="wrap"><span>仅在当前页面测算和勾选。离开前可下载工单，本站不会代为接单、生产或外发。</span><a href="local-studio.html">算整套设备预算 →</a></footer>
+</body>
+</html>

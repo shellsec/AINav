@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 接单项目库 · 自媒体商单、内容代做与企业服务 — AINav</title>
+<meta name="description" content="从可核对的客户需求出发，选一个 AI 能帮你交付的项目。看成品、试工具、估报价、处理返修，跟进验收到回款。">
+<link rel="canonical" href="https://aiv123.com/studio-projects.html">
+<link rel="stylesheet" href="studio-projects.css">
+<script>window.PROJECTS=[];</script>
+<script defer src="projects-creator.js"></script><script defer src="projects-ops.js"></script><script defer src="projects-studio.js"></script>
+<script defer src="project-book.js"></script><script defer src="studio-projects.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a href="index.html" class="brand">AINav</a><h1>AI 接单项目库</h1>
+<nav><a href="studio-playbook.html">问题清单</a><a href="traffic.html">流量实战</a><a href="studio-lab.html">实战工坊</a><a href="studio-desk.html">接单台</a><a href="agent-teams.html">AI 组队</a><a href="studio-line.html">生产验收</a></nav></div></header>
+<div hidden><i id="product"></i><i id="ops-knowledge"></i><i id="course"></i><i id="shop"></i><i id="game"></i><i id="drama"></i><i id="media-radio"></i><i id="menu"></i><i id="ops-reconcile"></i><i id="media-kit"></i><i id="qa"></i><i id="blender"></i></div>
+<main class="wrap">
+  <div class="discover"><div id="shortcuts" aria-label="快速选项目">
+    <button data-filter="all">全部项目</button><button data-filter="work">看成品与工具</button><button data-filter="owner">自己有账号</button>
+    <button data-filter="other">帮客户做内容</button><button data-filter="fast">4 小时内</button><button data-filter="demand">有雇主需求</button><button data-filter="mine">跟进中</button>
+  </div><button id="browse" aria-controls="shelf" aria-expanded="false">选项目</button></div>
+  <div class="workspace">
+    <aside id="shelf" aria-label="筛选项目">
+      <div class="s-head">
+        <div class="between"><h2 id="num">选项目</h2><button id="reset" class="text">重置筛选</button></div>
+        <input type="search" id="search" aria-label="搜索项目" placeholder="搜项目、买家或渠道" maxlength="60">
+        <div class="fields"><select id="groups" aria-label="项目分类"><option value="">全部分类</option></select><select id="sort" aria-label="项目排序"><option value="fit">推荐顺序</option><option value="time">工时从短到长</option><option value="price">报价从低到高</option><option value="margin">结余从高到低</option></select></div>
+      </div>
+      <div class="list" id="list"></div>
+      <small class="legend">列表按初始试报价和工时排序。</small>
+    </aside>
+    <div class="content" id="content">
+      <section class="spot">
+        <div class="story">
+          <div id="type"></div><h2 id="title"></h2><p id="buyer"></p>
+          <h3>这单交什么</h3><p id="deliver"></p>
+          <div class="stats"><div>试报价<strong id="offer"></strong></div><div>预计人工<strong id="effort"></strong></div><div>预计税前结余<strong id="margin"></strong></div></div>
+          <small id="basis"></small>
+          <div class="row" id="actions"></div>
+        </div>
+        <div id="showroom"></div>
+      </section>
+      <div id="proof"></div>
+      <section id="console">
+        <div id="tabs" aria-label="项目操作">
+          <button data-panel="find">去哪找单</button><button data-panel="make">制作与整改</button><button data-panel="quote">算账报价</button><button data-panel="track">跟进回款</button>
+        </div>
+        <article id="find">
+          <h3>第一步去哪找</h3><p id="channel"></p>
+          <div class="cite"><div class="between"><b id="kind"></b><a id="source" target="_blank" rel="noopener"></a></div><p id="evidence"></p></div>
+          <div class="between"><h3>第一条消息</h3><button id="copy" class="text">复制话术</button></div>
+          <textarea id="lead" rows="3" aria-label="可改的首条消息，仅作草稿" maxlength="1200"></textarea>
+          <p id="copy-state" role="status"></p>
+          <p id="limit"></p>
+          <div class="row"><a id="promote" href="traffic.html#week">为这个项目做获客计划</a><button data-go="make" class="solid">看怎么交付</button><button data-go="track" class="sub">记一条跟进</button></div>
+        </article>
+        <article id="make" hidden>
+          <h3>先收齐这些材料</h3><p id="inputs"></p><ol id="steps"></ol>
+          <div class="checks"><div><h3>交付前怎么验</h3><p id="check"></p></div><div><h3>不合格怎么修</h3><p id="fix"></p></div></div>
+          <h3>下一单从哪里来</h3><p id="repeat"></p>
+          <div class="row" id="handoff"><a id="rethink" href="imagination.html#work">换个角度做实验</a><button class="solid" id="brief">下载执行清单</button><a href="studio-line.html">生产与验收</a></div>
+        </article>
+        <article id="quote" hidden>
+          <h3>还有多少返修余地？</h3>
+          <p>按一单估算。渠道费按报价计算，其余成本自行计入素材、算力、外包与折旧。数值变化后会同步更新本页估算。</p>
+          <form id="budget">
+            <label>试报价 ¥<input id="price" type="number" step=".01" min="0" max="10000000" required></label>
+            <label>预计人工分钟<input id="minutes" type="number" step="1" min="1" max="600000" required></label>
+            <label>额外返修分钟<input id="extra" type="number" step="1" min="0" max="600000" required></label>
+            <label>人工时薪 ¥<input id="rate" type="number" step=".01" min="0" max="100000" required></label>
+            <label>其他成本 ¥<input id="cost" type="number" step=".001" min="0" max="10000000" required></label>
+            <label>渠道费 %<input id="fee" type="number" step=".01" min="0" max="99.99" required></label>
+          </form>
+          <p class="cite" id="costs" role="status"></p>
+          <div class="row"><button class="solid" id="client">下载客户报价草案</button><button class="text" id="defaults">恢复本项估算</button></div>
+          <small>报价草案不带内部成本，交期、修改范围、首款与尾款由双方确认。修改仅在当前页面保留，可下载执行清单留档。</small>
+          <div id="bundle"></div>
+        </article>
+        <article id="track" hidden>
+          <div class="between"><h3 id="stage"></h3><a id="plan-invest" href="studio-roadmap.html">用回款算升级</a><button class="text" id="journal">导出跟进记录</button></div>
+          <p id="task"></p><ol id="events"></ol>
+          <form id="tracking">
+            <label>本次记录<input id="memo" placeholder="记下范围、稿件版本或退回原因，用代号代替客户信息" maxlength="260" required></label>
+            <div id="actuals" hidden>
+              <label>最终实收 ¥<input type="number" min="0" max="10000000" step=".01" id="paid"></label>
+              <label>实际总工时<input type="number" min=".01" max="10000" step=".01" id="worked"></label>
+              <label>实际总支出 ¥<input type="number" min="0" max="10000000" step=".01" id="spent"></label>
+              <label>人工时薪 ¥<input type="number" min="0" max="100000" step=".01" id="wage"></label>
+              <small>填渠道扣费前实收。支出含渠道、外包等，人工另按填写时薪计入。</small>
+            </div>
+            <div class="row"><button type="submit" class="solid" id="advance"></button><button type="submit" formnovalidate class="sub" id="return">退回修改</button><button type="submit" class="text" id="lost">记录未成交</button></div>
+          </form>
+          <p id="storage" role="status"></p>
+          <small>每种项目可同时跟进一单。仅在此浏览器保存手填记录，清除网站数据会丢失。页面不会发送消息、发布或收款。请及时导出，避免填入隐私。</small>
+        </article>
+      </section>
+      <p class="disclaimer">2026-12-30 整理。雇主预算、服务挂牌和本站试报价分别列出。历史需求可能已结束，部分链接需登录。平台准入以账号内显示为准。展示样品用于演练，未产生真实交易。</p>
+    </div>
+    <section id="empty" hidden><h2>没有符合条件的项目</h2><p>可以去掉分类或切换找单方式。</p><button data-filter="all" class="solid">查看全部项目</button></section>
+  </div>
+</main>
+<noscript>启用 JavaScript 后可以选项目和试算报价。<a href="studio-examples/radio-media/sample.zip">直接下载图文样稿</a></noscript>
+</body></html>

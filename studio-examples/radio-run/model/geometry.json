@@ -1,0 +1,18 @@
+{
+  "version": "4.5.18 LTS",
+  "threads": 32,
+  "dimensions": [
+    180.0,
+    90.0,
+    100.0
+  ],
+  "meshes": 90,
+  "triangles": 100532,
+  "perforations": 517,
+  "seconds": {
+    "modeling": 0.525,
+    "lighting": 0.007,
+    "saveBlend": 0.021,
+    "exportGlb": 1.006
+  }
+}

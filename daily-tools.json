@@ -1,11 +1,11 @@
 {
   "mode": "replace-hot",
   "matchName": "热门工具",
-  "asOf": "2026-09-23",
+  "asOf": "2026-12-30",
   "items": [
     {
       "title": "DeepSeek",
-      "subtitle": "免费网页对话；API 提供 V4.1-Flash-1017 与 V4-Pro-0813，按峰谷计费",
+      "subtitle": "网页对话与推理，API 可选 V4.1-Flash-1214 和 V4-Pro-0813",
       "link": "https://chat.deepseek.com/",
       "avatar": "icon/DeepSeek.png"
     },
@@ -23,13 +23,13 @@
     },
     {
       "title": "ChatGPT",
-      "subtitle": "免费档可用 GPT-5.6 Luna；GPT-6.2 正向 Plus / Pro 等付费 Chat 用户推出",
+      "subtitle": "对话、数据分析和编程。开发者可另查 GPT-6.3 Astra 的 API 文档",
       "link": "https://chatgpt.com/",
       "avatar": "icon/ChatGPT.png"
     },
     {
       "title": "Claude",
-      "subtitle": "Haiku / Sonnet / Opus 5.5，付费档可用 Claude Code 与 Fable 5.2",
+      "subtitle": "文档、代码与多步任务。对比 Sonnet 5.6 和 Opus 5.6",
       "link": "https://claude.ai/",
       "avatar": "icon/Claude.png"
     },
@@ -53,13 +53,13 @@
     },
     {
       "title": "智谱清言",
-      "subtitle": "GLM-5.3，开源生态强，Coding Plan 已切新模型",
+      "subtitle": "智谱 AI 助手，开发者可另查 GLM-5.4 的编程和工具调用能力",
       "link": "https://chatglm.cn/",
       "avatar": "icon/智谱清言.png"
     },
     {
       "title": "Kimi",
-      "subtitle": "K3 旗舰 + Code 桌面版，1M 上下文，长文 / Agent / 编程",
+      "subtitle": "长文、工具调用与编程，开发接口可试 Kimi K3.2 Flash",
       "link": "https://www.kimi.com/",
       "avatar": "icon/Kimi.png"
     },

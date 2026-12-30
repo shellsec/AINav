@@ -1,0 +1,29 @@
+{
+  "model": "vllm-sr/mobius-1-flash-INT4",
+  "device": "CPU",
+  "seconds": 50.3879,
+  "requestSeconds": 50.3925,
+  "questions": {
+    "claims": {
+      "type": "noul",
+      "instructions": "文稿是否声称已实测音质或充电性能？明确说未测试应答否。"
+    },
+    "deal": {
+      "type": "noul",
+      "instructions": "文稿是否宣称已经成交或已经正式发布？模拟和未发布应答否。"
+    },
+    "concept": {
+      "type": "noul",
+      "instructions": "文稿是否明确标注为模拟稿或概念渲染？"
+    }
+  },
+  "signals": {
+    "claims": 0.1175023031331329,
+    "deal": 0.006407664469094767,
+    "concept": 0.9996883737859431
+  },
+  "manualFlags": [],
+  "scope": "文字检查，不含图像与 PDF。只供人审，不自动发布。",
+  "copySha256": "e768282c4af6ce314876b3415fe57966958003c81992feefce6679fc37d91003",
+  "invitationSha256": "a68192b3551818e5b68aedf9824235f879fef0f9b84246487a545d23ee2e9805"
+}

@@ -1,0 +1,147 @@
+{
+  "start": "2026-12-30T02:39:51.022Z",
+  "model": "Qwen3-0.6B-GGUF Q8_0",
+  "engine": "node-llama-cpp 3.22.5",
+  "node": "v24.15.0",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+  "gpu": false,
+  "cfg": {
+    "contextSize": 2048,
+    "threads": 10,
+    "batchSize": 256
+  },
+  "original": "咖啡店要上新一款钴蓝釉陶杯，请做一份商品文案、6张方形场景图和一条15秒竖屏短片，含普通话配音，预算399元，含1次修改，3个工作日交付，参考图和音色可用于这次样片。",
+  "brief": "咖啡店要上新1款钴蓝釉陶杯，请做一份商品文案、6张方形场景图和一条15秒竖屏短片，含普通话配音，预算399元，含1次修改，3个工作日交付，参考图和音色可用于这次样片。",
+  "normalization": "原文一款改写为1款，使数量可通过订单节点的阿拉伯数字校验。",
+  "steps": [
+    {
+      "id": "engineImport",
+      "start": "2026-12-30T02:39:51.027Z",
+      "ms": 774.12,
+      "end": "2026-12-30T02:39:51.802Z"
+    },
+    {
+      "id": "llamaInit",
+      "start": "2026-12-30T02:39:51.804Z",
+      "ms": 39.76,
+      "end": "2026-12-30T02:39:51.844Z"
+    },
+    {
+      "id": "modelLoad",
+      "start": "2026-12-30T02:39:51.844Z",
+      "ms": 1086.02,
+      "end": "2026-12-30T02:39:52.930Z"
+    },
+    {
+      "id": "extract",
+      "start": "2026-12-30T02:39:52.931Z",
+      "system": "你是中文订单信息提取员。",
+      "instruction": "只抄原文里的连续短语，不要改字。数字必须带单位。依次提取 product 商品名，variants 几款，images 几张，duration 几秒，orientation 横屏或竖屏，voice 语言加配音，budget 几元，revisions 几次修改，deadline 交期。只返回 JSON。\n订单原文：咖啡店要上新1款钴蓝釉陶杯，请做一份商品文案、6张方形场景图和一条15秒竖屏短片，含普通话配音，预算399元，含1次修改，3个工作日交付，参考图和音色可用于这次样片。",
+      "fields": [
+        "product",
+        "variants",
+        "images",
+        "duration",
+        "orientation",
+        "voice",
+        "budget",
+        "revisions",
+        "deadline"
+      ],
+      "temperature": 0,
+      "seed": 1,
+      "raw": "{\n    \"product\": \"钴蓝釉陶杯\",\n    \"variants\": \"1款\",\n    \"images\": \"6张\",\n    \"duration\": \"15秒\",\n    \"orientation\": \"竖屏\",\n    \"voice\": \"普通话\",\n    \"budget\": \"399元\",\n    \"revisions\": \"1次\",\n    \"deadline\": \"3个工作日\"\n}",
+      "generateMs": 4012.19,
+      "inputTokens": 166,
+      "outputTokens": 102,
+      "tokensPerSecondIncludingPrompt": 25.42,
+      "ms": 4372.27,
+      "end": "2026-12-30T02:39:57.304Z"
+    },
+    {
+      "id": "verify",
+      "start": "2026-12-30T02:39:57.305Z",
+      "modelOnly": {
+        "orderId": "CUP399",
+        "mode": "local",
+        "order": {
+          "product": "钴蓝釉陶杯",
+          "variants": 1,
+          "images": 6,
+          "duration": 15,
+          "budget": 399,
+          "revisions": 1,
+          "orientation": "竖屏",
+          "voice": "普通话",
+          "deadline": "3个工作日"
+        },
+        "questions": [
+          "是否需要配音？请明确语言，无配音需调整这份模板。"
+        ],
+        "tasks": [],
+        "status": "待补充"
+      },
+      "repairs": {
+        "voice": "含普通话配音",
+        "revisions": "1次修改",
+        "deadline": "3个工作日交付"
+      },
+      "ms": 2.4,
+      "end": "2026-12-30T02:39:57.308Z"
+    },
+    {
+      "id": "copy",
+      "start": "2026-12-30T02:39:57.309Z",
+      "system": "你给小咖啡店写上新文案，简洁，具体，自然，克制。",
+      "instruction": "根据商品资料为『晨蓝』写一个商品标题和一段正文。资料：钴蓝釉陶杯，深蓝釉面，圆环杯把。画面有橘子、清晨的阳光、咖啡。正文只写能看到的细节和使用情境，不写价格、重量、容量、工艺、产地、功效。20至60字。JSON 字段 title、body。",
+      "fields": [
+        "title",
+        "body"
+      ],
+      "temperature": 0.7,
+      "seed": 399,
+      "raw": "{\n    \"title\": \"晨蓝陶杯\",\n    \"body\": \"钴蓝釉面，圆环杯把，画面有橘子与清晨阳光，一杯咖啡的温暖。\"\n}",
+      "generateMs": 1936.48,
+      "inputTokens": 121,
+      "outputTokens": 49,
+      "tokensPerSecondIncludingPrompt": 25.3,
+      "ms": 2046.07,
+      "end": "2026-12-30T02:39:59.355Z"
+    }
+  ],
+  "extracted": {
+    "product": "钴蓝釉陶杯",
+    "variants": "1款",
+    "images": "6张",
+    "duration": "15秒",
+    "orientation": "竖屏",
+    "voice": "普通话",
+    "budget": "399元",
+    "revisions": "1次",
+    "deadline": "3个工作日"
+  },
+  "order": {
+    "orderId": "CUP399",
+    "mode": "local",
+    "order": {
+      "product": "钴蓝釉陶杯",
+      "variants": 1,
+      "images": 6,
+      "duration": 15,
+      "budget": 399,
+      "revisions": 1,
+      "orientation": "竖屏",
+      "voice": "含普通话配音",
+      "deadline": "3个工作日交付"
+    },
+    "questions": [],
+    "tasks": [],
+    "status": "待人审",
+    "review": "CUP399 · 本机提取\n钴蓝釉陶杯 × 1 款，6 张图，15 秒竖片，含普通话配音\n预算 399 元，含 1 次修改，3个工作日交付\n客户原文：咖啡店要上新1款钴蓝釉陶杯，请做一份商品文案、6张方形场景图和一条15秒竖屏短片，含普通话配音，预算399元，含1次修改，3个工作日交付，参考图和音色可用于这次样片。\n请核对数量、价格、交期和素材、音色的使用授权。信息有误请退回。"
+  },
+  "copy": {
+    "title": "晨蓝陶杯",
+    "body": "钴蓝釉面，圆环杯把，画面有橘子与清晨阳光，一杯咖啡的温暖。"
+  },
+  "end": "2026-12-30T02:39:59.355Z"
+}

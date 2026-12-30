@@ -1,0 +1,25 @@
+{
+  "source": "本机 n8n 2.50.21 运行元数据与工作室日志。UTC 时间，未包含工单号和回调令牌。",
+  "attempts": [
+    {
+      "status": "error",
+      "n8nStart": "2026-12-30T04:13:53.797Z",
+      "n8nEnd": "2026-12-30T04:15:28.942Z",
+      "n8nSeconds": 95.145,
+      "serverSecondsIncludingTimeout": 187.172,
+      "decisionSeconds": 32.3749,
+      "stage": "voice",
+      "error": "配音写出后，服务器替换工单记录发生 Windows 文件占用错误（WinError 5）。页面等待到服务回调超时。",
+      "fix": "改为写入锁内读取进度快照，关闭文件后再发响应，替换时遇临时占用重试。重新从原图提交。"
+    },
+    {
+      "status": "success",
+      "n8nStart": "2026-12-30T04:18:27.722Z",
+      "n8nEnd": "2026-12-30T04:20:20.750Z",
+      "n8nSeconds": 113.028,
+      "serverSeconds": 113.422,
+      "decisionSeconds": 20.5666,
+      "stage": "pack"
+    }
+  ]
+}

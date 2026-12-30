@@ -18,6 +18,9 @@ const {
   syncPlanNavJs,
 } = require("./subpage-nav-html.js");
 const { buildToolPages } = require("./scripts/build-tool-pages.js");
+const localCatalog = require("./local-ai-data.js");
+const hardware = require("./local-hardware-data.js");
+const resetNews = require("./reset-ledger.js").summary("codex");
 const ROOT = __dirname;
 syncPlanNavJs();
 const siteDataPath = path.join(ROOT, "site-data.json");
@@ -287,6 +290,61 @@ if (fs.existsSync(appendLeafPath)) {
   }
 }
 
+// The menus are written back to site-data.json. Replace only our generated rows
+// so edits, moves and removals in the guide survive repeated offline builds.
+const menuLeaves = tree.flatMap(n => n.children || [n]);
+const localSections = {
+  inference: "ext-local-infer", server: "ext-local-infer", agent: "ext-agent-workflow",
+  knowledge: "ext-ai-knowledge", docs: "文档工具-1", voice: "ext-voice-realtime", media: "常用工具-1",
+  video: "AI-视频工具-0", text: "AI-开源模型-0", code: "AI-开源模型-0", image: "常用工具-1",
+  vision: "AI-开源模型-0", search: "ext-rag-vector",
+};
+const presets = {
+  qwen4xl: ["5060ti", "千问4 千问 4 Qwen 4 5060 Ti 16GB llama.cpp"],
+  qwen4iq: ["3060", "千问4 千问 4 Qwen 4 3060 12G GGUF"],
+  qwen4vl: ["5060ti", "千问4 千问 4 Qwen 4 多模态 视觉 图片理解"],
+  gemma4: ["cpu", "Gemma 4 E4B 轻量 多模态"],
+  klein: ["3060", "FLUX.2 klein 3060 12G 本地生图"],
+  klein3: ["5060ti", "FLUX 3 图片编辑"],
+  qimage21: ["3060", "Qwen Image 千问 生图 研究"],
+  qwen4: ["v16", "X99 V100 16GB 128G Strata"],
+  flash: ["v32", "X99 V100 32GB 128G Strata"],
+  h3: ["5060ti", "MiniMaxH3 minmaxh3 海螺 5060 16G 5060ti"],
+  fasth3: ["5060ti", "MiniMaxH3 minmaxh3 海螺 5060 16G 5060ti"],
+  wan22: ["3060", "3060 12G 低显存"], wan21: ["3060", "3060 12G 低显存"],
+  gpt120: ["v32", "128G"], small: ["cpu", "无独显"],
+};
+const modelCards = hardware.models.map(m => {
+  const [gpu, aliases] = presets[m.id] || ["5060ti", ""];
+  const category = m.tasks[0];
+  const runtime = localCatalog.tools.find(t => t.id === m.tool).title;
+  return {
+    id: "model-" + m.id, category, title: m.name, link: m.weights || m.url, added: "2026-12-29",
+    subtitle: [hardware.tasks[category].name, m.spec, runtime].join(" · "),
+    en: "Local " + ({ video: "video generation", text: "writing", code: "coding", image: "image generation",
+      vision: "image understanding", voice: "transcription", search: "embeddings" })[category] + " with " + runtime,
+    keywords: aliases + " 硬件搭配 " + m.tasks.map(k => hardware.tasks[k].name).join(" "),
+    href: "local-hardware.html?gpu=" + gpu + "&model=" + m.id
+  };
+});
+const menuLinks = new Set();
+for (const leaf of menuLeaves) {
+  leaf.tools = leaf.tools.filter(t => !t.key?.startsWith("local-ai-"));
+  for (const t of leaf.tools) menuLinks.add(normalizeHintLink(t.link));
+}
+const localByUrl = new Map();
+for (const t of [...localCatalog.tools, ...modelCards]) {
+  const link = t.link || "https://github.com/" + t.repo;
+  const url = normalizeHintLink(link);
+  if (localByUrl.has(url)) throw new Error("本地部署入口重复 " + url);
+  localByUrl.set(url, t);
+  if (menuLinks.has(url)) continue;
+  const leaf = menuLeaves.find(n => n.id === localSections[t.category]);
+  if (!leaf) throw new Error("缺少本地部署工具分类 " + t.category);
+  leaf.tools.push({ key: "local-ai-" + t.id, title: t.title, subtitle: t.subtitle, link, added: t.added });
+  menuLinks.add(url);
+}
+
 const generatedAt = new Date().toISOString();
 const generatedAtLabel = new Date(generatedAt).toLocaleString("zh-CN", {
   timeZone: "Asia/Shanghai",
@@ -296,8 +354,8 @@ const generatedAtLabel = new Date(generatedAt).toLocaleString("zh-CN", {
   hour: "2-digit",
   minute: "2-digit",
 });
-console.log("menus top", tree.length, "tools", Object.keys(tools).length);
-const toolCount = Object.keys(tools).length;
+const toolCount = menuLinks.size;
+console.log("menus top", tree.length, "unique links", toolCount);
 const toolCountLabel = `${Math.floor(toolCount / 10) * 10}+`;
 
 const manifestPath = path.join(ROOT, "icons", "manifest.json");
@@ -923,6 +981,7 @@ function buildToolI18nInjection() {
   if (descEntries) result += `,\n        _toolDescs: {${descEntries}}`;
   return result;
 }
+for (const t of localByUrl.values()) i18nEn[t.title] = { desc: t.en };
 const toolI18nInjection = buildToolI18nInjection();
 
 /** 国内产品判定：域名白名单 + 厂商关键词；默认国际 */
@@ -1072,7 +1131,15 @@ function renderTools(tools, catName) {
       const addedDate = t.added ? String(t.added) : "";
       const isNew = addedDate && (now - new Date(addedDate).getTime()) < NEW_MS;
       const newBadge = isNew ? `<span class="card-new-badge">🆕</span>` : "";
+      const local = localByUrl.get(normalizeHintLink(t.link));
       const tags = inferCardTags(catName, t);
+      if (local) tags.push("local");
+      const localTerms = local && (local.keywords || [local.aliases, localCatalog.categories[local.category],
+        local.method, ...local.platforms.map(p => localCatalog.platforms[p])].join(" "));
+      const searchExtras = local ? ` data-keywords="本地部署 私有化 自托管 local AI ${esc(localTerms)}"` : "";
+      const localLink = local?.href
+        ? `<a class="card-meta local-guide" href="${esc(local.href)}" data-i18n="localHardware">硬件搭配</a>`
+        : local ? `<a class="card-meta local-guide" href="local-ai.html?tool=${esc(local.id)}" data-i18n="localChecklist">部署清单</a>` : "";
       const tagsAttr = tags.length ? ` data-tags="${esc(tags.join(" "))}"` : "";
       const quotaKey = normalizeHintLink(t.link);
       if (!quotaTitles.has(quotaKey)) quotaTitles.set(quotaKey, t.title);
@@ -1089,7 +1156,7 @@ function renderTools(tools, catName) {
       const ftLink = freeLevel
         ? `<a class="card-meta" href="free-tier.html?q=${esc(encodeURIComponent(quotaTitles.get(quotaKey)))}&amp;exact=1" data-i18n="cardFreeTier">免费额度</a>`
         : "";
-      return `<article class="card${isNew ? " is-new" : ""}" data-link="${esc(t.link)}" data-title="${esc(t.title)}" data-subtitle="${esc(t.subtitle || "")}" data-avatar="${esc(t.avatar || "")}"${addedDate ? ` data-added="${esc(addedDate)}"` : ""}${tagsAttr}${freeAttr}>
+      return `<article class="card${isNew ? " is-new" : ""}" data-link="${esc(t.link)}" data-title="${esc(t.title)}" data-subtitle="${esc(t.subtitle || "")}" data-avatar="${esc(t.avatar || "")}"${addedDate ? ` data-added="${esc(addedDate)}"` : ""}${tagsAttr}${freeAttr}${searchExtras}>
 <button type="button" class="card-star" aria-label="加入常用收藏" title="常用收藏" data-i18n-title="favTitle">☆</button>
 <button type="button" class="card-compare" aria-label="加入对比" title="加入对比" data-i18n-aria="compareAddAria" data-i18n-title="compareAdd">⇄</button>
 <a class="card-main" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">
@@ -1100,7 +1167,7 @@ ${priceBadge || regionBadge ? `<div class="card-badges">${priceBadge}${regionBad
 <p class="card-desc">${esc(t.subtitle || "")}</p>
 </div>
 </a>
-${ftLink}
+${ftLink}${localLink}
 ${detail ? `<a class="card-meta" href="${esc(detail)}" target="_blank" rel="noopener noreferrer">站内详情</a>` : ""}
 </article>`;
     })
@@ -1112,7 +1179,9 @@ function renderSections(nodes) {
   for (const n of nodes) {
     if (n.type === "leaf") {
       const guideLink =
-        n.id === "ext-token-optimize"
+        n.id === "ext-local-infer"
+          ? `<p class="block-guide"><a href="local-ai.html" data-i18n="localSetupTitle">按任务和平台选本地 AI 工具，生成私有化部署清单</a> · <a href="local-hardware.html" data-i18n="localHardware">硬件搭配</a> · <a href="local-studio.html" data-i18n="localStudio">OPC 算力池</a></p>`
+        : n.id === "ext-token-optimize"
           ? `<p class="block-guide"><a href="token-optimization.html">安装配置与最佳实践 →</a> · <a href="token-optimization.html#consumer-schedule">消费端定时（免接 Token）→</a></p>`
           : "";
       parts.push(`<section class="block" id="${esc(n.id)}">
@@ -1149,6 +1218,9 @@ const html = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
   <title>AINav — AI 工具导航 | ${toolCountLabel} AI工具一网打尽</title>
+  <link rel="stylesheet" href="home-focus.css">
+  <script defer src="reset-ledger.js"></script>
+  <script defer src="reset-clock.js"></script>
   <meta name="description" content="AINav 是最全的 AI 工具导航站，收录 ${toolCountLabel} AI 工具，涵盖 ChatGPT、Midjourney、智能体、RAG、MCP、本地推理等分类，支持收藏、搜索、深浅主题切换。">
   <meta name="keywords" content="AI工具导航,AI导航,AI工具大全,ChatGPT,Midjourney,AI工具推荐,人工智能工具,AINav">
   <link rel="canonical" href="https://aiv123.com/">
@@ -1872,6 +1944,7 @@ const html = `<!DOCTYPE html>
       padding: 0 0.85rem 0.65rem;
       color: var(--muted);
     }
+    .card-meta.local-guide { color: var(--accent); font-weight: 600; }
     @media (max-width: 860px) {
       .layout { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       main { padding: .5rem .85rem 2rem; min-width: 0; overflow-wrap: anywhere; }
@@ -2176,6 +2249,25 @@ const html = `<!DOCTYPE html>
       ${navHtml}
     </aside>
     <main>
+      <div id="home-focus">
+        <a href="local-model-plan.html" class="focus-shot">
+          <img src="art/compute.jpg" width="1672" height="941" alt="">
+          <span><b data-i18n="focusLocal">千问 4 本地部署</b><small data-i18n="focusLocalText">选模型、比速度、配显卡</small></span>
+        </a>
+        <a href="studio-lab.html" class="focus-shot">
+          <img src="case-citrus/photos/05.jpg" width="1024" height="1024" alt="">
+          <span><b data-i18n="focusStudio">工作室实战工坊</b><small data-i18n="focusStudioText">商品、短剧、游戏、小程序和 3D</small></span>
+        </a>
+        <a href="resets.html" class="focus-reset">
+          <svg viewBox="0 0 64 64" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="3"><circle cx="32" cy="32" r="29" stroke-dasharray="1.5 4.57"/><path d="M16 18a21 21 0 1 1-4 20M16 9v11h11M32 18v14l10 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>
+            <b>Codex <span data-i18n="resetTracker">重置监控</span> <em id="reset-zone">北京时间</em></b>
+            <small id="reset-last">最近重置　${resetNews.past}</small>
+            <small id="reset-next">下次预告　${resetNews.next?"约 ":""}${resetNews.upcoming}</small>
+            <small id="reset-preview" hidden></small>
+          </span>
+        </a>
+      </div>
       <div class="tag-filters" id="tagFilters" role="group" aria-label="场景筛选" data-i18n-aria="tagFiltersAria">
         <span class="tag-filters-label" data-i18n="tagFiltersLabel">筛选</span>
         <button type="button" class="tag-chip is-active" data-tag="" data-i18n="tagAll">全部</button>
@@ -2187,6 +2279,7 @@ const html = `<!DOCTYPE html>
         <button type="button" class="tag-chip" data-tag="cn" data-i18n="tagCn">国内</button>
         <button type="button" class="tag-chip" data-tag="intl" data-i18n="tagIntl">国际</button>
         <button type="button" class="tag-chip" data-tag="build" data-i18n="tagBuild">Agent/RAG</button>
+        <button type="button" class="tag-chip" data-tag="local" data-i18n="localSetup">本地部署</button>
         <span class="global-search-count" id="searchCount" role="status"></span>
         <button type="button" class="tag-chip" id="clearSearch" data-i18n="clearSearch" hidden>清空搜索与筛选</button>
       </div>
@@ -2662,20 +2755,28 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
     clearTimeout(searchTimer);
     var q = (searchInput && searchInput.value || "").trim().toLowerCase();
     var filtering = Boolean(q || activeTag);
+    document.getElementById("home-focus").hidden = filtering && activeTag !== "local" && !/重置|reset|额度|倒计时|ai ?hot/.test(q);
     clearSearch.hidden = !filtering;
     tagChips.forEach(function (chip) {
       var active = chip.getAttribute("data-tag") === activeTag;
       chip.classList.toggle("is-active", active);
       chip.setAttribute("aria-pressed", String(active));
     });
+    var terms = q.split(/\\s+/);
+    var seenLocal = new Set();
     var visible = 0;
     allCards.forEach(function (c) {
       if (c.closest("#favGrid")) return;
       var title = c.getAttribute("data-title") || "";
-      var matchQ = !q || [title, c.getAttribute("data-subtitle"), englishTitles[title], englishDescs[title]]
-        .some(function (text) { return text && text.toLowerCase().includes(q); });
+      var haystack = q && [title, c.getAttribute("data-subtitle"), c.getAttribute("data-keywords"), englishTitles[title], englishDescs[title]].join(" ").toLowerCase();
+      var matchQ = !q || terms.every(function (word) { return haystack.includes(word); });
       var matchTag = !activeTag || (c.getAttribute("data-tags") || "").split(" ").includes(activeTag);
       var show = matchQ && matchTag;
+      if (show && activeTag === "local") {
+        var link = c.getAttribute("data-link");
+        show = !seenLocal.has(link);
+        seenLocal.add(link);
+      }
       c.classList.toggle("is-search-hidden", !show);
       if (show) visible++;
     });
@@ -2773,6 +2874,29 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
         tagAll: "All",
         tagChat: "Chat",
         tagCoding: "Coding",
+        localSetup: "Local AI setup",
+        localHardware: "Local AI hardware",
+        localStudio: "Local AI studio",
+        studioDesk: "Studio orders",
+        focusLocal: "Run Qwen4 locally",
+        focusLocalText: "Models, speed and GPUs",
+        radioRun: "Radio studio run",
+        studioRoadmap: "Studio roadmap",
+        blenderHardware: "Blender hardware",
+        studioPlaybook: "Studio field guide",
+        trafficLab: "Audience growth",
+        imaginationLab: "Imagination lab",
+        studioProjects: "Freelance projects",
+        studioLab: "Studio projects",
+        agentTeams: "Agent teams",
+        studioLine: "Production QA",
+        harnessLab: "Agent workspaces",
+        focusStudio: "Studio projects",
+        focusStudioText: "Ads, film, games, apps and 3D",
+        resetTracker: "Reset tracker",
+        localHardwareTitle: "Compare GPU and model pairings, benchmarks and cost per usable output",
+        localSetupTitle: "Find local AI tools by task and platform and export a deployment checklist",
+        localChecklist: "Setup checklist",
         tagSearch: "Search",
         tagImage: "Image",
         tagVideo: "Video",
@@ -2900,6 +3024,29 @@ function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('ar
         tagAll: "全部",
         tagChat: "对话",
         tagCoding: "编程",
+        localSetup: "本地部署",
+        localHardware: "硬件搭配",
+        localStudio: "OPC 算力池",
+        studioDesk: "工作室接单台",
+        focusLocal: "千问 4 本地部署",
+        focusLocalText: "选模型、比速度、配显卡",
+        radioRun: "收音机交付实录",
+        studioRoadmap: "工作室投入路线图",
+        blenderHardware: "建模购机指南",
+        studioPlaybook: "工作室 60 问",
+        trafficLab: "流量实战",
+        imaginationLab: "想象力实验室",
+        studioProjects: "接单项目库",
+        studioLab: "实战工坊",
+        agentTeams: "AI 组队选型",
+        studioLine: "生产与验收",
+        harnessLab: "多 Agent 工作台",
+        focusStudio: "工作室实战工坊",
+        focusStudioText: "商品、短剧、游戏、小程序和 3D",
+        resetTracker: "重置监控",
+        localHardwareTitle: "按成品选模型和显卡，比较 X99、V100、5060 Ti 与 MiniMax H3 的搭配",
+        localSetupTitle: "按任务和平台选本地 AI 工具，生成私有化部署清单",
+        localChecklist: "部署清单",
         tagSearch: "搜索",
         tagImage: "图像",
         tagVideo: "视频",
@@ -3196,7 +3343,11 @@ function buildFreeTierDashboard() {
           seenLinks.add(nl);
           const explicitHint = pricingHintMap[nl] || null;
           // Use inferPricingHint for tools without explicit hints, then merge if any
-          const inferred = inferPricingHint(t.link, t.title, cat);
+          const inferred = localByUrl.has(nl) ? {
+            freeLevel: "因站而异",
+            quota: "可在本机运行或自托管。工具和模型的许可需分别确认，硬件、电费及可选云端服务另计。",
+            updated: localCatalog.checked + "（规则推断）",
+          } : inferPricingHint(t.link, t.title, cat);
           const hint = explicitHint ? mergePricingHint(inferred, explicitHint) : inferred;
           const source = explicitHint ? "manual" : "inferred";
           toolEntries.push({ ...t, category: cat, hint, source });
@@ -3492,7 +3643,7 @@ ${t.source === "manual" && h.updated ? `<p class="ft-card-updated">核实时间 
   </header>
   <div class="ft-wrap">
     <h1>🆓 AI工具免费额度一览</h1>
-    <p class="ft-subtitle">查工具的免费额度、刷新周期和新用户福利。</p>
+    <p class="ft-subtitle">查工具的免费额度、刷新周期和新用户福利。　<a href="resets.html">查看重置公告、设置个人倒计时 →</a></p>
     <details class="ft-trust">
       <summary>共 <strong>${totalCount}</strong> 款 · 已核实 <strong>${manualCount}</strong> · 推断 ${inferredCount} · 统计与说明</summary>
       已核实的条目由人工维护，推断结果仅供参考，实际额度以官网为准。

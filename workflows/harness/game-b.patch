@@ -1,0 +1,66 @@
+diff --git a/orchard.js b/orchard.js
+index 337adcc..56bf1b0 100644
+--- a/orchard.js
++++ b/orchard.js
+@@ -72,29 +72,45 @@
+     }
+   }
+   art();
+-  let mode="idle",elapsed=0,basket=195,goal=195,score=0,streak=0,next=0,items=[],particles=[],last=0,best=0;
+-  try{best=Number(localStorage.getItem("ainav-orchard-best"))||0;}catch{}
++  let mode="idle",elapsed=0,basket=195,goal=195,score=0,streak=0,next=0,items=[],particles=[],last=0,target=12;
++  const level=$("level"),levelWrap=$("level-wrap");
++  const bestKeys={12:"ainav-orchard-best",25:"ainav-orchard-best-25"};
++  const records={12:0,25:0};
+   const keys=new Set();
++  function updateHeads(){
++    $("score").textContent=`得分 ${score} / ${target}`;
++    $("time").textContent=Math.ceil(30-elapsed)+" 秒";
++  }
+   function showMenu(heading,text,label){
+     $("heads").hidden=true;$("overlay").hidden=false;
++    if(levelWrap)levelWrap.hidden=mode==="pause";
++    if(level)level.disabled=mode==="pause";
+     $("title").textContent=heading;$("description").textContent=text;$("start").textContent=label;
+   }
+   function begin(){
++    if(mode==="play")return;
+     if(mode!=="pause"){
++      target=level?.value==="25"?25:12;
+       score=streak=elapsed=next=0;basket=goal=195;items=[];particles=[];
+     }
+     $("overlay").hidden=true;$("heads").hidden=false;mode="play";keys.clear();
+-    $("score").textContent="得分 "+score;$("time").textContent=Math.ceil(30-elapsed)+" 秒";
++    updateHeads();
+     last=performance.now();requestAnimationFrame(frame);
+   }
+   function pause(){
+     if(mode!=="play")return;
+-    mode="pause";showMenu("歇口气",`已经拿到 ${score} 分\n还剩 ${Math.ceil(30-elapsed)} 秒`,"继续采摘");
++    mode="pause";showMenu("歇口气",`得分 ${score} / ${target}\n还剩 ${Math.ceil(30-elapsed)} 秒`,"继续采摘");
+   }
+   function finish(){
+-    mode="done";best=Math.max(best,score);
+-    try{localStorage.setItem("ainav-orchard-best",String(best));}catch{}
+-    showMenu(score>=12?"丰收啦！":"再接一篮",`本轮 ${score} 分 · 最高 ${best} 分\n${score>=12?"挑战成功，已获得果园勋章":"还差 "+(12-score)+" 分过关"}`,"再玩一局");
++    mode="done";
++    const key=bestKeys[target],won=score>=target;
++    let best=Math.max(records[target],score);
++    try{
++      best=Math.max(best,Number(localStorage.getItem(key))||0);
++      localStorage.setItem(key,String(best));
++    }catch{}
++    records[target]=best;
++    showMenu(won?"丰收啦！":"再接一篮",`本轮 ${score} / ${target} · 本档最高 ${best} 分\n${won?"挑战成功，已获得果园勋章":"还差 "+(target-score)+" 分过关"}`,"再玩一局");
+   }
+   function spawn(){
+     const radius=15+Math.random()*7;
+@@ -137,7 +153,7 @@
+       }
+     }
+     ctx.restore();particles=particles.filter(p=>p.life>0);
+-    $("score").textContent="得分 "+score;$("time").textContent=Math.ceil(30-elapsed)+" 秒";
++    updateHeads();
+     requestAnimationFrame(frame);
+   }
+   function move(e){

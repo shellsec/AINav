@@ -5,16 +5,16 @@
     "quota": "网页对话免费。API：Flash 谷/峰 $0.15/$0.60、$0.30/$1.20；Pro $0.66/$1.98、$1.32/$3.96（每百万未缓存输入/输出 Token）",
     "dailyCycle": "API 按峰谷时段计费",
     "firstBonus": "—",
-    "note": "现行 ID：deepseek-flash（V4.1-Flash-1017）、deepseek-v4-pro（V4-Pro-0813）",
-    "updated": "2026-11-26"
+    "note": "deepseek-flash 对应 V4.1-Flash-1214，deepseek-v4-pro 对应 V4-Pro-0813",
+    "updated": "2026-12-30"
   },
   "https://www.deepseek.com": {
     "freeLevel": "部分免费",
     "quota": "网页对话免费。API：Flash 谷/峰 $0.15/$0.60、$0.30/$1.20；Pro $0.66/$1.98、$1.32/$3.96（每百万未缓存输入/输出 Token）",
     "dailyCycle": "API 按峰谷时段计费",
     "firstBonus": "—",
-    "note": "现行 ID：deepseek-flash（V4.1-Flash-1017）、deepseek-v4-pro（V4-Pro-0813）",
-    "updated": "2026-11-26"
+    "note": "deepseek-flash 对应 V4.1-Flash-1214，deepseek-v4-pro 对应 V4-Pro-0813",
+    "updated": "2026-12-30"
   },
   "https://chatgpt.com/": {
     "freeLevel": "部分免费",

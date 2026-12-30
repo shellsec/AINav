@@ -1,7 +1,7 @@
 {
   "DeepSeek": {
     "title": "DeepSeek",
-    "desc": "日常首推：推理强、免费好用，长文与写代码"
+    "desc": "Chat and reasoning, with V4.1-Flash-1214 and V4-Pro-0813 on the API"
   },
   "豆包": {
     "title": "Doubao",
@@ -9,7 +9,7 @@
   },
   "Kimi": {
     "title": "Kimi",
-    "desc": "K3 flagship + Code Desktop: 2.8T open weights, 1M context, long-doc / Agent / coding"
+    "desc": "Long documents and tool use. Try Kimi K3.2 Flash via the API"
   },
   "通义千问": {
     "title": "Tongyi Qianwen",
@@ -21,11 +21,11 @@
   },
   "ChatGPT": {
     "title": "ChatGPT",
-    "desc": "Free includes GPT-5.6 Luna; GPT-6.2 is rolling out to eligible paid Chat users"
+    "desc": "Chat, data analysis and coding. GPT-6.3 Astra is available via the API"
   },
   "Claude": {
     "title": "Claude",
-    "desc": "Haiku, Sonnet and Opus 5.5; paid plans include Claude Code"
+    "desc": "Compare Sonnet 5.6 and Opus 5.6 for documents and code"
   },
   "Gemini": {
     "title": "Gemini",
@@ -81,7 +81,7 @@
   },
   "智谱清言": {
     "title": "ChatGLM",
-    "desc": "Zhipu AI generative assistant based on ChatGLM 2"
+    "desc": "Zhipu assistant. Developers can explore GLM-5.4 for coding and tools"
   },
   "小悟空": {
     "title": "Xiao Wukong",

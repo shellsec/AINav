@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNE / 01 · 图文合作模拟稿</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:#143932;background:#e2e5dc}
+article{height:1440px;width:1080px;position:relative;margin:0 auto 48px;background:#fff8e9}
+.ribbon,footer{position:absolute;left:59px;right:59px;display:flex;align-items:center;justify-content:space-between}
+.ribbon{top:38px;height:59px;border-bottom:3px solid;padding:0 0 12px;font-size:26px;font-weight:550;letter-spacing:1px}
+.ribbon b{display:flex;align-items:center;gap:15px;font:900 42px/1 Arial;letter-spacing:-2px}
+.ribbon svg {width:58px;height:42px;color:#f25a26}
+.ribbon i{font:italic 36px Georgia;letter-spacing:0}
+.ribbon small{margin-left:auto;margin-right:32px;font-size:25px;letter-spacing:3px}
+h1{position:absolute;left:54px;top:135px;letter-spacing:-3px;font-size:106px;line-height:1.23;font-weight:840}
+.deck{position:absolute;left:62px;top:282px;font-size:34px;font-weight:450;letter-spacing:1px}
+.tuner{width:180px;position:absolute;top:177px;right:59px;display:flex;align-items:end;justify-content:space-between;height:60px;border-bottom:3px solid}
+.tuner i{background:currentColor;width:3px;height:28px;margin-bottom:7px}
+.tuner i:nth-child(5n+1){height:45px}
+.tuner i.live{background:#f45825;height:76px;width:7px;border-radius:3px;margin-bottom:-10px}
+.photo{position:absolute;left:0;top:376px;width:1080px;display:block}
+.meta{position:absolute;left:60px;right:60px;top:1256px;display:flex;align-items:center;font-size:31px;justify-content:space-between;letter-spacing:.4px}
+.meta b{font-size:37px;font-weight:750}
+footer{bottom:34px;height:69px;border-top:2px solid;padding-top:13px;font-size:25px;letter-spacing:1px;font-weight:500}
+footer em{font:italic 31px Georgia;letter-spacing:0}
+.details{background:#143932;color:#fff8e9}
+.details .tuner i.live,.details .ribbon svg{color:#ff9266}
+.zoom{display:grid;position:absolute;top:376px;left:0;right:0;grid-template-columns:668px 412px;grid-template-rows:524px 412px}
+.zoom img{width:100%;height:100%;object-fit:cover;object-position:top}
+.words{padding:56px 48px;display:flex;justify-content:center;gap:23px;flex-direction:column;font-size:34px;line-height:1.55}
+.words b{font:italic bold 55px Georgia;color:#ffa37e}
+.words:first-of-type{padding-bottom:100px}
+.words:last-of-type{background:#ffd0ac;color:#143932;padding-left:59px}
+.words:last-of-type b{color:#a43517}
+.words p{word-break:keep-all}
+.back .photo{top:363px}
+.back .meta{display:block;top:1195px;line-height:1.6}
+.back .meta b{display:block;font-size:35px}
+</style></head><body>
+<template id="head"><header class="ribbon">
+  <b><svg viewBox="0 0 58 42" aria-hidden="true"><path d="M4 16v12 M16 9v25 M28 4v34 M40 9v25 M52 16v12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>DUNE / 01</b>
+  <small>桌面收音机</small><i></i>
+</header><div class="tuner"></div>
+<footer><span>合作模拟稿　·　外观概念渲染　·　AI 辅助创作</span><em></em></footer>
+</template>
+<article data-title="Front">
+  <h1>给桌面留一抹橘</h1>
+  <p class="deck">正面只露一圈窄边，换个角度才看得全。</p>
+  <img class="photo" src="plates/cover.jpg" alt="右前方的橘色外壳和象牙白面板">
+  <div class="meta"><b>模型外廓</b><span>宽 18 cm　×　深 9 cm　×　高 10 cm</span></div>
+</article>
+<article data-title="Details" class="details">
+  <h1>两道橘色短线</h1>
+  <p class="deck">一根悬在刻度窗里，一根斜靠在旋钮上。</p>
+  <div class="zoom">
+    <img src="plates/dial.jpg" alt="旋钮与刻度窗特写">
+    <div class="words"><b>01</b><p>指针停在 96 和<br>100 之间，下面的<br>短线歪了一点。</p></div>
+    <div class="words"><b>02</b><p>机身左侧的圆形网罩，<br>一共开了 517 个小孔。</p></div>
+    <img src="plates/grille.jpg" alt="网罩的圆孔阵列">
+  </div>
+</article>
+<article data-title="Back" class="back">
+  <h1>橘色藏在背后</h1>
+  <p class="deck">翻个面，四颗螺钉像图钉一样钉在四角。</p>
+  <img class="photo" src="plates/back.jpg" alt="背面开槽、铭牌和接口外观">
+  <div class="meta"><b>11 道窄槽下方，藏着一块同色系铭牌。</b>左边的 USB-C 仅为接口造型，未做功能测试。</div>
+</article>
+<script>
+for (const [index, paper] of Array.from(document.querySelectorAll('article')).entries()){
+  paper.append(document.querySelector('#head').content.cloneNode(true));
+  paper.querySelector('.ribbon i').textContent='0'+(index+1)+' / 03';
+  paper.querySelector('footer em').textContent=paper.dataset.title;
+  const tuning=paper.querySelector('.tuner');
+  for(let i=0;i<=20;i++){
+    const bar=document.createElement('i');
+    if(i=== [4,11,18][index])bar.className='live';
+    tuning.append(bar);
+  }
+}
+</script></body></html>

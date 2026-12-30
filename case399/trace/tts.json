@@ -1,0 +1,70 @@
+{
+  "start": "2026-12-30T02:37:26.715Z",
+  "engine": "Windows System.Speech / SAPI",
+  "rate": -2,
+  "voice": "Microsoft Huihui Desktop",
+  "device": "CPU",
+  "source": "https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis.speechsynthesizer.setoutputtowavefile",
+  "usage": "本机安装的微软简体中文音色，限本案例演练。对外商用前另核相应授权。",
+  "processS": 2.7763,
+  "sapi": {
+    "engine": "4.0.0.0",
+    "end": "2026-12-30T02:37:29.2863249Z",
+    "os": "10.0.26100.0",
+    "parts": [
+      {
+        "start": "2026-12-30T02:37:29.0400599Z",
+        "end": "2026-12-30T02:37:29.1696054Z",
+        "index": 0
+      },
+      {
+        "start": "2026-12-30T02:37:29.1814312Z",
+        "end": "2026-12-30T02:37:29.2085534Z",
+        "index": 1
+      },
+      {
+        "start": "2026-12-30T02:37:29.2085534Z",
+        "end": "2026-12-30T02:37:29.2710499Z",
+        "index": 2
+      }
+    ],
+    "start": "2026-12-30T02:37:28.7428780Z"
+  },
+  "synthesisS": 0.543446,
+  "segments": [
+    {
+      "text": "清晨的第一束光，落进一抹蓝。",
+      "start": 0.45,
+      "end": 4.286,
+      "rawS": 4.821,
+      "startSample": 21600,
+      "endSample": 205727
+    },
+    {
+      "text": "圆圆的杯耳，映着咖啡的暖。",
+      "start": 5.25,
+      "end": 8.678,
+      "rawS": 4.4801,
+      "startSample": 252000,
+      "endSample": 416544
+    },
+    {
+      "text": "晨蓝陶杯，陪你慢慢醒来。",
+      "start": 10.3,
+      "end": 13.8886,
+      "rawS": 4.5835,
+      "startSample": 494400,
+      "endSample": 666654
+    }
+  ],
+  "output": "voice-local.wav",
+  "sampleRateHz": 48000,
+  "channels": 1,
+  "seconds": 15,
+  "sampleCount": 720000,
+  "bytes": 1440044,
+  "peakDbFS": -1.94,
+  "mixS": 0.0493,
+  "end": "2026-12-30T02:37:29.541Z",
+  "elapsedS": 2.8263
+}

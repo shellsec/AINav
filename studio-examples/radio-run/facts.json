@@ -1,0 +1,16 @@
+{
+  "name": "DUNE / 01 桌面收音机",
+  "dimensionsMm": {
+    "width": 180.0,
+    "depth": 90.0,
+    "height": 100.0
+  },
+  "grilleHoles": 517,
+  "brief": "仅供外观展示。象牙白面板、橘色外壳、带橘色标线的旋钮，背面四颗螺钉。USB-C 仅为接口造型。没有实物性能测试。",
+  "views": [
+    "cover",
+    "dial",
+    "grille",
+    "back"
+  ]
+}

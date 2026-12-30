@@ -1,0 +1,21 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Hero,Noto Serif SC,102,&H00472A0B,&H00472A0B,&H00000000,&H00000000,-1,0,0,0,100,100,12,0,1,0,0,5,0,0,0,1
+Style: Stamp,Arial,27,&H00472A0B,&H00472A0B,&H00000000,&H00000000,-1,0,0,0,100,100,7,0,1,0,0,5,0,0,0,1
+Style: Sub,Microsoft YaHei,52,&H00F5FCFF,&H00FFFFFF,&H930C0B0A,&H77070605,0,0,0,0,100,100,2,0,1,1.4,1.8,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.25,0:00:04.72,Stamp,,0,0,0,,{\pos(540,207)\fad(450,400)}MORNING BLUE
+Dialogue: 1,0:00:00.32,0:00:04.72,Hero,,0,0,0,,{\move(540,349,540,305,0,2600)\fad(650,400)}一抹晨蓝
+Dialogue: 1,0:00:10.14,0:00:14.96,Hero,,0,0,0,,{\move(540,295,540,254,0,2500)\fad(550,350)}晨蓝陶杯
+Dialogue: 1,0:00:10.86,0:00:14.96,Stamp,,0,0,0,,{\pos(540,372)\fad(550,350)}MORNING BLUE
+Dialogue: 1,0:00:00.32,0:00:03.72,Sub,,0,0,0,,{\pos(540,1560)\blur0.5\fad(160,220)}清晨的第一束光　落进一抹蓝
+Dialogue: 1,0:00:05.12,0:00:08.12,Sub,,0,0,0,,{\pos(540,1560)\blur0.5\fad(160,220)}圆圆的杯耳　映着咖啡的暖
+Dialogue: 1,0:00:10.17,0:00:13.20,Sub,,0,0,0,,{\pos(540,1560)\blur0.5\fad(160,220)}晨蓝陶杯　陪你慢慢醒来

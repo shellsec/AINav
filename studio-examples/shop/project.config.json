@@ -1,0 +1,7 @@
+{
+  "appid": "touristappid",
+  "projectname": "lane-fruit",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {"es6": true, "postcss": true, "minified": true}
+ }

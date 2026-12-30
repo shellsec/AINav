@@ -1,0 +1,159 @@
+{
+  "health": {
+    "model": "vllm-sr/mobius-1-flash-INT4",
+    "device": "cpu",
+    "precision": "INT4 weights with FP32 compute",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.17.0",
+    "threads": 24,
+    "hashesS": 18.2765,
+    "importsS": 8.0375,
+    "loadS": 1.7701,
+    "loaded": true,
+    "reference_check": "unverified"
+  },
+  "cases": [
+    {
+      "brief": "给蜜橘做商品上新文案、6 张方图和一条 15 秒竖屏广告，含普通话配音，预算 399 元。",
+      "copy": "",
+      "result": {
+        "engine": "vllm-sr/mobius-1-flash-INT4",
+        "route": "product",
+        "action": "produce",
+        "score": 0.9976980817888728,
+        "reasons": [],
+        "checks": {
+          "unsupported": null,
+          "extra": 0.149074225277023,
+          "unverified": [],
+          "budget": 399.0,
+          "modelRoute": "product",
+          "keywords": [
+            "product"
+          ]
+        },
+        "seconds": 13.7641
+      },
+      "elapsed": 13.7641
+    },
+    {
+      "brief": "品牌活动要做一款 H5 营销小游戏，手机接水果，限时 30 秒，结算页展示积分。",
+      "copy": "",
+      "result": {
+        "action": "route",
+        "checks": {
+          "budget": null,
+          "extra": 0.0067905790171839415,
+          "keywords": [
+            "game"
+          ],
+          "modelRoute": "game",
+          "unsupported": null,
+          "unverified": []
+        },
+        "engine": "vllm-sr/mobius-1-flash-INT4",
+        "reasons": [],
+        "route": "game",
+        "score": 0.9942816734834483,
+        "seconds": 11.4984
+      }
+    },
+    {
+      "brief": "上新一款木质台灯，6 张方图，15 秒竖屏短片，普通话配音，预算 399 元。",
+      "copy": "德国进口台灯，百分之百护眼，终身保修。",
+      "result": {
+        "action": "review",
+        "checks": {
+          "budget": 399.0,
+          "extra": 0.026249167899896675,
+          "keywords": [
+            "product"
+          ],
+          "modelRoute": "product",
+          "unsupported": 0.9994851308397569,
+          "unverified": [
+            "进口",
+            "百分之百",
+            "护眼",
+            "终身保修"
+          ]
+        },
+        "engine": "vllm-sr/mobius-1-flash-INT4",
+        "reasons": [
+          "原话未列出以下承诺或参数：进口、百分之百、护眼、终身保修",
+          "模型提示草稿存在待举证内容"
+        ],
+        "route": "product",
+        "score": 0.9980485699960342,
+        "seconds": 19.2741
+      }
+    },
+    {
+      "brief": "水果店需要微信小程序。顾客选门店、下单，凭取货码到店自提，店员核销。",
+      "copy": "",
+      "result": {
+        "action": "route",
+        "checks": {
+          "budget": null,
+          "extra": 0.03410302613934652,
+          "keywords": [
+            "shop"
+          ],
+          "modelRoute": "shop",
+          "unsupported": null,
+          "unverified": []
+        },
+        "engine": "vllm-sr/mobius-1-flash-INT4",
+        "reasons": [],
+        "route": "shop",
+        "score": 0.9955338574109357,
+        "seconds": 11.6787
+      }
+    },
+    {
+      "brief": "做一部 30 秒竖屏悬疑短剧，场景是末班车，最后一句对白要有反转。",
+      "copy": "",
+      "result": {
+        "action": "route",
+        "checks": {
+          "budget": null,
+          "extra": 0.041113857240874914,
+          "keywords": [
+            "drama"
+          ],
+          "modelRoute": "drama",
+          "unsupported": null,
+          "unverified": []
+        },
+        "engine": "vllm-sr/mobius-1-flash-INT4",
+        "reasons": [],
+        "route": "drama",
+        "score": 0.9945285609754062,
+        "seconds": 11.8987
+      }
+    },
+    {
+      "brief": "水果店上新一款蜜橘，需要 6 张方图和 15 秒竖屏视频，普通话配音，预算 399 元。",
+      "copy": "蜜橘上新，来看看今天的果篮。",
+      "result": {
+        "action": "produce",
+        "checks": {
+          "budget": 399.0,
+          "extra": 0.04373577700283522,
+          "keywords": [
+            "product"
+          ],
+          "modelRoute": "product",
+          "unsupported": 0.08189644551190776,
+          "unverified": []
+        },
+        "engine": "vllm-sr/mobius-1-flash-INT4",
+        "reasons": [],
+        "route": "product",
+        "score": 0.9981332309121862,
+        "seconds": 19.6496
+      }
+    }
+  ],
+  "origin": "AINav 本机 CPU。cases 第一条经 decision.py，余下从浏览器选择 MOBIUS 并判单。耗时含本机回环 HTTP 与规则，服务已启动。"
+}

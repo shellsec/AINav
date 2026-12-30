@@ -5,20 +5,20 @@
 (function () {
   var META = {
     "model-plan.html": {
-      zh: { h1: "🧠 AI 模型选型横评", sub: "2026-09 旗舰：Opus 5.5、GPT-6 Sol/Luna、Grok 4.7、Kimi K3、MiMo-V2.6。决策模型另见专题页。" },
-      en: { h1: "🧠 AI Model Selection Guide", sub: "Sept 2026: Opus 5.5, GPT-6 Sol/Luna, Grok 4.7, Kimi K3, MiMo-V2.6. Decision models have their own page." },
+      zh: { h1: "AI 模型选型横评", sub: "本机试跑千问 4，云端对照 Qwen4-Max、MiniMax M4 和 GLM-5.4。旧榜单按原测试日期保留。" },
+      en: { h1: "AI Model Selection Guide", sub: "Compare local Qwen4 with Qwen4-Max, MiniMax M4 and GLM-5.4 in the cloud. Earlier rankings retain their original dates." },
     },
     "local-model-plan.html": {
-      zh: { h1: "本地模型横评", sub: "按显存选能跑的开源权重：排行榜 × GGUF 量化 × 国内 GPU 街货价。云端旗舰请看模型选型；本地 Agent 配模看 Agent 横评。" },
-      en: { h1: "Local Model Guide", sub: "Pick open weights by VRAM: leaderboards, GGUF quants, and GPU street prices. Cloud flagships live on the model page." },
+      zh: { h1: "本地模型横评", sub: "按任务与内存选 Qwen4 和新一代开放权重模型，核对量化文件、实测速率和整机预算。" },
+      en: { h1: "Local Model Guide", sub: "Choose Qwen4 and other recent open weights by task and memory, then check quantized files, measured speeds and build costs." },
     },
     "edge-model-plan.html": {
       zh: { h1: "端侧模型", sub: "手机 / 边缘设备上跑 LLM：OlliteRT、Gemma 4 E2B、MiniCPM5 等；电脑本地请看本地模型页。" },
       en: { h1: "On-device Models", sub: "Phone / edge LLMs: OlliteRT, Gemma 4 E2B, MiniCPM5. Desktop GGUF lives on the Local Models page." },
     },
     "decision-model-plan.html": {
-      zh: { h1: "决策模型", sub: "System One / 结构化决策：闭源云 API（Jev）与开源权重（Laya 等），不是聊天机器人。" },
-      en: { h1: "Decision Models", sub: "System One — hosted Jev and open-weight Laya for software gates, not chatbots." },
+      zh: { h1: "决策模型", sub: "MOBIUS-1 Flash、Jev 与 Laya，试跑业务分类和文案核验。" },
+      en: { h1: "Decision Models", sub: "Test order routing and copy review with MOBIUS-1 Flash, and compare Jev and Laya." },
     },
     "low-filter-api-plan.html": {
       zh: { h1: "低过滤云 API", sub: "Abliterated 推理 API + Strix 审计模型档位：Flash 快扫 ≠ 深扫最强。" },

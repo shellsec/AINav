@@ -1,0 +1,36 @@
+#home-focus { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) minmax(18rem,1.27fr); gap: .8rem; margin: .1rem 0 1.15rem; }
+#home-focus[hidden] { display: none; }
+#home-focus a { border-radius: .78rem; min-height: 7.25rem; display: flex; align-items: center; gap: .85rem; padding: 1.25rem; text-decoration: none; color: white; position: relative; overflow: hidden; isolation: isolate; background: #092737; text-align: left; }
+#home-focus .focus-reset { background: light-dark(#dcf2ee,#103a41); color: light-dark(#115653,#b6f2e8); }
+#home-focus b { display: block; font-size: clamp(1rem,1.3vw,1.3rem); line-height: 1.35; font-weight: 700; }
+#home-focus small { display: block; margin-top: .38rem; font-size: .79rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+#home-focus .focus-shot img { position: absolute; width: 72%; height: 100%; right: 0; top: 0; z-index: -1; object-fit: cover; mask-image: linear-gradient(90deg,transparent,#000 72%); }
+#home-focus .focus-shot span { text-shadow: 0 1px 6px #071925; }
+#home-focus .focus-shot small { color: #d1f0f3; }
+#home-focus svg { flex: none; width: clamp(2.1rem,4vw,3.6rem); height: auto; color: light-dark(#087b70,#77ddcc); }
+#home-focus a:hover b { text-decoration: underline; text-underline-offset: .2rem; }
+@media(max-width:1020px) {
+  #home-focus { gap: .5rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #home-focus a { padding: .8rem; min-height: 6.65rem; gap: .45rem; }
+  #home-focus small { font-size: .73rem; }
+}
+@media(max-width:680px) {
+  #home-focus { grid-template-columns: 1fr 1fr; margin: .15rem 0 .85rem; }
+  #home-focus a { padding: .72rem; min-height: 5.9rem; }
+  #home-focus b { font-size: .93rem; }
+  #home-focus .focus-reset { grid-column: 1 / -1; min-height: 3rem; padding-block: .45rem; }
+  #home-focus .focus-reset small { margin: .22rem 0 0; }
+  #home-focus svg { width: 1.8rem; }
+  #home-focus .focus-shot img { width: 100%; mask-image: linear-gradient(0deg,transparent,rgba(0,0,0,.58) 65%,#000); }
+  #home-focus .focus-shot { align-items: end; }
+}
+#home-focus .focus-reset { gap: .7rem; padding: .9rem 1rem; }
+#home-focus .focus-reset svg { width: clamp(1.8rem,3vw,3rem); }
+#home-focus .focus-reset em { font-size: .68rem; font-weight: 500; font-style: normal; }
+#home-focus #reset-next { color: light-dark(#844407,#ffd59f); }
+#home-focus #reset-preview[hidden] { display:none; }
+@media(min-width:681px) and (max-width:1160px) {
+  #home-focus .focus-reset svg { display:none; }
+  #home-focus .focus-reset { padding: .75rem; }
+  #home-focus { grid-template-columns: repeat(2,minmax(0,1fr)) minmax(0,1.34fr); }
+}

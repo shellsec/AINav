@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'unsafe-inline'">
+<title>柑屿果饮社 · 改价演练图文排版</title>
+<script defer src="../imagination/compare.js"></script>
+<script defer src="layout.js"></script>
+<style>
+:root{--paper:#fffdf4;--ink:#103b30;--yellow:#ffde54;--lime:#c9ef69;--orange:#fe6739;--red:#b13816}
+*{box-sizing:border-box}
+body{background:#e2e9e4;margin:0;display:grid;gap:14px;color:var(--ink);font:500 17px/1.45 "Noto Sans SC","Microsoft YaHei",sans-serif}
+article{position:relative;width:540px;height:720px;padding:24px 28px 22px;background:var(--yellow);overflow:hidden}
+p,h1,h2{margin:0}strong,b{font-weight:850}
+header,footer,.sum,.rec-head,.price-line,.metric,.second-line,.step{display:flex;align-items:center}
+header{gap:8px;font-weight:820;font-size:16px;line-height:26px}
+.topword{margin-left:auto;font-weight:700;font-size:14px}
+.orange{display:block;height:26px;width:26px;background:repeating-conic-gradient(from 15deg,var(--paper) 0deg 6deg,#ff872c 6deg 45deg);border:2px solid var(--orange);box-shadow:inset 0 0 0 2px var(--paper);border-radius:50%;position:relative}
+.orange:after{content:'';position:absolute;inset:41%;background:var(--paper);border-radius:50%}
+footer{justify-content:space-between;position:absolute;bottom:20px;left:28px;right:28px;line-height:23px;font-size:14px;font-weight:650}
+footer b{font:700 14px/1 Arial;letter-spacing:1.2px}
+h1{font-size:46px;line-height:1.15;font-weight:920;letter-spacing:-1.7px}
+h1 .num{font:900 1.1em/1 "Arial Black",Arial,sans-serif;letter-spacing:-2px}
+#one h1{margin:19px 0 0;font-size:42px;line-height:1.27;letter-spacing:-1px}
+#one h1 .num{font-size:48px}
+#one h1 mark{color:var(--paper);background:var(--ink);display:inline-block;padding:0 5px 4px;line-height:1.07;transform:rotate(-2deg)}
+#one .directions{margin:10px 0 14px;font-size:17px;font-weight:650;letter-spacing:.25px}
+#receipts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.receipt{padding:0 15px 10px;border-radius:6px 6px 0 0;background:var(--paper);position:relative;box-shadow:1px 5px 0 #e2ad27}
+.receipt:after,.stub:after{content:"";position:absolute;top:calc(100% - 1px);left:0;width:100%;height:8px;background:linear-gradient(135deg,var(--paper) 50%,transparent 51%) 0 0/13px 13px,linear-gradient(-135deg,var(--paper) 50%,transparent 51%) 0 0/13px 13px}
+.rec-head{height:48px;gap:9px;line-height:1;border-bottom:1.8px dashed #87a493;font-weight:860;font-size:19px}
+.badge{width:24px;height:24px;background:var(--ink);border-radius:50%;color:var(--paper);display:grid;place-items:center;font:900 15px/1 Arial}
+.receipt+ .receipt .badge{background:#f36328;color:#fff}
+.row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;height:36px;font-size:19px;font-weight:640;white-space:nowrap}
+.row +.row{border-top:1px dotted #c9cec3}
+.sku{font:700 12px/1 Arial,sans-serif;color:#516859}
+.money{font:bold 21px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.money i{font-size:14px;font-style:normal;vertical-align:1px;padding-right:2px}
+.sum{margin-top:3px;border-top:1.8px dashed #87a493;padding-top:10px;font-weight:800;justify-content:space-between}
+.sum .money{font-size:26px;letter-spacing:-.7px}
+.sum .money i{font-size:19px}
+#two{background:var(--ink);color:var(--paper)}
+#two h1{margin-top:23px;font-size:40px}
+#two .explain{margin:9px 0 20px;color:var(--lime);font-size:19px;font-weight:650}
+.stub{padding:4px 20px 12px;background:var(--paper);color:var(--ink);position:relative;border-radius:8px 8px 0 0}
+.item{position:relative;padding:16px 2px 15px 0}
+.item +.item{border-top:2px dashed #99ac9b}
+.item .name{font-weight:890;font-size:25px;line-height:1.2;letter-spacing:.3px}
+.item .name .sku{font-size:15px;letter-spacing:0;margin-left:9px}
+.amount{min-width:101px;display:block}
+.amount b{display:block;font-size:15px;font-weight:630;color:#446657}
+.amount .money{display:inline-block;font:900 40px/1.12 Arial,sans-serif;letter-spacing:-1.2px}
+.amount .money i{font-size:25px}
+.wrong .money{color:var(--red)}
+.price-line{margin-top:11px;gap:20px}
+.arrow{font:400 30px/1 "Segoe UI Symbol";margin-top:17px}
+.pill{margin-left:auto;padding:4px 11px 6px;border-radius:5px;font-weight:880;font-size:22px;line-height:1.15;background:#ffd6c7;color:var(--red);transform:rotate(-3deg)}
+.less{background:#def39d;color:var(--ink);transform:rotate(3deg)}
+.second-line{display:block;margin-top:33px}
+.second-line h2{font-size:23px;font-weight:820;letter-spacing:-.3px}
+.second-line p{font-weight:500;font-size:17px;margin:7px 0 4px}
+.metric{margin-top:7px;justify-content:space-between;color:var(--yellow);font-size:24px;font-weight:800}
+.metric b{font:800 29px/1 Arial,sans-serif}
+.calc{font-weight:550;margin-top:5px;color:#d0ddd4;font-size:14px}
+#three{background:#f8f3dc}
+#three h1{margin-top:17px;line-height:1.23;font-size:39px}
+#three .steps{margin-top:16px;border-top:2px solid var(--ink)}
+.step{gap:15px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #bcc5ad}
+.step b{flex:0 0 39px;height:39px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 22px/1 Arial;display:grid;place-items:center;margin-top:3px}
+.step h2{font-size:23px;line-height:1.18;letter-spacing:-.3px;font-weight:870}
+.step p{font-size:17px;line-height:1.45;font-weight:550;margin-top:7px}
+.confirm{margin-top:18px;background:var(--ink);color:var(--paper);padding:13px 17px 14px;border-radius:9px}
+.confirm .headline{color:var(--lime);font-size:20px;font-weight:820}
+.confirm p{font-size:16px;margin-top:5px}
+#three .final{font-weight:820;font-size:19px;margin-top:14px}
+#one .directions{margin-bottom:19px}
+.row{height:39px}
+.sum{padding-top:12px}
+#two h1{font-size:43px}
+.item{padding:18px 2px 18px 0}
+.step{padding:13px 0}
+#three .final{margin-top:11px}
+</style></head>
+<body>
+<article id="one">
+  <header><span class="orange"></span>柑屿果饮社<span class="topword">店长查错题　/　模拟演练</span></header>
+  <h1>两张菜单都合计 <span class="num">¥151</span><br>能找出 <mark>2 处</mark> 错价吗？</h1>
+  <p class="directions">同一天、同规格、无促销。以左边的定价为准。</p>
+  <div id="receipts"></div>
+  <footer><span>先试着圈出两杯，再翻页看答案。</span><b>01 / 03</b></footer>
+</article>
+<article id="two">
+  <header><span class="orange"></span>柑屿果饮社<span class="topword">答案揭晓　/　模拟演练</span></header>
+  <h1>这两杯的价格写反了</h1>
+  <p class="explain">一杯高了 2 元，一杯低了 2 元，刚好抵消。</p>
+  <div id="corrections" class="stub"></div>
+  <div class="second-line">
+    <h2>两杯销量不同，差额还会抵消吗？</h2>
+    <p>假设按手机标价卖出 3 杯金橘浪花、1 杯山野青提</p>
+    <div class="metric"><b>3 × 2 − 1 × 2 = 4</b><strong>这单多收 4 元</strong></div>
+    <div class="calc">定价合计 66 元，按错价收 70 元。仅为算例。</div>
+  </div>
+  <footer><span>翻页看改价前怎么查。</span><b>02 / 03</b></footer>
+</article>
+<article id="three">
+  <header><span class="orange"></span>柑屿果饮社<span class="topword">改价复核单　/　模拟演练</span></header>
+  <h1>下次换菜单，<br>发布前先过这 3 关。</h1>
+  <div class="steps">
+    <div class="step"><b>1</b><div><h2>先确认哪份价格有效</h2><p>找店长确认的价表。核对门店、规格、渠道和生效时段，促销价单独确认。</p></div></div>
+    <div class="step"><b>2</b><div><h2>编号配对，再看单价</h2><p>即使菜单换了顺序，也按商品编号找同一杯。缺行、重号或名称不符，先停下问清楚。</p></div></div>
+    <div class="step"><b>3</b><div><h2>改完以后，把整表再查一遍</h2><p>按确认价修正，再从手机点单页逐项回看。留存版本、时间和复核人，撤下旧价图。</p></div></div>
+  </div>
+  <div class="confirm"><div class="headline">本次模拟复核　8 款一致，0 处错价</div><p>金橘浪花恢复为 ¥16，山野青提恢复为 ¥18。</p></div>
+  <div class="final">你店里最容易漏改的是哪张菜单？</div>
+  <footer><span>虚构门店练习，未使用真实交易数据。</span><b>03 / 03</b></footer>
+</article>
+</body></html>

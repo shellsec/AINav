@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工作室实战工坊 · 12 个接单案例、互动样品和组合报价 — AINav</title>
+<meta name="description" content="输入一句商品需求，上传一张实拍图，通过 n8n 在本机制作商品图、竖片与配音。体验短剧、H5 游戏、自提小程序、建模、图文商单、门店菜单、招商资料、电商对账、售后问答、互动培训和网站验收。">
+<link rel="canonical" href="https://aiv123.com/studio-lab.html">
+<link rel="stylesheet" href="studio-lab.css">
+<script defer src="case-citrus/mobius-run.js"></script>
+<script defer src="studio-transfer.js"></script>
+<script defer src="studio-lab.js"></script>
+<script>window.PROJECTS=[];</script>
+<script defer src="projects-creator.js"></script><script defer src="projects-ops.js"></script><script defer src="projects-studio.js"></script>
+<script defer src="studio-workshops.js"></script>
+<script defer src="studio-cases.js"></script>
+<script defer src="studio-examples/radio-run/report.js"></script>
+<script defer src="radio-ledger.js"></script>
+<script defer src="radio-strip.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="index.html">AINav</a><b>实战工坊</b>
+<nav><a href="studio-projects.html">接单项目库</a><a href="#business">找单与利润</a><a href="studio-line.html">生产与验收</a><a href="agent-teams.html">AI 组队</a><a href="studio-roadmap.html">投入路线图</a></nav>
+<a id="connection" href="#setup">检查本机</a><a id="case-mode" href="#case-guide" hidden>查看制作流程 ↓</a></div></header>
+<main class="wrap">
+  <div class="tabs workshop-list" aria-label="12 个实战案例">
+    <a id="product" href="#product" data-tab="product"><svg viewBox="0 0 24 24"><path d="M3 6.5 12 2l9 4.5v11L12 22l-9-4.5zM3 6.5l9 5 9-5M12 11.5V22M8 4l9 5v5"/></svg>商品上新</a>
+    <a id="drama" href="#drama" data-tab="drama"><svg viewBox="0 0 24 24"><path d="m3 7 17-5 1 4-17 5zM4 11h17v10H4zM8 6l4 2m2-4 4 2m-8 8 5 2-5 2z"/></svg>微短剧</a>
+    <a id="game" href="#game" data-tab="game"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 5l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-5 5-5ZM6 11.5h5M8.5 9v5m7-2h.5m2-2h.5"/></svg>H5 游戏</a>
+    <a id="shop" href="#shop" data-tab="shop"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 19h4M9 6h6v7H9z"/></svg>微信小程序</a>
+    <a id="blender" href="#blender" data-tab="blender"><svg viewBox="0 0 24 24"><path d="M4 6.5 12 2l8 4.5v11L12 22l-8-4.5zM4 6.5l8 4.5 8-4.5M12 11v11M4 17.5l8-4.5 8 4.5M12 2v11"/></svg><span><span class="long-label">Blender </span>建模</span></a>
+    <a id="media-radio" href="#media-radio" data-tab="media-radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM4 15l5-5 4 4 2-2 5 5M8 18h7M16 7h.5"/></svg>图文商单</a>
+    <a id="menu" href="#menu" data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h4m3 0h1m-8 4h4m3 0h1m-8 4h4m3 0h1"/></svg>门店菜单</a>
+    <a id="media-kit" href="#media-kit" data-tab="media-kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M7 16v-3m5 3v-6m5 6v-4"/></svg>品牌招商</a>
+    <a id="ops-reconcile" href="#ops-reconcile" data-tab="ops-reconcile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h13v17H3zM6 7h7M6 11h5m-5 4h2m4 1 3 3 6-8"/></svg>电商对账</a>
+    <a id="ops-knowledge" href="#ops-knowledge" data-tab="ops-knowledge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-5 4v-4H3zM10 9a2 2 0 1 1 3 1.72L12 12m0 2h.1"/></svg>售后问答</a>
+    <a id="course" href="#course" data-tab="course"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM10 8v5l5-2.5zM8 21l4-4 4 4"/></svg>互动培训</a>
+    <a id="qa" href="#qa" data-tab="qa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 14H3V4h18v5M7 18h4m-2 0v-4M15 10h6v11h-6zM18 18h.1"/></svg>网站验收</a>
+  </div>
+  <section id="radio-strip" aria-label="收音机实跑记录" hidden></section>
+  <section id="product-panel">
+    <div class="bench">
+      <form id="order">
+        <h1>商品上新制作台</h1>
+        <p class="muted">¥399 样单　6 张方图、15 秒竖片、文案和普通话配音</p>
+        <div class="line"><label for="brief">客户发来的一句话</label><button type="button" id="example" class="text">载入蜜橘样单</button></div>
+        <textarea id="brief" maxlength="600" minlength="3" required rows="3" placeholder="例如，给这款蓝牙耳机做一套上新物料，风格简洁，预算 399 元。"></textarea>
+        <label id="drop" for="file"><img id="input" src="case-citrus/original.jpg" alt="本次选择的商品照片"><span><strong id="file-name">换一张商品实拍图</strong><small>单个主体，简单背景 · 点击或拖入<br>JPG / PNG / WebP，最大 12 MB</small></span>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="selects">
+          <label>流程编排<select id="route"><option value="n8n">n8n 工作流</option><option value="direct">本机脚本直跑</option></select></label>
+          <label>模型路线<select id="mode"><option value="local">全部留在本机</option><option value="hybrid">本地 + 官方 API</option></select></label>
+        </div>
+        <div class="gate-choice"><label for="decision">判单与核稿</label><select id="decision"><option value="qwen">千问 CPU + 规则</option><option value="mobius">MOBIUS-1 Flash · 本机 8899</option></select><a id="try-gate" href="decision-model-plan.html#mobius">先试判</a></div>
+        <label id="consent-wrap" hidden><input type="checkbox" id="consent">本单允许向 DeepSeek 官方 API 发送提取出的商品名，付费润色正文。<a href="#architecture">查看配置</a></label>
+        <button class="cta" id="go" type="submit">开始制作</button>
+        <p id="notice" role="status"></p>
+        <a id="open-local" class="cta" href="http://127.0.0.1:8791/studio-lab.html" hidden>打开本机制作台 ↗</a>
+        <a href="#setup" class="help">如何启动本机服务？</a>
+      </form>
+      <section id="preview" aria-label="交付预览">
+        <div class="line"><h2 id="result-title">蜜橘上新</h2><span id="source">实跑样单</span></div>
+        <div id="media"><div id="portrait"><video id="movie" aria-label="成片预览" controls playsinline preload="metadata"></video></div><div id="gallery"></div></div>
+        <div id="empty" hidden></div>
+        <div class="line delivery"><span id="spec"></span><a id="zip" download>下载整单 ZIP ↓</a></div>
+      </section>
+    </div>
+    <div class="flow">
+      <div class="line"><h2 id="flow-title">整单耗时</h2><span id="total" aria-live="polite"></span></div>
+      <ol id="stages"></ol>
+      <div id="verdict"></div>
+      <a id="handover" class="cta" href="studio-line.html#review" hidden>核对交付包并复核</a>
+      <div id="sample-compare" class="row">
+        <a href="#proof">同一单，三条实测记录 ↓</a>
+        <a href="decision-model-plan.html#local-run">看五次本机判单 ↗</a>
+        <a href="harness-lab.html#orca-run">看 Orca 分工实录 ↗</a>
+      </div>
+      <div class="line muted"><span id="boundary"></span><a id="report" download>工单和实测记录 ↓</a></div>
+      <details id="proof"><summary>千问在哪里拆单？MOBIUS 怎么核稿？</summary>
+        <p>网页把需求交给本机 Python 服务。n8n 通知它执行 <a href="workflows/product/plan.mjs" download>plan.mjs</a>，Node.js 用 llama.cpp 在 CPU 上加载约 639 MB 的 GGUF 模型。预算、规格和工序由规则校验。文字模型只读需求，图像模型单独处理照片。</p>
+        <p id="machine"></p><div id="inference"></div>
+        <p>样单机器为双路 Intel Xeon E5-2699 v3（共 36 核）、128 GB 内存，未用独显。千问默认权重位于 <code>%TEMP%\ainav-cup399\llm\model.gguf</code>，可设置 PRODUCT_LLM_HOME 更换目录。</p>
+        <p>本页展示最近一次成功的蜜橘样单。千问提取品名和写稿，MOBIUS 在本机 8899 同时判断分类、额外需求和文案依据。工作室把结果交给规格规则，只有通过后才启动媒体制作。新单默认使用较轻的千问加规则，可在表单另选 MOBIUS。</p>
+        <div class="compare-runs">
+          <a href="case-citrus/report.json">首次成功<b>99.063 秒</b>千问提取，规格规则</a>
+          <a href="case-citrus/classified.json">增加千问核稿<b>99.860 秒</b>含判单 4.259 秒</a>
+          <a href="case-citrus/mobius-actual.json">改用 MOBIUS 核稿<b>113.422 秒</b>含判单 20.567 秒</a>
+        </div>
+        <p>同图同需求，三次运行的负载和加载速度有差异。最后一次 n8n 内部耗时 113.028 秒。MOBIUS 启动另计约 28 秒。此前联跑因 Windows 文件占用中断，修复后从头提交。失败和调试未计入单次成功耗时或成本。</p>
+        <div class="row"><a href="case-citrus/mobius-retry.json">中断与重跑时间线</a><a href="case-citrus/delivery.zip" download>首次成功的 ZIP ↓</a><a href="workflows/product/mobius-local.md">MOBIUS 安装和启动</a></div>
+        <div class="row"><a href="case-citrus/plan.json">样单千问原始输出</a><a href="case-citrus/n8n-runs.json">n8n 执行记录</a><a href="case-citrus/retry.json">首轮失败与修复</a><a href="case-citrus/classified.json">追加判单的实测记录</a></div>
+      </details>
+    </div>
+    <section class="review">
+      <article><h2>上架文案与口播</h2>
+        <h3 id="headline"></h3><p id="bodycopy"></p>
+        <div id="lines"></div><audio id="voice" preload="none" controls aria-label="普通话配音"></audio>
+        <div class="row" id="parts"></div>
+        <details><summary>Agent 拆单、规则修正与人审</summary><div id="analysis"></div></details>
+        <details><summary>逐图、逐镜头与声音计时</summary><div id="metrics"></div></details>
+      </article>
+      <article class="bill">
+        <div class="line"><h2>这单能留多少钱</h2><button type="button" class="text" id="restore">恢复假设</button></div>
+        <div id="numbers"></div>
+        <div id="costs"></div>
+        <p id="power"></p>
+        <details><summary>调整人工、电价和折旧</summary><div id="fields"></div></details>
+        <small>默认按 15 分钟沟通、10 分钟终审、10 分钟返修预留。实测时长仅用于估电费。这里的收入与税前结余均为试算，不含税费，未发生交易。</small>
+      </article>
+    </section>
+    <div class="note" id="source-note">实拍样图来自 Petr Kratochvil 的 <a href="https://commons.wikimedia.org/wiki/File:Clementine_orange.jpg">Clementine orange（CC0）</a>。蜜橘为演示品名，品种、产地和口感未经核实。交付前须对照实物核对文案、色差、边缘与授权。</div>
+  </section>
+  <section id="example-panel" hidden>
+    <div class="case-grid">
+      <article id="case-info">
+        <div id="kind"></div><h1 id="case-title"></h1>
+        <p id="intro"></p>
+        <blockquote id="client"></blockquote>
+        <h3>交付范围</h3><p id="scope"></p>
+        <h3>怎么报价</h3><p id="offer"></p><a id="sample-price" target="_blank" rel="noopener"></a>
+        <div class="row"><a class="cta" id="case-download" download>下载项目</a><a id="fullscreen" target="_blank" rel="noopener">单独打开 ↗</a></div>
+      </article>
+      <div id="playground"></div>
+    </div>
+    <article id="case-guide"><h2>从第一句话到验收</h2><ol id="job-guide"></ol>
+      <p id="delivery"></p><div id="division"></div><div class="row" id="extra"></div>
+    </article>
+  </section>
+  <section id="business">
+    <div class="line"><h2 id="sales-title">怎么拿到第一单</h2><a id="brief-file" download>下载本单洽谈清单 ↓</a></div>
+    <div class="row"><a id="team-link" href="agent-teams.html#product">按项目组队 ↗</a><a href="studio-line.html">看生产和验收流程 ↗</a><a id="split" href="harness-lab.html#product">分配 Agent 任务 ↗</a><a id="track-order" href="studio-projects.html?panel=track#product">跟进回款 ↗</a><a href="studio-roadmap.html" id="to-roadmap">看投入路线图 ↗</a></div>
+    <div class="sales-grid">
+      <article><h3>去哪里找买家</h3><p id="lead"></p><div id="market" class="row"></div><p id="market-note"></p></article>
+      <article><h3>第一条消息 · 当前单项</h3><p id="message"></p><button id="copy-reply" class="text">复制回复</button></article>
+      <article><h3>收款与交付</h3><p id="accept"></p><p id="again"></p></article>
+    </div>
+    <details open><summary>把选中的服务组合成一笔报价</summary>
+      <p>选一条业务线，或勾选任意服务。每项可改单价与工时。只有商品上新接通本机 n8n，新案例按样稿、浏览器工具或脚本交付。</p>
+      <div class="row" id="bundle-options"><button id="one-case" class="text">只算当前项目</button><button id="set-bundle" class="text">果铺开业三件套</button><button class="text" id="set-brand">建模 ＋ 图文商单</button><button class="text" id="set-shop">自提 ＋ 店员培训</button><button class="text" id="set-support">售后问答 ＋ 网站验收</button></div>
+      <div id="basket"></div>
+      <div class="basket-bar"><label>额外返修工时 <input type="number" id="overtime" value="0" min="0" max="999" step="0.5"></label><label>时薪 ¥ <input type="number" id="rate" value="60" min="0" max="100000" step="any"></label><label>渠道费 % <input type="number" id="fee" value="10" min="0" max="100" step="any"></label></div>
+      <p id="bundle-profit" aria-live="polite"></p>
+      <div class="row"><a id="quote-file" class="cta" download>下载客户报价草案 ↓</a><small>只含所选服务、价格与验收约定，请核对后自行发送。</small></div>
+      <small>组合试算独立于上面的工单明细。按同一客户计算，修改轮次按各项约定。未含税、投放、支付接入、长期维护等费用。</small>
+    </details>
+  </section>
+  <section id="architecture">
+    <div class="line"><h2>商品上新 · 模型、Agent 与编排</h2><a href="workflows/product/n8n/product.json" download>下载 n8n 工作流 ↓</a></div>
+    <p>商品订单由本机服务保存，n8n 只收到随机工单号和本单临时令牌。五个节点依次回调本机，失败就停。单人工作室可让编排和推理共用这台机器。</p>
+    <div class="row"><a href="decision-model-plan.html#mobius">决策模型怎么判单</a><a href="harness-lab.html">用 Orca 管理并行项目</a></div>
+    <div class="map" aria-label="本机和云端数据流">
+      <div><b>一句需求 + 一张照片</b><span>上传到本机，清除图片元数据</span></div>
+      <div><b>n8n 调度</b><span>本地规则校验预算和交付范围</span></div>
+      <div><b>本地生产</b><span>提取品名、写稿、制图、配音、合成</span></div>
+      <div><b>质检与交付</b><span>完整解码、回读 ZIP、人工终审</span></div>
+      <aside>选用官方 API 时，品名交给 DeepSeek 改写正文，返回本机后继续制作。照片、原话、口播和成片均不发送。</aside>
+    </div>
+    <details open><summary>这台工作站用了哪些底座</summary>
+      <dl>
+        <dt>编排与 Agent</dt><dd><a href="https://docs.n8n.io/sustainable-use-license/">n8n</a> 是源码可用的工作流引擎，采用 fair-code 许可。<a href="workflows/product/plan.mjs" download>本地接单 Agent</a> 用 Node.js、<a href="https://github.com/withcatai/node-llama-cpp">node-llama-cpp</a> 与校验规则实现。报价与质检由程序执行，模型没有任意调用工具的权限。</dd>
+        <dt>文案与分镜</dt><dd><a href="https://huggingface.co/Qwen/Qwen3-0.6B-GGUF">Qwen3-0.6B Q8_0</a>（Apache 2.0）。CPU 本机提取和写稿。它不识别照片中的型号，务必在原话中写明品名。</dd>
+        <dt>判单和核稿</dt><dd><a href="decision-model-plan.html#local-run">MOBIUS-1 Flash INT4</a> 是可选的本机文本决策服务。它读取需求与文案草稿，不生成图片或视频。CPU 采用 24 线程，未装视觉塔或六项扩展。<a href="workflows/product/decision.py" download>查看决策规则</a></dd>
+        <dt>图像和视频</dt><dd id="visual-base"></dd>
+        <dt>普通话</dt><dd><a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX">Kokoro-82M ONNX</a>（模型 Apache 2.0）与中文转音素工具在 CPU 上合成。商用时另核对音色、字体和素材的许可。</dd>
+        <dt>官方混合模式</dt><dd>在本机服务环境变量中配置 <code>DEEPSEEK_API_KEY</code> 后重启服务。仅在本单勾选授权时使用 <a href="https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/">deepseek-flash</a>。按响应里的 token 用量和<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">官方高峰价</a>估算，缓存命中、未命中、输出分别为每百万 ¥0.04、¥2、¥8，以实际账单为准。调用失败会停止，不自动重试扣费。</dd>
+      </dl>
+    </details>
+  </section>
+  <section id="setup">
+    <div class="line"><h2>在自己的电脑上开工</h2><button type="button" id="probe" class="text" hidden>重新检测</button></div>
+    <div id="diagnostics" role="status" class="row" hidden></div>
+    <p>静态网站提供完整样片、成本试算和互动案例。生产新订单需在已装模型的本机运行下方命令并打开本地地址。仅处理有权使用的素材，默认不上传至云端。工单保存在系统临时目录的 <code>ainav-product/jobs</code>，请及时下载和清理。</p>
+    <pre>python -X utf8 workflows/product/start.py --open</pre>
+    <p>若已按 <a href="workflows/product/mobius-local.md">MOBIUS 本机说明</a>准备好独立环境和权重，在命令末尾加 <code>--mobius</code> 可同时启动文本决策服务。启动后在判单与核稿处切换模型。</p>
+    <div class="row"><a href="http://127.0.0.1:8791/studio-lab.html">进入本机制作台</a><a href="workflows/product/README.md">安装与运行说明</a><a href="studio-desk.html">接单渠道和完整报价</a></div>
+  </section>
+</main>
+<footer class="wrap"><a href="index.html">AINav 工具导航</a><span>实战工坊 · 样片与项目演练</span></footer>
+<dialog id="zoom"><form method="dialog"><button>关闭 ×</button></form><img alt="商品图大图" id="full"><a id="original" download>下载方图 ↓</a></dialog>
+</body>
+</html>

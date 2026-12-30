@@ -1,0 +1,17 @@
+{
+  "start": "2026-12-30T02:38:37.918565Z",
+  "end": "2026-12-30T02:39:26.756618Z",
+  "elapsedS": 48.838053,
+  "source": "https://modelscope.cn/models/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/master/",
+  "modelSha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+  "modelBytes": 92361116,
+  "description": "含模型权重、分词表、配置和四个中文音色的下载与权重核对，脱机合成耗时另计。",
+  "attempts": [
+    {
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2",
+      "result": "请求超时，未使用此模型包",
+      "elapsedS": 180.054,
+      "receivedBytes": 14778368
+    }
+  ]
+}

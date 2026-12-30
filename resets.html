@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>额度重置监控 · Codex、Claude 等平台公告与个人提醒 — AINav</title>
+  <meta name="description" content="跟踪 Codex、Claude、Antigravity、Grok Bot、MiniMax 的额度重置预告与进展，按自己的账户时间设置倒计时并导出日历。">
+  <link rel="canonical" href="https://aiv123.com/resets.html">
+  <link rel="stylesheet" href="local-ai.css">
+  <link rel="stylesheet" href="resets.css">
+  <script>try { document.documentElement.dataset.theme=localStorage.getItem("ainav-theme") || "system"; } catch {}</script>
+  <script defer src="reset-ledger.js"></script>
+  <script defer src="reset-scan.js"></script>
+  <script defer src="reset-feed.js"></script>
+  <script defer src="reset-clock.js"></script>
+  <script defer src="resets.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>AINav</a>
+    <nav aria-label="相关页面"><a href="index.html">工具导航</a><a href="free-tier.html">免费额度</a><a href="resets.html" aria-current="page">重置监控</a><a href="coding-plan.html">编程套餐</a></nav>
+    <label class="theme"><select id="theme" aria-label="页面主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><div><h1>额度重置监控</h1><p>按团队公告和公开反馈整理临时重置。日常额度周期请看自己的用量页。</p></div><span id="now"></span></div>
+    <noscript>启用 JavaScript 后可查看记录和设置提醒。<a href="https://help.openai.com/en/articles/20001498-how-resets-work-in-codex">查看 Codex 重置规则</a></noscript>
+    <div class="services" id="services" role="group" aria-label="选择平台"></div>
+    <div class="board">
+      <section class="bulletins">
+        <div class="heading"><h2 id="ledger-title">本站记录</h2><span class="info" id="checked"></span></div>
+        <div class="highlights">
+          <div>最近重置<strong id="last-public"></strong></div>
+          <div>下次预告<strong id="next-public"></strong></div>
+        </div>
+        <div id="history"></div>
+        <p class="info">仅列本站收录的记录。预告届满后仍需核实，重置卡须手动使用。发帖时间与个人到账时间可能不同。</p>
+      </section>
+      <section class="timer">
+        <div class="dial">
+          <svg viewBox="0 0 124 124" aria-hidden="true">
+            <circle cx="62" cy="62" r="57" pathLength="120" stroke-dasharray="0.32 1.68"/>
+            <circle cx="62" cy="62" r="48"/>
+            <circle id="arc" cx="62" cy="62" r="48" pathLength="100" stroke-dasharray="100" transform="rotate(-90 62 62)"/>
+            <path d="M62 40v22l15 11"/>
+          </svg>
+          <div><span id="personal"></span><strong id="remaining"></strong><span id="deadline"></span></div>
+        </div>
+        <form id="timer-form">
+          <label for="time">我的账户显示的下次重置时间</label>
+          <input id="time" type="datetime-local" required>
+          <div class="actions"><button class="primary" id="set">设置提醒</button><button type="button" id="ics" class="link" hidden>导出日历</button><button type="button" id="remove" class="link" hidden>清除</button></div>
+          <p id="hint" role="status"></p>
+        </form>
+        <p class="info">按设备当前时区输入，仅保存在本机浏览器。关页后需要导入日历才能收到系统提醒。本站不读取账号用量。</p>
+      </section>
+    </div>
+    <section class="sources-box">
+      <div class="heading"><h2>官方来源巡检</h2><span class="info" id="scan-time"></span></div>
+      <div id="scan-links" class="actions"></div>
+      <div id="leads"></div>
+      <p class="info">巡检只找线索，由人核对团队原帖、范围和日期后再写入上方记录。没有新线索也可能发生重置。本站不读取你的账户，不按历史间隔猜下一轮。</p>
+      <div class="actions"><a href="https://help.openai.com/en/articles/20001498-how-resets-work-in-codex">Codex 重置规则 ↗</a><a href="https://antigravity.google/docs/plans/">Antigravity 套餐 ↗</a><a href="https://platform.minimax.io/docs/m-plan/faq">MiniMax 用量窗口 ↗</a></div>
+    </section>
+    <details class="sources-box">
+      <summary>外部参考 · AI HOT</summary>
+      <div class="heading"><h2 id="title">平台公告</h2><a id="origin" href="https://aihot.news/resets" target="_blank" rel="noopener noreferrer">AI HOT 原站 ↗</a></div>
+      <div id="controls" hidden>
+        <div class="actions"><button id="sync" class="primary">同步近期公告</button>
+        <label><input type="checkbox" id="poll"> 本页可见时持续检查</label></div>
+        <p id="gate"></p>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="events"></div>
+      <button id="more" class="link" hidden>显示更多记录</button>
+      <div id="links"></div>
+      <p class="info" id="policy"></p>
+      <div class="actions"><a href="https://aihot.news/agent?tab=api" target="_blank" rel="noopener noreferrer">接口说明 ↗</a><a href="https://aihot.news/terms" target="_blank" rel="noopener noreferrer">使用规则 ↗</a><button id="clear" class="link" hidden>清除公告缓存</button></div>
+    </details>
+  </main>
+  <footer class="wrap"><span>首页和本站记录共用同一份核对清单。外部参考不影响首页。</span><a href="free-tier.html">查工具免费额度</a></footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "pages": ["pages/shop/index"],
+  "window": {"navigationBarTitleText":"巷口果铺", "navigationBarTextStyle":"black", "navigationBarBackgroundColor":"#fffefa", "backgroundColor":"#fffefa"}
+ }

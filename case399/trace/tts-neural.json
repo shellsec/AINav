@@ -1,0 +1,83 @@
+{
+  "start": "2026-12-30T02:43:50.659Z",
+  "device": "CPU",
+  "threads": 6,
+  "voice": "zf_xiaoxiao",
+  "speed": 0.93,
+  "model": "Kokoro-82M-v1.0-ONNX / model_quantized.onnx",
+  "engine": "ONNX Runtime 1.20.1",
+  "license": "Apache-2.0 (model)",
+  "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+  "download": "https://modelscope.cn/models/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/master/",
+  "filesSha256": {
+    "onnx/model_quantized.onnx": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+    "tokenizer.json": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+    "voices/zf_xiaoxiao.bin": "03adb5d5e3ddd88b047954e974e651cb0a4b524c985057e5d872e962c7be1169"
+  },
+  "parts": [
+    {
+      "start": "2026-12-30T02:43:52.072Z",
+      "end": "2026-12-30T02:43:58.252Z",
+      "elapsedS": 6.1806,
+      "text": "清晨的第一束光，落进一抹蓝。"
+    },
+    {
+      "start": "2026-12-30T02:43:58.254Z",
+      "end": "2026-12-30T02:44:04.014Z",
+      "elapsedS": 5.7602,
+      "text": "圆圆的杯耳，映着咖啡的暖。"
+    },
+    {
+      "start": "2026-12-30T02:44:04.016Z",
+      "end": "2026-12-30T02:44:09.439Z",
+      "elapsedS": 5.4235,
+      "text": "晨蓝陶杯，陪你慢慢醒来。"
+    }
+  ],
+  "phonemes": [
+    "ʨʰi→ŋꭧʰə↗n tɤ ti↘i→ ʂu↘ kwa→ŋ, lwo↘ʨi↘n i↘mwo↓ la↗n.",
+    "ɥɛ↗nɥɛ↗n tɤ pei→ɚ↓, i↘ŋꭧɤ kʰa→fei→ tɤ nwa↓n.",
+    "ꭧʰə↗nla↗n tʰau↗pei→, pʰei↗ni↓ ma↘nma↘n ɕi↓ŋlai↗."
+  ],
+  "usage": "本机推理，使用模型内置普通话音色。逐句标音后生成，第二句去掉开头轻微多余擦音，FFmpeg 保持音高减速。",
+  "tempo": 0.9,
+  "trimSecondLineAtS": 0.47,
+  "loadS": 1.4118,
+  "synthesisS": 17.3643,
+  "segments": [
+    {
+      "text": "清晨的第一束光，落进一抹蓝。",
+      "start": 0.45,
+      "end": 3.293,
+      "rawS": 4.0297,
+      "startSample": 21600,
+      "endSample": 158064
+    },
+    {
+      "text": "圆圆的杯耳，映着咖啡的暖。",
+      "start": 5.25,
+      "end": 7.6928,
+      "rawS": 3.2851,
+      "startSample": 252000,
+      "endSample": 369252
+    },
+    {
+      "text": "晨蓝陶杯，陪你慢慢醒来。",
+      "start": 10.3,
+      "end": 12.777,
+      "rawS": 3.6685,
+      "startSample": 494400,
+      "endSample": 613294
+    }
+  ],
+  "output": "voice.wav",
+  "sampleRateHz": 48000,
+  "channels": 1,
+  "seconds": 15,
+  "sampleCount": 720000,
+  "bytes": 1440044,
+  "peakDbFS": -1.94,
+  "mixS": 0.2983,
+  "end": "2026-12-30T02:44:09.738Z",
+  "elapsedS": 19.0797
+}

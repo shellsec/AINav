@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工作室 60 问 · 从找方向到收回第一笔款 — AINav</title>
+<meta name="description" content="选一个卡点，按优先级查看 60 个工作室问题的答案、具体操作、验收标准和失败处理，保存自己的进展。">
+<link rel="canonical" href="https://aiv123.com/studio-playbook.html">
+<link rel="stylesheet" href="imagination.css"><link rel="stylesheet" href="studio-playbook.css">
+<script>window.STUDIO_QUESTIONS=[];</script><script defer src="playbook-tech.js"></script><script defer src="playbook-market.js"></script><script defer src="playbook-business.js"></script><script defer src="studio-playbook.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a href="index.html" class="brand">AINav</a><h1>工作室 60 问</h1>
+<nav><a href="studio-projects.html">接单项目库</a><a href="imagination.html">想象力实验室</a><a href="traffic.html">流量实战</a><a href="studio-line.html">生产验收</a></nav></div></header>
+<main class="wrap">
+  <section class="start">
+    <div><h2>做出作品了，下一步呢？</h2>
+      <p>30 道已提问题，30 道延伸问题。选你现在卡住的一步，先试，再验收。</p>
+      <div class="paths" id="paths"><a href="studio-examples/playbook/guide.pdf" download aria-label="下载完整 60 问手册 PDF">手册 PDF ↓</a></div>
+    </div>
+    <div class="evidence"><a href="imagination.html"><img src="studio-examples/menu/cover.png" alt="果饮样稿"><span>想出题目</span></a><a href="traffic.html"><img src="studio-examples/traffic/01.jpg" alt="菜单找错图文"><span>找到客户</span></a><a href="studio-projects.html#menu"><img src="studio-examples/traffic/03.jpg" alt="交付清单"><span>交付复核</span></a></div>
+  </section>
+  <section class="filters" aria-label="问题筛选">
+    <input id="keyword" type="search" maxlength="80" aria-label="搜问题或答案" placeholder="搜关键词，如 Blender、零粉丝、回款">
+    <select id="category" aria-label="环节"><option value="">全部环节</option></select>
+    <select id="origin" aria-label="问题来源"><option value="">所有问题</option><option value="已问">已提到的方向</option><option value="补充">容易漏掉的问题</option></select>
+    <select id="status" aria-label="个人进度"><option value="">全部进度</option><option>待做</option><option>卡住</option><option>已验证</option></select>
+    <button id="reset" class="link">全部 60 问</button>
+  </section>
+  <div class="desk">
+    <aside class="stack"><div class="between"><b id="listTitle"></b><button class="link" id="export">导出清单 ↓</button></div>
+      <p id="scope"></p><div id="queue"></div>
+      <div class="completion"><label for="meter" id="meterLabel"></label><progress id="meter" max="60" value="0"></progress></div>
+    </aside>
+    <section class="paper answer" id="question">
+      <div id="t05"><noscript>建模购机问题可查阅手册第 7 页，或直接看<a href="blender-hardware.html">建模购机指南</a>。</noscript></div>
+      <div id="empty" hidden><h3>当前没有匹配项</h3><p>可切换难题或清除筛选。导出清单只包含筛选结果。</p><button id="again" class="go">查看全部</button></div>
+      <div id="detail">
+        <div id="tags"></div><h2 id="q"></h2><p id="short"></p>
+        <dl><dt>现在做</dt><dd id="action"></dd><dt>怎样算过关</dt><dd id="pass"></dd><dt>没通过怎么办</dt><dd id="fix"></dd></dl>
+        <div class="row"><a id="go" class="go">打开对应工具</a><a id="source" hidden target="_blank" rel="noreferrer noopener"></a><button id="one" class="link">下载这道题</button></div>
+        <section class="log"><h3>我实际做到了哪一步？</h3>
+          <label>结果或卡点<textarea id="memo" maxlength="600" rows="2" placeholder="留一条可复查的证据，例如样品版本、真实用时或失败原因。不要写客户隐私。"></textarea></label>
+          <div class="row" id="progression"><button>待做</button><button>卡住</button><button>已验证</button><button id="next" class="link">下一题</button></div>
+          <small id="message" role="status"></small>
+        </section>
+      </div>
+    </section>
+  </div>
+  <p class="guide">“本机验证”标示做过的具体演练，“操作建议”需要自己执行，“规划中”标示尚未具备的功能。个人进度另计，仅存当前浏览器。导出文件不包含客户订单或其他页面数据。</p>
+  <footer class="between"><a href="studio-roadmap.html">工作室投入路线图</a><a href="studio-desk.html">接单与报价</a><a href="agent-teams.html">AI 组队</a><a href="local-hardware.html">本地硬件</a><a href="resets.html">重置监控</a></footer>
+</main>
+</body></html>

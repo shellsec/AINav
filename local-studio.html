@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPC 本地算力池 · 整套预算与交付量 — AINav</title>
+  <meta name="description" content="看一人公司做字幕、文案、商品图、配音、视频需要多少预算。汇总整机、已有设备、共享存储、电费和人工，模拟每单成本和每日交付。">
+  <link rel="canonical" href="https://aiv123.com/local-studio.html">
+  <link rel="stylesheet" href="local-ai.css">
+  <link rel="stylesheet" href="local-studio.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("ainav-theme") || "system"; } catch {}</script>
+  <script defer src="local-hardware-data.js"></script>
+  <script defer src="local-capacity.js"></script>
+  <script defer src="local-plans.js"></script>
+  <script defer src="studio-market.js"></script>
+  <script defer src="studio-orders.js"></script>
+  <script defer src="local-studio.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>AINav</a>
+      <nav aria-label="相关页面"><a href="index.html">工具导航</a><a href="local-ai.html">本地部署</a><a href="local-hardware.html">硬件搭配</a><a href="local-studio.html" aria-current="page">OPC 算力池</a><a href="opc.html">一人公司</a></nav>
+      <label class="theme"><select id="theme" aria-label="页面主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>OPC 本地算力池</h1><p>一人工作室需要买什么、花多少、一天能交付多少。</p></div>
+      <div class="actions"><a href="studio-roadmap.html">四阶段投入路线 →</a><a href="#builder">自定义预算 ↓</a><button id="print" class="link">打印总表</button><button id="save" class="primary">下载整套清单</button></div>
+    </div>
+    <noscript>请启用 JavaScript 测算整套费用，或阅读 <a href="opc.html">一人公司指南</a>。</noscript>
+    <section id="showcase" aria-label="所选服务的总预算与交付">
+      <div class="summary">
+        <div class="kicker"><span id="tag"></span><span id="machine"></span></div>
+        <h2 id="price"></h2>
+        <p id="bill"></p>
+        <p id="deliver"></p>
+        <div class="metrics">
+          <div>预计日交付<strong id="daily"></strong></div>
+          <div>每单含人工成本<strong id="unit"></strong></div>
+        </div>
+        <p id="assumptions"></p>
+      </div>
+      <figure>
+        <img src="local-studio-cup.png" width="1536" height="1024" alt="钴蓝陶杯的三幅商品样图，依次为晨光下的全景、杯沿与咖啡特写、搭配橘子的早餐场景">
+        <figcaption>陶杯上新 · 创意示意图　<a href="studio-case.html">看 399 元样片与实测记录 ↗</a></figcaption>
+      </figure>
+    </section>
+    <section id="business" aria-label="把算力方案带到接单台">
+      <div><b id="business-title">工作室接单台</b><p id="business-note"></p><p><a href="studio-projects.html">接单项目库</a>　<a href="studio-lab.html">实战工坊 · 从商品上新到游戏和自提小程序</a>　<a href="agent-teams.html">AI 组队选型</a>　<a href="harness-lab.html">任务交接</a>　<a href="studio-line.html">产能与验收</a></p></div>
+      <a id="order-link" class="primary" href="studio-desk.html">带着配置去拆单报价 →</a>
+    </section>
+    <section class="panel-box" id="compare">
+      <h2>按预算选服务</h2>
+      <p>点一行看整套清单。每行都是独立方案，同一台机器可以轮流做多种服务。</p>
+      <table>
+        <thead><tr><th>服务</th><th>设备组合</th><th>整套新增投入</th><th>每单交付</th><th>预计每天</th></tr></thead>
+        <tbody id="offers"></tbody>
+      </table>
+      <p id="compare-note"></p>
+    </section>
+    <section id="print-notes">
+      <h2>所选方案的核算依据</h2>
+      <p id="print-summary"></p>
+      <p>按独立设备并行、同机串行估算，取最慢工序所在设备和人工的较低日容量。镜头时长为剪辑前的可用素材总长。转写速度按一倍实时假设，需用实际录音复测。</p>
+      <p>整机按显卡挂牌样本和主机配件估算。公用配套另计一次。未含外设、额外改装、授权、运费与待机电费。模型和硬件需先试跑，产量会随任务和成品要求变化。</p>
+      <p>AINav · 2026-12-30 参考资料　<a href="https://vramglass.com/zh/gpu/rtx-5060-ti-16gb">显卡样本</a>　<a href="https://microaione.com/builds/local-llm-pc-build-configs/">装机分项</a>　<a href="https://weightsandwonders.com/static/files/gpu-tier-list-qwen-4-35b-test-sheet.pdf">Qwen4</a>　<a href="https://vramready.com/benchmarks/">5060 Ti 生图</a>　<a href="https://insiderllm.com/guides/flux-locally-complete-guide/">3060 生图</a>　<a href="https://make-profit.net/h3-benchmark/">视频</a>　<a href="https://www.tonyisstark.com/4660.html">配音</a></p>
+    </section>
+    <section class="panel-box" id="builder">
+      <div class="bar"><h2 id="title"></h2><button id="reset" class="link">恢复这套预设</button></div>
+      <p id="scenario"></p>
+      <h3>01　每单做多少</h3>
+      <p>把数量设为 0 可取消该工序。上新、访谈和三机方案可自由搭配五类任务。速度可改为自己的实测值。</p>
+      <div id="steps"></div>
+      <h3>02　要买哪几台机器</h3>
+      <p>台数包含已有整机。单价留空按整机区间估，已有兼容主机可直接填显卡和升级费用。</p>
+      <div class="buy" id="buy"><button data-mode="new">按整机估算</button><button data-mode="cards">有兼容主机，只加显卡</button><button data-mode="owned">均有整机</button></div>
+      <div id="nodes"></div>
+      <div id="extras"></div>
+      <h3>03　开工与核算</h3>
+      <div class="fields" id="settings"></div>
+      <p>有效开机率用于预留加载、换模型和等待时间。可用率是每道工序平均有多少结果能用，例如 50% 代表平均生成两次选一次。</p>
+    </section>
+    <div id="totals" role="status" aria-live="polite"></div>
+    <section class="panel-box" id="pool">
+      <h2>本地算力池怎样分工</h2>
+      <p>模拟多单持续排队。每台主机内的任务串行，独立主机可同时处理不同订单，显存各自使用。进度条表示预计占用的有效机时。</p>
+      <div class="flow">
+        <div class="endpoint"><b>收件与调度</b><span id="source"></span><span id="dispatcher"></span></div>
+        <div id="lanes"></div>
+        <div class="endpoint"><b>复核与交付</b><span id="review"></span><span>按订单号交付和归档</span></div>
+      </div>
+      <div id="insight"></div>
+      <h3>一天的合格产出</h3>
+      <p id="amount"></p>
+      <h3>每单的钱花在哪里</h3>
+      <p id="expenses"></p>
+      <details><summary>怎样把任务送到这些机器</summary>
+        <ol>
+          <li>先在局域网内按订单号建目录，分开放原始素材、待审稿和成品。只让相关工序读取需要的文件。</li>
+          <li>单机可按模型分批跑。多机可用 <a href="https://docs.n8n.io/hosting/scaling/queue-mode/" rel="noopener" target="_blank">n8n 队列模式 ↗</a> 调度工作流，Redis 排队，数据库存执行记录。任务只传订单号和文件路径，素材由执行机按权限读取。</li>
+          <li>按工序将任务发给指定的本地模型服务。给每张卡设一个运行名额，同一单先确认文案与分镜，再处理图像和声音。失败时只重跑对应工序。</li>
+          <li>合成前由人选片，对齐旁白和镜头。复核后单独导出交付目录，原始资料按约定保留或清除。</li>
+        </ol>
+        <p>这是架构与预算模拟。页面不连接设备、不安装服务，也不上传素材。</p>
+      </details>
+      <details><summary>验收清单与速度依据</summary><div id="evidence"></div></details>
+    </section>
+    <section class="panel-box notes">
+      <h2>估算口径与价格来源</h2>
+      <p id="formula">把每道工序的单次时间乘数量，再除以可用率。同一组设备的日容量按台数 × 开机时长 × 有效开机率 ÷ 每单占用时间向下取整。日交付取最慢设备组与人工复核能力的较小值。</p>
+      <p>按稳态排队估算，未模拟首单等待、素材传输或返工波动。图片按生成素材计，视频按可用镜头总时长计，合成后可能更短。解码速度不含提示处理。电费按运行时长估，未含待机、空调和存储耗电。人工仅计填写的每单工时。</p>
+      <div id="references"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>仅在当前页面计算。切换服务时保留本页修改，离开前可下载清单。商用前请核对素材和模型许可。</span><a href="local-hardware.html">比较全部硬件 →</a></footer>
+</body>
+</html>

@@ -5,6 +5,12 @@
       "name": "AI 模型 API · 路由聚合 · 推理云",
       "tools": [
         {
+          "title": "MOBIUS-1 Flash",
+          "subtitle": "开源多模态决策模型，批量分类、置信度和事实核验",
+          "link": "https://huggingface.co/vllm-sr/mobius-1-flash",
+          "added": "2026-12-30"
+        },
+        {
           "title": "Jev (TypeSafe AI)",
           "subtitle": "决策专用 System One：闭源云 API；也可走 OpenRouter typesafe/jev",
           "link": "https://typesafe.ai/",
@@ -173,6 +179,12 @@
       "id": "ext-agent-workflow",
       "name": "AI 智能体 · 工作流与自动化",
       "tools": [
+        {
+          "title": "Orca (stablyai)",
+          "subtitle": "多 Agent 工作台，在独立工作区并行调度 Codex 等编程助手",
+          "link": "https://orca.dev/",
+          "added": "2026-12-30"
+        },
         {
           "title": "Manus",
           "subtitle": "通用 AI Agent，自主规划、执行复杂任务，浏览器+终端+代码全栈操控",
@@ -858,7 +870,7 @@
         {
           "title": "llama.cpp",
           "subtitle": "CPU/GPU 高效推理实现，生态最广的 GGUF 栈",
-          "link": "https://github.com/ggerganov/llama.cpp"
+          "link": "https://github.com/ggml-org/llama.cpp"
         },
         {
           "title": "Text Generation Inference",

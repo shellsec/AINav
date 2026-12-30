@@ -1,0 +1,48 @@
+{
+  "model": "DUNE / 01",
+  "buildSha256": "af41fb9b40643eb510313ae0bd29fbe91346894c86f80eebed29b265b5f7892e",
+  "testedAt": "2026-12-30T14:33:54+08:00",
+  "software": "4.5.18 LTS",
+  "os": "Windows",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+  "logicalCPUs": 72,
+  "peakMiBMeaning": "Highest process working set / RSS since Blender launch. Not total system memory, VRAM or a minimum configuration.",
+  "timing": "One sequential run. Timed Python model assembly, setup, and Cycles renders including JPEG save. Excludes startup, mesh counts, file checks, design and manual work.",
+  "beforeModelPeakMiB": 151.46,
+  "renders": [
+    {
+      "filename": "preview.jpg",
+      "pixels": [
+        720,
+        540
+      ],
+      "maxSamples": 8,
+      "seconds": 2.395,
+      "cumulativePeakMiB": 587.54,
+      "sha256": "62ce784edd46fb78fa06f05760dd35343629f66fdbed217fab470774852675b6"
+    },
+    {
+      "filename": "product.jpg",
+      "pixels": [
+        1440,
+        1080
+      ],
+      "maxSamples": 28,
+      "seconds": 19.245,
+      "cumulativePeakMiB": 1508.2,
+      "sha256": "1062c642fd3ac16b9e1a32affde2c5e81f95cf674ab1d0702ef93e9a9c423ed9"
+    }
+  ],
+  "modelSeconds": 0.521,
+  "setupSeconds": 0.006,
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 16,
+  "meshObjects": 90,
+  "triangles": 100532,
+  "geometryScope": "Radio mesh objects only, excluding floor and lights.",
+  "adaptive": true,
+  "threshold": 0.05,
+  "denoise": true,
+  "afterSetupPeakMiB": 202.43
+}

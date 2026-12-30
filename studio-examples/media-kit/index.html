@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>博主招商媒体卡 · AINav</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="kit.js"></script>
+</head>
+<body>
+<header class="bar"><a href="../../studio-projects.html#media-kit">← 返回项目库</a><h1>博主招商媒体卡</h1>
+<nav aria-label="文件操作">
+<button id="open">读入草稿</button><input id="draft" type="file" accept=".json,application/json" hidden>
+<button id="save">保存草稿</button><button id="print" class="ink">打印 / 存 PDF</button>
+</nav></header>
+<main>
+<aside>
+<section class="intro">
+  <strong id="state"></strong><p id="hint"></p>
+  <button id="reset" class="accent">清空示例，填我的资料</button>
+  <button id="demo">恢复演示</button>
+  <p class="privacy">只在本页内存处理，刷新后重置。草稿包含联系方式和上传的图片，请妥善保管。只填可公开的汇总信息。</p>
+</section>
+<form id="sheet" autocomplete="off">
+<details open><summary>账号与代表作</summary>
+<div class="form">
+<label>账号名称<input id="name" maxlength="14"></label>
+<label>平台与方向<input id="platform" maxlength="20"></label>
+<label class="wide">账号定位<textarea id="position" rows="2" maxlength="54"></textarea></label>
+<label>作品标题<input id="feature" maxlength="20"></label>
+<label>作品性质<select id="scope"><option value="">未提供</option><option>原创样稿</option><option>已发布原创</option><option>获准展示的合作</option></select></label>
+<label class="wide">代表作横图 · JPG 或 PNG，限 2 MB<input id="photo" type="file" accept="image/jpeg,image/png"></label>
+<div class="wide"><button type="button" id="remove">移除图片</button> <span id="imgState"></span></div>
+<label class="wide">公开作品链接 · 仅限 https<input type="url" id="link" maxlength="360" pattern="https://.+" inputmode="url"></label>
+<label>另一个作品名<input id="example2" maxlength="16"></label>
+<label>第三个作品名<input id="example3" maxlength="16"></label>
+<label class="wide">第二个作品链接<input type="url" id="link2" maxlength="360" pattern="https://.+" inputmode="url"></label>
+<label class="wide">第三个作品链接<input type="url" id="link3" maxlength="360" pattern="https://.+" inputmode="url"></label>
+</div></details>
+<details open><summary>近 N 篇的同周期数据</summary>
+<div class="form">
+  <label>开始日期<input type="date" id="start"></label><label>截至日期<input type="date" id="end"></label>
+  <label>近几篇<input type="number" id="count" min="0" step="1" max="9999"></label>
+  <label>来源<select id="traffic"><option value="">未提供</option><option>自然流量</option><option>付费流量</option><option>混合，未拆分</option></select></label>
+  <label>统计指标<select id="unit"><option value="">未提供</option><option>阅读量</option><option>播放量</option><option>曝光量</option></select></label>
+  <label>该指标总量<input type="number" id="views" min="0" step="1" max="9999999999"></label>
+  <label>互动总次数<input type="number" id="events" min="0" step="1" max="9999999999"></label>
+  <label>互动构成<select id="eventKind"><option value="">未提供</option><option>点赞、评论、收藏</option><option>点赞、评论、分享</option><option>赞、评、藏、分享</option></select></label>
+  <label class="wide">数据凭据 · 脱敏后台报表名或编号<input id="evidence" maxlength="36"></label>
+  <p class="wide">请用同一批笔记在同一统计区间的汇总值。互动率按互动次数 ÷ 总量计算，只表示次数比例。空白表示未提供，0 会保留。</p>
+</div></details>
+<details><summary>受众构成</summary>
+<div class="form">
+  <label>受众分组<input id="segment" maxlength="15"></label>
+  <label>基数口径<select id="audience"><option value="">未提供</option><option>粉丝人数</option><option>去重观众人数</option><option>去重读者人数</option><option>画像有效样本数</option></select></label>
+  <label>组内人数<input type="number" id="part" min="0" step="1" max="9999999999"></label>
+  <label>总人数<input type="number" id="people" min="0" step="1" max="9999999999"></label>
+  <p class="wide">截至上方结束日期，用同一份画像报表的组内人数 ÷ 总人数。分组不重叠时才可相加。</p>
+</div></details>
+<details open><summary>合作方案与联系</summary>
+<div class="form">
+  <label class="wide">方案一 · 内容与数量<input id="service1" maxlength="30"></label>
+  <label>方案一报价（元）<input type="number" id="rate1" min="0" step="0.01" max="9999999"></label>
+  <label>交期<input id="time1" maxlength="10"></label>
+  <label class="wide">方案二 · 内容与数量<input id="service2" maxlength="30"></label>
+  <label>方案二报价（元）<input type="number" id="rate2" min="0" step="0.01" max="9999999"></label>
+  <label>交期<input id="time2" maxlength="10"></label>
+  <label class="wide">授权、修改与费用边界<textarea id="rights" rows="2" maxlength="52"></textarea></label>
+  <label class="wide">商务联系方式<input id="contact" maxlength="52"></label>
+</div></details>
+</form>
+<section class="output">
+  <label><input type="checkbox" id="appendix"> 打印时附第二页数据口径</label>
+  <p>选择 A4 纵向、100% 缩放、无边距，开启背景图形，关闭页眉和页脚。导出后重开 PDF 核对链接、尺寸和页数。</p>
+  <button id="csv">导出指标表 CSV</button><a href="#preview">返回预览</a>
+  <p>草稿 JSON 可在本页继续编辑。它包含个人资料，仅向品牌提供审核后的 PDF。</p>
+  <p>对照示例请<a href="sample.pdf" target="_blank" rel="noopener">查看两页 PDF</a> 或<a href="sample.zip" download>下载演示包</a>。包内含模拟数据、指标表和演示草稿，当前填写内容不会写入演示包。</p>
+</section>
+</aside>
+<section class="preview" id="preview" aria-label="可打印预览">
+<div class="sticky">
+<div class="subhead"><span id="pages"></span><a id="edit" href="#sheet">编辑资料 ↑</a><button id="more">查看数据口径</button></div>
+<div id="problem" aria-live="polite"></div>
+<div class="fit">
+ <section class="paper" id="front" aria-label="品牌媒体卡">
+   <div class="mast"><strong>品牌合作提案</strong><span class="marker"></span><em>01</em></div>
+   <div class="portrait">
+     <div class="pitch"><span id="p-platform"></span><h2 id="p-name"></h2><p id="p-position"></p></div>
+     <div class="hero"><div id="placeholder">作品图片未提供</div><img id="image" alt="代表作品"><small id="p-scope"></small></div>
+   </div>
+   <div class="features" id="works"></div>
+   <section class="reach">
+     <div class="heading"><h3>内容表现</h3><span id="period"></span></div>
+     <div class="numbers" id="numbers"></div>
+     <p id="basis"></p>
+     <div class="graphic"><div><b id="population"></b><span id="share"></span></div><div class="range"><div id="fill"></div></div></div>
+   </section>
+   <div class="prices">
+     <div class="heading"><h3>合作方式</h3><span id="offer"></span></div>
+     <div id="choices"></div>
+     <p id="p-rights"></p>
+   </div>
+   <footer><b>商务联系</b><strong id="p-contact"></strong></footer>
+ </section>
+</div>
+<div id="extra" class="fit" hidden>
+ <section class="paper" id="back" aria-label="口径附表">
+   <div class="mast"><strong>数据口径附表</strong><span class="marker"></span><em>02</em></div>
+   <h2 id="backname"></h2>
+   <p class="backinfo" id="backinfo"></p>
+   <table><thead><tr><th>项目</th><th>数据</th><th>统计范围与复算方式</th></tr></thead><tbody id="measures"></tbody></table>
+   <p id="source"></p>
+   <p class="smallprint">所有百分比保留两位小数。互动按次数合计，同一人可贡献多次，比例可能超过 100%。日期或统计口径不全时暂不计算。数据由创作者提供，发稿前请与同周期原始报表逐项核对。</p>
+   <footer><b>商务联系</b><strong id="backcontact"></strong></footer>
+ </section>
+</div>
+<p id="toast" role="status"></p>
+</div>
+</section>
+</main>
+<dialog id="confirm">
+<h2 id="ask"></h2>
+<p>当前修改会被替换。需要保留时，请先保存草稿。</p>
+<form method="dialog"><button value="no">取消</button><button value="yes" class="ink">继续</button></form>
+</dialog>
+</body></html>

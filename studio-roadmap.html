@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工作室投入路线图 · 从双路 E5 到独立生产节点 — AINav</title>
+<meta name="description" content="用现有设备接第一单，按真实回款、租用成本和产能决定何时加卡、分机或选大内存 Mac。含 30 天练习、四阶段清单和回收期试算。">
+<link rel="canonical" href="https://aiv123.com/studio-roadmap.html">
+<link rel="stylesheet" href="imagination.css"><link rel="stylesheet" href="studio-roadmap.css">
+<script>window.PROJECTS=[];</script>
+<script defer src="projects-creator.js"></script><script defer src="projects-ops.js"></script><script defer src="projects-studio.js"></script>
+<script defer src="project-book.js"></script><script defer src="blender-hardware-data.js"></script>
+<script defer src="studio-roadmap-core.js"></script><script defer src="studio-roadmap.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a href="index.html" class="brand">AINav</a><h1>工作室投入路线图</h1>
+<nav><a href="studio-projects.html">接单项目库</a><a href="studio-lab.html">实战工坊</a><a href="local-studio.html">算力池</a><a href="blender-hardware.html">购机对比</a></nav></div></header>
+<main class="wrap">
+<section class="route-cover">
+  <div><small>双路 E5-2699 v3　/　128GB 主存</small><h2>先让订单养机器，<br>再让机器扩大产能。</h2>
+  <p>先用已有的设备交付一单。等你知道每月在哪一步花了多少钱，再决定加卡、分机，还是继续按需租用。</p>
+  <a href="radio-run.html">看收音机交付实录 →</a>　<a href="#task">制定本月计划 ↓</a><button class="download" id="save">下载执行清单 ↓</button></div>
+  <div class="samples">
+    <a href="studio-lab.html#blender"><img src="studio-examples/blender/upgrade-test/sample/product.jpg" alt="本机渲染桌面收音机"><span>建模交付　试报 ¥899</span></a>
+    <a href="studio-lab.html#media-radio"><img src="studio-examples/radio-media/01.jpg" alt="由同一模型制作的图文样稿"><span>图文再用　试报 ¥499</span></a>
+    <p>同一份模型，两次交付机会。先确认复用权限，再单独约定第二项服务。价格为示例。</p>
+  </div>
+</section>
+<noscript>请启用 JavaScript 试算，或直接<a href="studio-lab.html#blender">查看建模样例</a>。</noscript>
+<section id="task">
+  <div class="sectionhead"><div><h2>现在走到哪一步？</h2><p>点击阶段查看任务。前三步按瓶颈推进，Mac 是可选分支。</p></div>
+    <label for="project" class="project">用哪个项目练习<select id="project"></select></label>
+  </div>
+  <div class="track" role="group" aria-label="选择待评估的投入阶段">
+    <button data-step="start"><span>01　起步</span><b>复用老主机</b><small>新增硬件 ¥0</small></button>
+    <button data-step="gpu"><span>02　加速</span><b>增加一块独显</b><small>先比同单租金</small></button>
+    <button data-step="node"><span>03　扩产</span><b>独立生产节点</b><small>先查排队原因</small></button>
+    <button data-step="mac"><span>04　可选</span><b>大内存 Mac</b><small>先测容量与兼容</small></button>
+  </div>
+  <div class="paper plan">
+    <div class="how">
+      <small id="timing"></small><h3 id="headline"></h3><p id="purpose"></p>
+      <div id="pipeline" aria-label="建议的设备与工作分配"></div>
+      <div id="moves"></div>
+      <div id="resources" class="row"></div>
+    </div>
+    <aside>
+      <div class="between"><h3>本阶段验收</h3><b id="progress"></b></div><div id="checks"></div>
+      <p id="hold"></p>
+      <label for="note">记录证据和复查时间</label><textarea id="note" rows="3" maxlength="600" placeholder="例如，周五拿最复杂的三帧试机，记下费时、费用和报错。"></textarea>
+      <small id="storage" role="status"></small>
+      <button id="next" class="go">下一步</button>
+    </aside>
+  </div>
+</section>
+<section class="ledger" id="ledger">
+  <div class="sectionhead"><div><h2>这类订单实际留下了多少钱？</h2><p>只看所选项目在本浏览器的回款登记，按登记时间分两期。手填记录未经平台核验。</p></div><a id="track" href="studio-projects.html?panel=track#blender">登记与核对回款 →</a></div>
+  <div class="paper">
+    <div class="figures" id="history"></div>
+    <p id="history-note"></p>
+    <details id="combo"><summary>看收音机两项合报的试算 · ¥1,398</summary>
+      <p>外观建模 ¥899，复用获授权的成品模型做三张图文 ¥499。按人工 9 小时 × ¥60、其他成本 ¥90、渠道费 10% 计算，总成本 ¥769.80，预计税前结余 ¥628.20。未发生实际交易。</p>
+      <p><a href="radio-run.html#ledger">加上招商提案，再算一笔 →</a> 本轮实录把自用获客和代做提案分开算，另计招商人工与估算电费。</p>
+      <p><a href="studio-examples/proposals/radio-quote.md" download>客户报价草案 ↓</a>　<a href="studio-examples/proposals/radio-internal.md" download>内部成本与洽谈清单 ↓</a></p>
+    </details>
+    <div class="row"><a id="quote" href="studio-projects.html?panel=quote#blender">改报价与工时 →</a><a id="traffic" href="traffic.html?project=blender#week">制定首周获客计划 →</a><a id="practice" href="studio-lab.html#blender">打开对应样品 →</a></div>
+  </div>
+</section>
+<section id="math">
+  <div class="sectionhead"><div><h2>这台设备能替我省下多少钱？</h2><p>按一份验收合格的成品比较。没付过外包费、旧机也能交的订单，省下的费用填 0。</p></div>
+    <div class="mode" role="group" aria-label="测算数据"><button id="own">我的数据</button><button id="demo">看模拟账</button></div>
+  </div>
+  <div class="paper cost-grid">
+    <div>
+      <label for="option">待比较的方案<select id="option"></select></label>
+      <p class="basis"><span id="price-note"></span> <a id="source" href="blender-hardware.html">价格来源 ↗</a></p>
+      <div id="fields" class="fields"></div>
+      <p class="basis">净投入含电源、散热、接线、迁移等必要开支，减掉旧件实际回收款。只统计受这次升级影响的单，不要重复算已经被上一台设备省掉的费用。</p>
+      <details id="extra"><summary>设备还可以多接已确认的订单</summary>
+        <div id="more-fields" class="fields"></div><small>新增单数取已确认需求和可交付余量的较小值。余量要考虑审稿、返修和交期。每单净贡献已扣新增人工、渠道、用电及其他支出。</small></details>
+    </div>
+    <div class="report" aria-live="polite">
+      <small id="mode"></small><h3 id="verdict"></h3><p id="reason"></p>
+      <dl id="outputs"></dl>
+      <p id="calc-note"></p><a href="local-studio.html?plan=pool#builder">拆到每台机器算产能 →</a>
+    </div>
+  </div>
+  <details class="formula"><summary>核算公式、试算假设与局限</summary>
+    <p>月净增益 ＝ 受益老单量 ×（每单可避免费用 − 单均新增成本）＋ 可接新增单量 × 新单净贡献 − 新增月固定费。回收月数按净投入除以正的月净增益向上取整。没有正增益时不推算回收期。</p>
+    <p>假设老单和新需求均降至六成，分别向下取整，自有产能、价格和固定费不变。24 个月和六成情境仅用于试算，可按业务调整期限。月数未考虑融资、税务、残值或订单波动。空等时间不直接折成现金。</p>
+    <p>价格沿用<a href="blender-hardware.html#compare">购机页 2026-12-30 快照</a>，显卡为挂牌样本，PC 为预算，苹果按相应配置。清单中的试验数量与日期为练习建议。</p>
+  </details>
+</section>
+</main>
+<footer class="wrap between"><span>进度按项目保存在此浏览器。请使用业务代号，不要写客户隐私。</span><a href="studio-playbook.html">工作室 60 问 →</a></footer>
+</body>
+</html>

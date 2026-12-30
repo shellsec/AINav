@@ -1,0 +1,50 @@
+{
+  "model": "Qwen3-0.6B-GGUF Q8_0",
+  "sha256": "9465E63A22ADD5354D9BB4B99E90117043C7124007664907259BD16D043BB031",
+  "bytes": 639446688,
+  "source": "https://modelscope.cn/models/Qwen/Qwen3-0.6B-GGUF/resolve/master/Qwen3-0.6B-Q8_0.gguf",
+  "firstAttempt": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf",
+  "steps": [
+    {
+      "id": "runtime-fetch",
+      "start": "2026-12-30T02:34:38.156Z",
+      "end": "2026-12-30T02:36:17.522Z",
+      "ms": 99366,
+      "status": "cached",
+      "note": "拉取 node-llama-cpp 及 Windows x64 预编译包。npm 向上查找了外层项目，随后已改为独立临时目录安装并撤回外层依赖。"
+    },
+    {
+      "id": "model-source-1",
+      "start": "2026-12-30T02:34:38.193Z",
+      "end": "2026-12-30T02:39:06.748Z",
+      "ms": 268555,
+      "status": "stopped",
+      "note": "Hugging Face 下载慢，部分分段请求超时。改用官方第二下载源后主动停止。"
+    },
+    {
+      "id": "model-source-2",
+      "start": "2026-12-30T02:36:39.601Z",
+      "end": "2026-12-30T02:39:47.611Z",
+      "ms": 188010,
+      "status": "ok",
+      "note": "ModelScope 官方文件，分段下载、组装成功，SHA256 与 Hugging Face 官方记录相符。"
+    },
+    {
+      "id": "runtime-offline",
+      "start": "2026-12-30T02:37:05.881Z",
+      "end": "2026-12-30T02:37:07.685Z",
+      "ms": 1804,
+      "status": "retry",
+      "note": "离线缓存缺少 bytes，改为优先读缓存并联网补齐。"
+    },
+    {
+      "id": "runtime-local",
+      "start": "2026-12-30T02:37:25.017Z",
+      "end": "2026-12-30T02:37:30.583Z",
+      "ms": 5566,
+      "status": "ok",
+      "note": "安装到独立临时目录。"
+    }
+  ],
+  "note": "首次环境准备与下载并行，计时有交叠，不能相加。推理另见 llm.json。"
+}

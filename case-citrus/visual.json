@@ -1,0 +1,136 @@
+{
+  "model": "U²-NetP + Depth Anything V2 Small + LCM DreamShaper v7 INT8",
+  "engine": "ONNX Runtime CPU + C++ OpenMP + OpenVINO",
+  "device": "CPU",
+  "method": "实拍分割、相对深度、三维布景、接触阴影，第 5 张使用本地扩散背景",
+  "start": "2026-12-30T03:44:03.606+00:00",
+  "end": "2026-12-30T03:44:35.420+00:00",
+  "seconds": 31.8153,
+  "shots": [
+    {
+      "id": 1,
+      "title": "青影展台",
+      "path": "photos/01.jpg",
+      "seconds": 0.7433
+    },
+    {
+      "id": 2,
+      "title": "近看纹理",
+      "path": "photos/02.jpg",
+      "seconds": 0.7195
+    },
+    {
+      "id": 3,
+      "title": "窗边午后",
+      "path": "photos/03.jpg",
+      "seconds": 0.6855
+    },
+    {
+      "id": 4,
+      "title": "暖调几何",
+      "path": "photos/04.jpg",
+      "seconds": 0.292
+    },
+    {
+      "id": 5,
+      "title": "自然天光",
+      "path": "photos/05.jpg",
+      "seconds": 0.3144
+    },
+    {
+      "id": 6,
+      "title": "微距细节",
+      "path": "photos/06.jpg",
+      "seconds": 0.3218
+    }
+  ],
+  "steps": [
+    {
+      "name": "U²-NetP · 轮廓提取",
+      "start": "2026-12-30T03:44:03.637+00:00",
+      "end": "2026-12-30T03:44:04.630+00:00",
+      "seconds": 0.9931
+    },
+    {
+      "name": "Depth Anything V2 Small · 相对深度",
+      "start": "2026-12-30T03:44:04.630+00:00",
+      "end": "2026-12-30T03:44:06.495+00:00",
+      "seconds": 1.8649
+    },
+    {
+      "name": "生成场景底图",
+      "start": "2026-12-30T03:44:07.122+00:00",
+      "end": "2026-12-30T03:44:30.449+00:00",
+      "seconds": 23.3277
+    },
+    {
+      "name": "编译本机渲染器",
+      "start": "2026-12-30T03:44:30.450+00:00",
+      "end": "2026-12-30T03:44:32.342+00:00",
+      "seconds": 1.8924
+    },
+    {
+      "name": "青影展台",
+      "start": "2026-12-30T03:44:32.342+00:00",
+      "end": "2026-12-30T03:44:33.085+00:00",
+      "seconds": 0.7433
+    },
+    {
+      "name": "近看纹理",
+      "start": "2026-12-30T03:44:33.085+00:00",
+      "end": "2026-12-30T03:44:33.805+00:00",
+      "seconds": 0.7195
+    },
+    {
+      "name": "窗边午后",
+      "start": "2026-12-30T03:44:33.805+00:00",
+      "end": "2026-12-30T03:44:34.491+00:00",
+      "seconds": 0.6855
+    },
+    {
+      "name": "暖调几何",
+      "start": "2026-12-30T03:44:34.491+00:00",
+      "end": "2026-12-30T03:44:34.783+00:00",
+      "seconds": 0.292
+    },
+    {
+      "name": "自然天光",
+      "start": "2026-12-30T03:44:34.783+00:00",
+      "end": "2026-12-30T03:44:35.097+00:00",
+      "seconds": 0.3144
+    },
+    {
+      "name": "微距细节",
+      "start": "2026-12-30T03:44:35.097+00:00",
+      "end": "2026-12-30T03:44:35.420+00:00",
+      "seconds": 0.3218
+    }
+  ],
+  "segment": {
+    "width": 1757,
+    "height": 1173,
+    "foot": 0.324417,
+    "span": 0.283671,
+    "center": 0.358136,
+    "box": [
+      352,
+      246,
+      1757,
+      1173
+    ],
+    "maskCoverage": 0.2626,
+    "sky": 384
+  },
+  "plate": {
+    "model": "LCM DreamShaper v7 INT8",
+    "device": "OpenVINO Runtime CPU",
+    "width": 384,
+    "steps": 4,
+    "seed": 907,
+    "guidance": 8,
+    "prompt": "photo, soft focus citrus grove, dreamy green leaves along the edges, warm morning sunshine, outdoor garden, circular shimmering golden light bokeh, bright and airy, botanical background, shallow depth of field, lush pastel greens, backlit",
+    "compileSeconds": 14.3577,
+    "inferenceSeconds": 8.4349
+  },
+  "warning": "六张图沿用同一实拍视角。请复核边缘、颜色和商品文字。"
+}

@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
-  <title>决策模型 — System One / 结构化决策 · Jev · Laya — AINav</title>
-  <meta name="description" content="决策模型专题：不生成聊天文本，专做分类、路由、打分、是否分支。闭源云 API（Jev）与开源权重（Laya、NanoJev）对照。">
+  <title>MOBIUS-1 Flash 与工单决策测试台 · Jev、Laya — AINav</title>
+  <meta name="description" content="输入一条客户需求，试验订单分类、返修与分流。对照 MOBIUS-1 Flash 的三档显存、官方评测和本地部署方法，了解 Jev 与 Laya。">
   <link rel="canonical" href="https://aiv123.com/decision-model-plan.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="决策模型 — System One / 结构化决策">
-  <meta property="og:description" content="给程序用的快决策层：Jev 云 API，Laya 等开源权重。聊天与写代码仍用 LLM。">
+  <meta property="og:title" content="MOBIUS-1 Flash 与工单决策测试台">
+  <meta property="og:description" content="从客户原话到接单判断。试试四类工作室业务，核对显存需求、决策置信度和部署方式。">
   <meta property="og:url" content="https://aiv123.com/decision-model-plan.html">
   <meta property="og:site_name" content="AINav">
   <meta name="twitter:card" content="summary">
@@ -134,9 +134,22 @@
     .cp-foot-block ul { margin: 0; padding-left: 1.15rem; }
     .cp-foot-block li { margin-bottom: 0.28rem; }
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8FBWRX4N"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2B8FBWRX4N');</script>
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2d49f38b39c743ac80b6d6b9ff99494d"}'></script>
+  <link rel="stylesheet" href="decision-gate.css">
+  <script defer src="studio-transfer.js"></script>
+  <script defer src="decision-gate.js"></script>
+  <script>
+    if (["aiv123.com","www.aiv123.com"].includes(location.hostname)) {
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=function(){dataLayer.push(arguments)};
+      gtag('js',new Date());gtag('config','G-2B8FBWRX4N');
+      var analytics=document.createElement('script');
+      analytics.src="https://www.googletagmanager.com/gtag/js?id=G-2B8FBWRX4N";
+      var beacon=document.createElement('script');
+      beacon.src="https://static.cloudflareinsights.com/beacon.min.js";
+      beacon.dataset.cfBeacon='{"token": "2d49f38b39c743ac80b6d6b9ff99494d"}';
+      document.head.append(analytics,beacon);
+    }
+  </script>
 </head>
 <body>
   <div class="cp-top">
@@ -151,10 +164,113 @@
   </div>
 
   <div class="cp-wrap">
-    <h1>决策模型</h1>
-    <p class="cp-subtitle">System One / 结构化决策：给软件用的快决策层，不是聊天机器人。有闭源云 API，也有开源权重可自托管。</p>
-    <p class="cp-related">日常旗舰聊天与编码看 <a href="model-plan.html">模型选型</a>；Agent 编排看 <a href="agent-plan.html">Agent 横评</a>；按量推理云看百科「AI 模型 API」。</p>
-    <p class="cp-updated-line"><span class="cp-updated">最后更新：2026-09-23</span></p>
+    <div class="dg-breadcrumb"><h1>决策模型</h1><a href="#mobius-hardware">显存和部署</a><a href="#decision-basics">Jev 与 Laya</a><a href="studio-lab.html">工作室实战 ↗</a></div>
+
+    <section id="mobius" aria-labelledby="dg-heading">
+      <div class="dg-intro">
+        <div>
+          <div class="dg-kicker">SEMANTIC ROUTER LABS　 ·　 8.39B　 /　 Apache 2.0</div>
+          <h2 id="dg-heading">MOBIUS-1 Flash</h2>
+          <p>客户发来一句话，应该安排制作、转交其他业务，还是先追问？把订单分类、规格检查和文案核对放到生成之前。</p>
+          <div class="dg-row"><a href="https://huggingface.co/vllm-sr/mobius-1-flash" target="_blank" rel="noopener noreferrer">官方模型卡 ↗</a><a href="#mobius-hardware">12 / 16 / 24 GB 选型 ↓</a><a href="workflows/product/mobius-local.md">本机接入说明</a></div>
+        </div>
+        <svg viewBox="0 0 436 162" class="dg-map" role="img" aria-label="客户原话进入检验节点，分为安排制作、补充信息和转交业务三条路径">
+          <g fill="none" stroke-width="2">
+            <path stroke="#76d9ff" d="M13 81H210"/>
+            <path stroke="#60d8bb" d="M209 81C291 81 266 25 338 25"/>
+            <path stroke="#ffb563" d="M209 81H338"/>
+            <path stroke="#b4abff" d="M209 81C291 81 266 137 338 137"/>
+            <circle cx="173" cy="81" r="53" stroke="#235176" fill="#0b2743"/>
+            <circle cx="173" cy="81" r="45" stroke="#407c9d" stroke-dasharray="2 5"/>
+            <path stroke="#97ebf2" stroke-width="7" d="M173 81C149 40 125 69 140 92Q153 108 173 81C197 40 221 69 206 92Q193 108 173 81Z"/>
+          </g>
+          <circle cx="15" cy="81" r="5" fill="#76d9ff"/>
+          <circle cx="338" cy="25" r="5" fill="#60d8bb"/><circle cx="338" cy="81" r="5" fill="#ffb563"/><circle cx="338" cy="137" r="5" fill="#b4abff"/>
+          <g font-size="15" font-weight="600"><text x="22" y="66" fill="#c4edff">客户原话</text><text x="356" y="30" fill="#60d8bb">可制作</text><text x="356" y="86" fill="#ffb563">待复核</text><text x="356" y="142" fill="#c9c0ff">转业务</text></g>
+        </svg>
+      </div>
+      <div class="dg-test">
+        <form id="dg-form">
+          <h3>工单决策测试台</h3>
+          <div class="dg-samples" aria-label="载入订单示例">
+            <button type="button" data-sample="product">商品上新</button>
+            <button type="button" data-sample="review">文案夸大</button>
+            <button type="button" data-sample="drama">微短剧</button>
+            <button type="button" data-sample="game">H5 游戏</button>
+            <button type="button" data-sample="shop">小程序</button>
+            <button type="button" data-sample="blender">三维建模</button>
+          </div>
+          <label for="dg-brief">客户原话</label>
+          <textarea id="dg-brief" rows="3" required minlength="3" maxlength="600" spellcheck="false" placeholder="请只填脱敏后的订单内容"></textarea>
+          <label for="dg-copy">待核对文案 <span>选填</span></label>
+          <textarea id="dg-copy" rows="2" maxlength="600" spellcheck="false" placeholder="例如写了原话没有说明的产地、价格或功效"></textarea>
+          <div class="dg-submit">
+            <select id="dg-engine" aria-label="选择判断方式">
+              <option value="demo">浏览器规则预览</option>
+              <option value="qwen">本机千问</option>
+              <option value="mobius">本机 MOBIUS-1 Flash</option>
+            </select>
+            <button type="submit" id="dg-send">检查工单</button>
+          </div>
+          <p id="dg-mode"></p>
+          <noscript>请启用 JavaScript 使用测试台。下方可直接查阅显存和部署说明。</noscript>
+        </form>
+        <div class="dg-result" aria-live="polite" aria-atomic="true">
+          <span id="dg-run-label">等待检查</span>
+          <h3 id="dg-action">判断结果</h3>
+          <div class="dg-metrics"><div>业务方向<b id="dg-route">—</b></div><div>置信度<b id="dg-score">—</b></div><div>本次耗时<b id="dg-seconds">—</b></div></div>
+          <ul id="dg-reasons"></ul>
+          <details id="dg-raw" hidden><summary>查看返回字段</summary><pre id="dg-json"></pre></details>
+          <a id="dg-next" href="studio-lab.html">打开工作室 ↗</a>
+          <a id="dg-split" href="harness-lab.html" hidden>转到多 Agent 工作台 ↗</a>
+          <p>只返回判断建议。原文不会带到案例页，也不会自动启动制作、发送或收款。</p>
+        </div>
+      </div>
+      <div class="dg-note"><b>何时交人复核</b>　MOBIUS 的分类置信度低于 0.85，或额外要求、文案缺少依据任一判断的“是”概率达到 0.50，先暂停。这些是本站试验阈值。先给历史工单人工标注，再按业务比较误放和漏放，切勿把 0.85 当成正确率承诺。金额、授权和外发单独审核。</div>
+      <div class="dg-local" id="local-run">
+        <h3>同一台 CPU，五张工单与新增建模测试</h3>
+        <p>双路 Xeon E5-2699 v3 · 128 GB 内存。2026 年 12 月 30 日，用浏览器依次提交最初的五个样例。蓝绿色条表示 MOBIUS 文本服务已启动后的处理时间，含本机请求与规则。两条商品单各带一段待核文案。</p>
+        <div class="dg-bench" aria-label="五单 MOBIUS 本机实测耗时">
+          <div><b>商品上新</b><span><i style="width:98.25%"></i></span><strong>19.65 秒</strong><em>可安排制作</em></div>
+          <div><b>文案夸大</b><span><i style="width:96.37%"></i></span><strong>19.27 秒</strong><em>拦下待复核</em></div>
+          <div><b>微短剧</b><span><i style="width:59.49%"></i></span><strong>11.90 秒</strong><em>转短剧组</em></div>
+          <div><b>H5 游戏</b><span><i style="width:57.49%"></i></span><strong>11.50 秒</strong><em>转游戏组</em></div>
+          <div><b>小程序</b><span><i style="width:58.39%"></i></span><strong>11.68 秒</strong><em>转小程序组</em></div>
+        </div>
+        <p><b>为什么分类很准也要暂停？</b>　台灯单有 99.80% 的分类置信度，但文案新增了“进口、百分之百护眼、终身保修”。模型给出缺少依据的概率 99.95%，规则也命中了这四处。此时应向客户索取凭证或删改文案。</p>
+        <p>这次用 INT4 文本核心、24 线程和 FP32 运算。服务冷启动另计约 28 秒。样本各测一次，只用于验证流程，无法推出业务正确率。没有验证视觉、扩展或与官方 GPU 的输出一致性。</p>
+        <p><b>新增三维建模分流。</b>　同一收音机需求，千问用时 4.12 秒，MOBIUS 用时 13.64 秒，两者均正确转交建模。前两轮 MOBIUS 返回 503，其中一次与渲染重叠，原因尚未确认。渲染结束后通过页面复测成功。<a href="workflows/harness/blender-decision.json">查看原始记录</a>　<a href="studio-lab.html#blender">看建模交付物</a></p>
+        <div class="dg-row"><a href="case-citrus/decisions.json">本机原始记录 ↗</a><a href="workflows/product/mobius-local.md">复现 CPU 部署 ↗</a><a href="studio-lab.html#proof">看整单耗时 ↗</a><a href="harness-lab.html#orca-run">分流之后怎么做 ↗</a></div>
+      </div>
+      <details class="dg-guide dg-observed">
+        <summary>本机千问实测约 4.1–4.8 秒，哪一单需要规则纠正？</summary>
+        <p>2026 年 12 月 30 日在双路 Xeon E5-2699 v3 上，浏览器分别提交最初五个样单。每次启动独立的 Qwen3-0.6B Q8_0 进程，计时包含加载模型、分类与后端规则处理，未计入制作和网络往返。</p>
+        <ul>
+          <li>商品上新用时 4.52 秒，可安排制作。夸大文案用时 4.83 秒，规则发现“百分之百”没有原文依据，要求复核。</li>
+          <li>微短剧用时 4.27 秒，门店小程序用时 4.45 秒，分流到相应业务。</li>
+          <li>H5 游戏用时 4.12 秒，千问最初归为“其他”，后端按“小游戏”修正。展开返回字段可比较模型初判和最终结论。</li>
+        </ul>
+        <p>每条只试了一次，只用于检查流程。商品制作台默认采用千问和规格规则。MOBIUS 适用于需要额外分类置信度、文案依据和范围判断的工单。两条路线都要人工终审。</p>
+      </details>
+      <h3 id="mobius-hardware">同一模型，三种显存预算</h3>
+      <p class="dg-explain"><a href="https://vllm-sr.ai/docs/model-runtime/supported-models/mobius/overview/">官方参数表</a>列出 8.39B 参数。<a href="https://huggingface.co/collections/vllm-sr/mobius-10">模型集合</a>中 Hugging Face 显示为 8B，作者将其归入 9B 档，两者指同一款 Flash。下图条形长度按加载全部六个扩展后的内存占用对比。</p>
+      <div class="dg-sizes">
+        <article><h4><a href="https://huggingface.co/vllm-sr/mobius-1-flash-INT4">INT4 ↗</a> <b>12 GB</b></h4><div class="dg-rail"><i style="width:52%"></i></div>权重 6.4 GiB · 全扩展 9.4 GiB<br>单题 103 ms · 64 题 309 ms<br>Decision Bench　92.3%</article>
+        <article><h4><a href="https://huggingface.co/vllm-sr/mobius-1-flash-FP8">FP8 ↗</a> <b>16 GB</b></h4><div class="dg-rail"><i style="width:65%"></i></div>权重 9.2 GiB · 全扩展 11.8 GiB<br>单题 70 ms · 64 题 222 ms<br>Decision Bench　92.8%</article>
+        <article><h4><a href="https://huggingface.co/vllm-sr/mobius-1-flash">BF16 ↗</a> <b>24 GB</b></h4><div class="dg-rail"><i style="width:100%"></i></div>权重 15.7 GiB · 全扩展 18.1 GiB<br>单题 102 ms · 64 题 309 ms<br>Decision Bench　93.1%</article>
+      </div>
+      <p class="dg-explain"><a href="https://huggingface.co/vllm-sr/mobius-1-flash/blob/main/EVALUATION.md">官方评测条件 ↗</a>　以上为发布方在一张 AMD MI325X 上、约 2,000 token 同一份材料、单请求的延迟中位数。准确率取自 1,071 题。显存档位来自限制可用内存后跑 500 次混合请求的结果，实际还要看显卡架构、量化支持、并发和输入长度。本站未在消费显卡上复测这些数据。</p>
+      <details class="dg-guide">
+        <summary>部署路线、九类判断与本地试验范围</summary>
+        <p><strong>模型原理</strong>　32 层网络把中间 12 层再运行一次，形成 44 层计算深度。输入可含文字、图片、视频或 PDF。分类、是非题、分级评分用于派单。字段与片段抽取、事实核验、关系识别适合核对报价和文案。目标框和跟踪适合检查画面中的商品位置。</p>
+        <p><strong>先单机试题</strong>　按<a href="https://huggingface.co/vllm-sr/mobius-1-flash#quick-start">官方示例</a>准备 PyTorch 与 Transformers 5.17 以上版本，在隔离环境中核对模型仓库自定义代码和版本，再通过 <code>AutoModel</code> 的 <code>decide()</code> 试跑。将同一批订单在三种精度下重复测试，分别记录错误去向、漏检和耗时。</p>
+        <p><strong>再接工作室</strong>　按<a href="workflows/product/mobius-local.md">本机 CPU 部署说明</a>安装单独的 Python 环境并启动<a href="workflows/product/mobius_api.py" download>文本决策服务</a>。工作室从 <code>127.0.0.1:8899/v1/decisions</code> 读取结果。打开 <a href="http://127.0.0.1:8791/decision-model-plan.html#mobius" rel="noreferrer">本地测试台</a>，选择 MOBIUS 后运行判断。服务未启动会显示失败，可手动换用千问或浏览器规则。多模型网关可另参考 <a href="https://vllm-sr.ai/docs/model-runtime/supported-models/mobius/mobius-1-flash/">vLLM Semantic Router</a>。</p>
+        <p><strong>本页范围</strong>　只测试文字工单和可选文案。这里不会向模型提交实拍图或成片，也不据此认证图物相符。浏览器规则只是关键词示范。千问是另一条本地推理路线。只有明确选择 MOBIUS 并成功返回的记录才可视为本机 MOBIUS 结果。</p>
+      </details>
+    </section>
+
+    <h2 id="decision-basics" class="cp-section-hd">其他决策模型与使用场景</h2>
+    <p class="cp-related">了解 <a href="model-plan.html">生成模型选型</a> 和 <a href="agent-plan.html">Agent 编排</a>。下方 Jev、Laya 和 NanoJev 保留各自资料日期。</p>
 
     <div class="cp-notice">
       <div class="cp-notice-head">这类模型是什么</div>
@@ -170,7 +286,7 @@
 
     <div class="cp-legend">
       <span><span class="cp-badge badge-overseas">闭源云 API</span> Jev（TypeSafe）</span>
-      <span><span class="cp-badge badge-rec">开源权重</span> Laya（Apache 2.0）· NanoJev</span>
+      <span><span class="cp-badge badge-rec">开源权重</span> <a href="#mobius">MOBIUS-1 Flash</a> · Laya · NanoJev</span>
       <span><span class="cp-badge badge-skip">聊天请用 LLM</span></span>
     </div>
 

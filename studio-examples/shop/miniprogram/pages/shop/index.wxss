@@ -1,0 +1,45 @@
+page{background:#fffefa;color:#173f30;font-size:28rpx;line-height:1.4}
+button{background:none;color:inherit;padding:0;border:0;margin:0;font-size:inherit;line-height:1.5;border-radius:0}
+button::after{border:none}
+button[disabled]{color:inherit;opacity:.72}
+.bold{font-weight:700}
+.screen{display:flex;flex-direction:column;height:100vh}
+.header,.section,.pay,.qty,.row,.brand{display:flex;align-items:center}
+.header,.section,.pay{justify-content:space-between}
+.header{height:106rpx;padding:0 38rpx;flex:none}
+.brand{font-weight:900;font-size:40rpx;letter-spacing:-2rpx}
+.mark{position:relative;height:43rpx;width:46rpx;background:#fe7822;border-radius:44% 48% 52% 49%;transform:rotate(-10deg);margin:4rpx 18rpx 0 0}
+.mark::before{content:"";position:absolute;top:-12rpx;right:-6rpx;width:26rpx;height:16rpx;background:#19523b;border-radius:99% 2%}
+.store,.history{font-size:23rpx;color:#3b604c}
+.history{font-weight:600;border-bottom:1px solid}
+.back{color:#1d6242;font-weight:600}
+.main{flex:1;height:0}
+.body{padding:0 32rpx}
+.hero{position:relative;overflow:hidden;background:#ffd45e;border-radius:32rpx;padding:39rpx 32rpx;height:258rpx;box-sizing:border-box;font-size:23rpx}
+.hero image{position:absolute;width:44%;height:100%;top:0;right:0;transform:rotate(-8deg)}
+.kicker{font-size:25rpx;font-weight:bold;letter-spacing:2rpx}
+.heading{font-size:58rpx;line-height:1.25;margin:10rpx 0 16rpx;letter-spacing:-2rpx;font-weight:900}
+.section{height:86rpx;color:#6c7367;font-size:23rpx}
+.section .bold{font-size:31rpx;color:#173f30}
+.row{padding:20rpx 0;border-top:1px solid #e9eade}
+.pic{width:132rpx;height:130rpx;padding:5rpx;box-sizing:border-box;background:#fff3dd;border-radius:24rpx}
+.pear{background:#eff4dc}
+.peach{background:#ffebe5}
+.spec{flex:1;margin-left:19rpx}
+.spec .bold{font-size:29rpx}
+.sub{font-size:21rpx;color:#666f61;white-space:nowrap;margin:4rpx 0 6rpx}
+.price{font-size:31rpx;font-weight:bold;color:#bc431d}
+.qty{font-weight:700}
+.qty text{margin:0 13rpx}
+.qty button{border-radius:50%;width:62rpx;height:62rpx;font-size:44rpx;line-height:58rpx;color:#174735;background:#e8f0e6}
+.qty .plus{background:#174735;color:white}
+.check{text-align:right}
+.notice{text-align:center;font-size:22rpx;margin:18rpx 0 24rpx;color:#717869}
+.footer{flex:none;padding:12rpx 27rpx 24rpx;padding-bottom:calc(22rpx + env(safe-area-inset-bottom))}
+.pay{background:#174735;color:white;padding:12rpx 12rpx 12rpx 34rpx;border-radius:80rpx}
+.pay text{font-size:25rpx;color:#ecf3dc}
+.pay .sum{font-size:38rpx;margin-left:16rpx;color:white;font-weight:700}
+.pay button{background:#ffd45e;color:#163c28;min-width:230rpx;padding:0 28rpx;height:88rpx;line-height:88rpx;border-radius:48rpx;font-weight:800}
+.receipt,.location{text-align:center;border-radius:32rpx;background:#fff2c3;padding:32rpx 20rpx}
+.number{letter-spacing:10rpx;font-size:79rpx;line-height:1.28;font-weight:bold}
+.location{padding:30rpx 0;font-size:29rpx;font-weight:bold}

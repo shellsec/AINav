@@ -1,0 +1,69 @@
+{
+  "start": "2026-12-30T03:44:35.660+00:00",
+  "model": "Kokoro-82M v1.0 ONNX INT8",
+  "voice": "zf_xiaoxiao",
+  "engine": "ONNX Runtime 1.20.1",
+  "device": "CPU",
+  "threads": 6,
+  "frontend": "Misaki zh + jieba + pypinyin",
+  "speed": 0.93,
+  "parts": [
+    {
+      "start": "2026-12-30T03:44:40.914+00:00",
+      "end": "2026-12-30T03:44:47.506+00:00",
+      "elapsedS": 6.593,
+      "text": "阳光透过窗户洒在桌面上。",
+      "phonemes": "ja↗ŋkwa→ŋ tʰou↘kwo↘ ꭧʰwa→ŋxu↘ sa↓ ʦai↘ ꭧwo→mjɛ↘nʂa↘ŋ."
+    },
+    {
+      "start": "2026-12-30T03:44:47.585+00:00",
+      "end": "2026-12-30T03:44:52.741+00:00",
+      "elapsedS": 5.1562,
+      "text": "我轻轻咬了一口蜜橘。",
+      "phonemes": "wo↓ ʨʰi→ŋʨʰi→ŋ jau↓lɤi↘kʰou↓ mi↘ʨy↗."
+    },
+    {
+      "start": "2026-12-30T03:44:52.854+00:00",
+      "end": "2026-12-30T03:44:58.762+00:00",
+      "elapsedS": 5.9086,
+      "text": "清新的蜜橘香，自然的味道。",
+      "phonemes": "ʨʰi→ŋɕi→n tɤ mi↘ʨy↗ ɕja→ŋ, ʦɨ↘ɻa↗n tɤ wei↘tau↘."
+    }
+  ],
+  "segments": [
+    {
+      "text": "阳光透过窗户洒在桌面上。",
+      "start": 0.36,
+      "end": 3.2283,
+      "rawS": 3.725,
+      "mixS": 0.0781,
+      "tempo": 0.91
+    },
+    {
+      "text": "我轻轻咬了一口蜜橘。",
+      "start": 5.36,
+      "end": 7.3888,
+      "rawS": 2.95,
+      "mixS": 0.1136,
+      "tempo": 0.91
+    },
+    {
+      "text": "清新的蜜橘香，自然的味道。",
+      "start": 10.36,
+      "end": 12.9561,
+      "rawS": 3.45,
+      "mixS": 0.0958,
+      "tempo": 0.91
+    }
+  ],
+  "phonemeS": 0.8979,
+  "loadS": 1.5172,
+  "sampleRateHz": 48000,
+  "channels": 1,
+  "seconds": 15,
+  "sampleCount": 720000,
+  "synthesisS": 17.6578,
+  "mixS": 0.2875,
+  "end": "2026-12-30T03:44:58.864+00:00",
+  "elapsedS": 23.2044
+}

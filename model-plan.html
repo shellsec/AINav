@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
   <title>AI 模型旗舰横评对比 — 国内+海外 — AINav</title>
-  <meta name="description" content="2026-11 旗舰横评：Claude Opus 5.5 / Fable 5.2、GPT-6.2 Astra / Sol/Luna、Grok 4.7、Kimi K3、MiMo-V2.6、Hy4、GLM-5.3 / FlashX、DeepSeek-V4.1-Flash。决策模型见专题页。">
+  <meta name="description" content="2026 年 12 月模型选型。千问 4 本地部署与 Qwen4-Max、MiniMax M4、GLM-5.4、Kimi K3.2 Flash、GPT-6.3 Astra、Claude 5.6 对照。">
   <link rel="canonical" href="https://aiv123.com/model-plan.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI 模型旗舰横评对比 — 国内+海外">
-  <meta property="og:description" content="2026-11 旗舰横评 · 含 Opus 5.5、GPT-6.2 Astra / Sol、Grok 4.7、MiMo-V2.6、DeepSeek Flash。">
+  <meta property="og:description" content="2026 年 12 月模型选型。千问 4 本地部署与 Qwen4-Max、MiniMax M4、GLM-5.4、Kimi K3.2 Flash、GPT-6.3 Astra、Claude 5.6 对照。">
   <meta property="og:url" content="https://aiv123.com/model-plan.html">
   <meta property="og:site_name" content="AINav">
   <meta name="twitter:card" content="summary">
@@ -93,6 +93,20 @@
     .cp-summary-item .arrow { color: var(--accent2); font-weight: 700; }
     .cp-updated-line { font-size: 0.76rem; color: var(--muted); margin: 0 0 0.3rem; }
     .cp-footer { max-width: 76rem; margin: 2rem auto 1rem; padding: 0 1rem; font-size: 0.76rem; color: var(--muted); text-align: center; }
+      .models-focus { display:grid; grid-template-columns: 1.55fr 1fr; gap:1.4rem; align-items:stretch; border-radius:14px; background:var(--card); border:1px solid var(--border); overflow:hidden; }
+    .models-focus > div { padding:1.5rem 0 1.5rem 1.5rem; }
+    .models-focus h2 { font-size:1.4rem; margin:0; }
+    .models-focus p,.models-focus a { font-size:.92rem; line-height:1.75; }
+    .models-focus img { width:100%; height:100%; min-height:0; object-fit:cover; }
+    .model-routes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.85rem; margin:1rem 0; }
+    .model-routes.cloud-routes { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .model-routes a { display:block; padding:1.1rem; font-size:.88rem; line-height:1.65; color:var(--muted); background:var(--card); border-radius:10px; border:1px solid var(--border); overflow-wrap:anywhere; }
+    .model-routes a:hover { border-color:var(--accent); }
+    .model-routes strong { display:block; color:var(--accent); font-size:1rem; margin-bottom:.42rem; }
+    .model-archives { margin-top:1.25rem; font-size:.88rem; }
+    .model-archives summary { color:var(--accent); padding-block:1rem; font-weight:650; cursor:pointer; border-top:1px solid var(--border); }
+    @media(max-width:880px) { .model-routes,.model-routes.cloud-routes { grid-template-columns:repeat(2,minmax(0,1fr)); } .models-focus { display:flex; flex-direction:column-reverse; gap:0; } .models-focus img { height:auto; aspect-ratio:2.7; } .models-focus > div { padding:1.1rem; } }
+    @media(max-width:510px) { .model-routes,.model-routes.cloud-routes { grid-template-columns:minmax(0,1fr); } }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8FBWRX4N"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2B8FBWRX4N');</script>
@@ -114,8 +128,40 @@
     <div style="margin-bottom:1rem;padding:.55rem .85rem;border-radius:8px;border:1px solid var(--border);background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .6rem;font-size:.84rem;line-height:1.5;">
       <span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-inline-end:1rem"><strong style="color:var(--accent2)">自营</strong> <span style="color:var(--text)">Token2ROI · AI 代充</span> <a href="https://token2roi.com/" target="_blank" rel="noopener noreferrer">查看代充</a></span><strong style="color:var(--accent2)">合作推广 · OfoxAI API</strong> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">GPT / Claude / Gemini</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">100+ 模型</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">文本 / 图像 / 视频</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">支持缓存</span> <span style="color:var(--muted)">·</span> <span style="color:var(--text)">不留存对话</span> <span style="color:var(--muted)">·</span> <span style="color:var(--accent2);font-weight:600">首充赠 $3</span> <a href="https://ofox.io/x/aiv123" target="_blank" rel="noopener noreferrer sponsored" style="display:inline-flex;align-items:center;font-size:.78rem;font-weight:600;color:var(--accent2);padding:.2rem .55rem;border-radius:5px;border:1px solid rgba(63,185,80,.4);background:rgba(63,185,80,.1);text-decoration:none;white-space:nowrap;">立即注册</a>
     </div>
-    <h1>🧠 AI 模型选型横评</h1>
-    <p class="cp-subtitle">2026-11 旗舰：Claude Opus 5.5 / Fable 5.2、GPT-6.2 Astra / Sol、GPT-6 Luna、Grok 4.7、Kimi K3、MiMo-V2.6、Step 5 Preview、Hy4、GLM-5.3 / FlashX、<strong>DeepSeek-V4.1-Flash</strong>（API <code>deepseek-flash</code>）。要分类/路由/打分这类<strong>非聊天</strong>决策，另见 <a href="decision-model-plan.html">决策模型</a>。Agent 名次对照 <a href="https://arena.ai/leaderboard/agent" target="_blank" rel="noopener noreferrer">Arena Agent 榜</a>（2026-09-05）。</p>
+    <h1>AI 模型选型横评</h1>
+    <p class="cp-subtitle">本机试跑千问 4，云端对照 Qwen4-Max、MiniMax M4 和 GLM-5.4。旧榜单按原测试日期保留。</p>
+    <p class="cp-updated-line">2026-12-30 模型更新　<a href="model-finder.html">按用途推荐</a> · <a href="local-model-plan.html">显卡与量化</a> · <a href="decision-model-plan.html">决策模型</a></p>
+    <section class="models-focus">
+      <div>
+        <h2>千问 4，选哪一个？</h2>
+        <p><strong>本机跑图文与代码</strong>　选 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>。在 3060 12GB 上先看 IQ4 XS 混合推理；在 5060 Ti 16GB 上比较 Q4 XL。处理图片还需要视觉组件。</p>
+        <p><strong>走云端调用</strong>　<a href="https://help.aliyun.com/zh/model-studio/qwen4-max">Qwen4-Max</a> 接受文本、图片和视频输入，支持工具调用。规划本地显存时请使用开放权重版本的规格。</p>
+        <a href="local-model-plan.html#speed">对比千问 4 实际解码速度 →</a>
+      </div>
+      <img src="art/compute.jpg" width="1672" height="941" alt="AI 绘制的本地工作站示意图">
+    </section>
+    <h2 class="cp-section-hd">按任务选本地模型</h2>
+    <div class="model-routes">
+      <a href="local-model-plan.html#choices"><strong>轻量文档提取</strong>MiniCPM5 2B / 15B<br>用订单和表格测试字段准确率。</a>
+      <a href="local-hardware.html?gpu=5060ti&amp;model=klein3"><strong>生成与编辑商品图</strong>FLUX 3 Image Klein<br>换背景时核对商品比例和文字。</a>
+      <a href="local-hardware.html?gpu=5060ti&amp;model=fasth3"><strong>短视频分镜</strong>MiniMax H3 · FastH3 V2<br>先做五秒竖片，再测重做成本。</a>
+      <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf"><strong>实时画面与语音</strong>MiniCPM-o 5.5<br>使用支持音视频的运行时，先测打断响应。</a>
+    </div>
+    <h2 class="cp-section-hd">云端模型与接口</h2>
+    <p class="cp-subtitle">点模型名查看厂商文档。网页会员权益与开发者接口分别计费，价格和可用地区以账户为准。</p>
+    <div class="model-routes cloud-routes">
+      <a href="https://api-docs.deepseek.com/quick_start/pricing/"><strong>DeepSeek V4.1 Flash 1214</strong>现有调用继续用 deepseek-flash。可用同一批文档回测版本变化。</a>
+      <a href="https://docs.z.ai/guides/llm/glm-5.4"><strong>GLM-5.4</strong>编程和工具任务。可用跨文件修复测试能否通过原项目的测试套件。</a>
+      <a href="https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart"><strong>Kimi K3.2 Flash</strong>试长文档处理和多步工具调用，核对引用和输出格式。</a>
+      <a href="https://platform.minimax.io/docs/guides/text-generation"><strong>MiniMax M4</strong>文本和智能体任务。需要更快输出时再对比 M4-Highspeed 的可用套餐。</a>
+      <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra"><strong>GPT-6.3 Astra</strong>复杂编程、研究与视觉设计。可用同一份原型需求检验多轮交付。</a>
+      <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"><strong>Claude Opus / Sonnet 5.6</strong>试代码审查和长流程任务。对比返工次数、耗时和最终测试结果。</a>
+    </div>
+    <p class="cp-subtitle"><a href="model-finder.html">打开模型推荐器</a>　按预算、设备和任务筛选更多国内外模型。</p>
+    <details class="model-archives">
+      <summary>查看 2026 年 9–11 月历史横评与榜单</summary>
+      <p>以下保留当时的价格、产品名和选型建议，供版本对照。新项目请先核对上方的当前版本。</p>
+
     <p class="cp-updated-line"><span class="cp-updated">最后更新：2026-09-23</span> · 刊例以各厂商价表为准</p>
     <p style="margin:0 0 1rem;font-size:.88rem;">不确定选哪个？先用 <a href="model-finder.html" style="font-weight:700;">模型推荐器</a> 答 3 个问题，再回来看横评。本机跑权重（Ollama / 显存 / GGUF）看 <a href="local-model-plan.html" style="font-weight:700;">本地模型</a>。</p>
 
@@ -505,6 +551,7 @@
       <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted);text-align:center;">没有「最好的模型」，只有「最适合你场景的模型」。Agent 名次来自 <a href="https://arena.ai/leaderboard/agent" target="_blank" rel="noopener noreferrer">Arena Agent</a>（2026-09-05，228 万会话）。</p>
     </div>
 
+    </details>
     <div class="cp-footer">
       <p>数据来源：各模型官方技术博客与论文 · Agent 名次对照 <a href="https://arena.ai/leaderboard/agent" target="_blank" rel="noopener noreferrer">Arena Agent Leaderboard</a>（2026-09-05）</p>
       <p><a href="index.html">← 返回 AINav 首页</a> · <a href="model-finder.html">模型推荐器</a> · <a href="local-model-plan.html">本地模型</a> · <a href="edge-model-plan.html">端侧模型</a> · <a href="decision-model-plan.html">决策模型</a> · <a href="low-filter-api-plan.html">低过滤云 API</a> · <a href="free-tier.html">🆓 免费额度</a> · <a href="token-optimization.html">Token优化</a> · <a href="coding-plan.html">编程套餐横评</a> · <a href="agent-plan.html">Agent横评</a></p>

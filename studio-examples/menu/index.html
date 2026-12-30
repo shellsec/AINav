@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>果饮菜单制作台 · AINav 实战</title>
+  <meta name="description" content="在浏览器里编辑一份门店饮品价格表，检查调价前后差异，导出手机菜单、A4 打印稿和 CSV。">
+  <link rel="stylesheet" href="menu.css">
+  <script defer src="art.js"></script>
+  <script defer src="menu.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../../studio-projects.html#menu">← 返回项目库</a>
+    <span>本机制作 · 无需上传</span>
+  </header>
+  <main>
+    <section class="editor" id="edit">
+      <h1>果饮菜单制作台</h1>
+      <p class="intro">改一张价表，同步更新手机图和 A4 稿。先核对有变化的行，再交付给店员。</p>
+      <div class="identity">
+        <label>店名<input id="store" autocomplete="off" maxlength="14" required></label>
+        <label>生效日期<input id="date" type="date" min="1900-01-01" max="9999-12-31" required></label>
+      </div>
+      <div class="section-head">
+        <h2>每杯售价 <small id="count"></small></h2>
+        <button id="add">＋ 加单品</button>
+      </div>
+      <div class="fields labels" aria-hidden="true"><span>品名</span><span>口味或规格</span><span>售价（元）</span></div>
+      <div id="items"></div>
+      <div class="utility"><button id="revert">撤销本次修改</button><button id="sample">套用示例菜单</button></div>
+      <p class="status" id="status" role="status"></p>
+      <section id="compare">
+        <div class="section-head"><h2>改价复核</h2><span id="revision"></span></div>
+        <p id="summary"></p>
+        <div id="changes"></div>
+        <button id="approve" class="primary">已对照门店价表，确认定稿</button>
+        <p id="storage"></p>
+        <details>
+          <summary>店员发现错价，怎么补发？</summary>
+          <ol>
+            <li>先通知门店停用错版，核对收银系统中的生效日期和单杯价格。</li>
+            <li>直接改错行，或在对照区撤回误改。按店长给的价格逐行复核后再定稿。</li>
+            <li>将同一版本的手机图、A4 和 CSV 一起补发。收回旧纸稿并更新群置顶，请店员回传柜台和手机截图。</li>
+          </ol>
+        </details>
+      </section>
+      <a class="mobile-jump" href="#view">查看菜单并导出 ↑</a>
+    </section>
+    <section class="preview" id="view" aria-label="菜单预览和交付">
+      <div class="switch">
+        <div role="group" aria-label="预览版式">
+          <button id="phone" aria-pressed="true">手机图</button><button id="paper" aria-pressed="false">A4 稿</button>
+        </div>
+        <a href="#edit">编辑价表 ↓</a>
+        <span id="format"></span>
+      </div>
+      <figure>
+        <canvas id="poster" width="1080" height="1440" role="img" aria-label="果饮菜单"></canvas>
+        <span id="warning" hidden>待核对</span>
+      </figure>
+      <p id="hint" role="status"></p>
+      <a id="review-link" href="#compare" hidden>核对变更并定稿 →</a>
+      <div class="export">
+        <button class="primary" id="png">下载手机 PNG</button>
+        <button id="print">打印 A4</button>
+        <button id="csv">价表 CSV</button>
+      </div>
+      <p id="notice" role="status"></p>
+    </section>
+  </main>
+  <canvas id="print-sheet" width="2100" height="2970" aria-hidden="true"></canvas>
+  <p id="print-stop">当前菜单有未确认的修改，请先回到制作台复核。</p>
+</body>
+</html>

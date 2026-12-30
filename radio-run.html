@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一台收音机的交付实录 · 从 Blender 到品牌招商 — AINav</title>
+<meta name="description" content="双路 E5 本机实跑。查看 Blender 建模与渲染、千问起草、MOBIUS 审稿、图文商单和招商提案，按实际秒数试算每一项成本与利润。">
+<link rel="canonical" href="https://aiv123.com/radio-run.html">
+<link rel="stylesheet" href="imagination.css">
+<link rel="stylesheet" href="radio-run.css">
+<script defer src="studio-examples/radio-run/report.js"></script>
+<script defer src="radio-ledger.js"></script>
+<script defer src="radio-run.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a href="index.html" class="brand">AINav</a><h1>工坊实录</h1>
+<nav><a href="studio-projects.html">接单项目库</a><a href="studio-lab.html#blender">实战工坊</a><a href="#budget">算这笔账</a><a href="studio-roadmap.html">投入路线图</a></nav></div></header>
+<main class="wrap">
+<section class="cover">
+  <div class="lead">
+    <div class="kicker"><i aria-hidden="true"></i>DUNE / 01　·　双路 E5 本机实跑</div>
+    <h2>一台收音机，<br>从建模到品牌提案</h2>
+    <p>用同一份 Blender 场景，做出六张渲染图、三张商单竖图和一份两页招商提案。全程使用本机 CPU。</p>
+    <div class="numbers" aria-live="polite">
+      <div>实测总耗时<strong id="spent"></strong></div>
+      <div>整套试报价<strong data-total="revenue"></strong></div>
+      <div>预计利润<strong data-total="profit"></strong></div>
+    </div>
+    <div class="row"><a class="download" download href="studio-examples/radio-run/delivery.zip">下载 14 件交付包 ↓</a><a href="#ledger">逐步看成本与产物 ↓</a></div>
+    <small>内部制样，未发布、未联系品牌，尚无实际回款。</small>
+  </div>
+  <div class="showcase">
+    <a id="visual" href="studio-examples/radio-run/social/plates/cover.jpg" target="_blank" rel="noopener"><img id="featured" src="studio-examples/radio-run/social/plates/cover.jpg" alt="DUNE / 01 桌面收音机的正面渲染图"></a>
+    <div id="angles" role="group" aria-label="选择预览的交付物"></div>
+  </div>
+</section>
+
+<section class="paper" id="ledger">
+  <div class="sectionhead"><h2>一单拆成四段</h2><div class="switch" role="group" aria-label="招商资料用途">
+    <button id="paid" aria-pressed="true">客户付费做提案</button><button id="self" aria-pressed="false">工作室自用获客</button>
+  </div></div>
+  <p class="muted" id="mode-note"></p>
+  <div id="stage-list">
+    <div class="ledger-line labels"><span>交付阶段 · 点开看成品</span><span>执行工具与模型</span><span>实测用时</span><span>试报价</span><span>估算成本</span><span>预计利润</span></div>
+    <div id="stage-rows"></div>
+    <div class="ledger-line subtotal" aria-live="polite"><b>四段合计</b><span id="count-hours"></span><strong id="active"></strong><strong data-total="revenue"></strong><strong data-total="cost"></strong><strong data-total="profit"></strong></div>
+  </div>
+  <div class="between"><small id="delta"></small><a href="#budget">调整工时与费用 ↓</a></div>
+</section>
+
+<section id="model" class="paper process">
+  <div class="sectionhead"><h2><em>01</em>外观建模</h2><div class="stats"></div></div>
+  <div class="pair">
+    <div>
+      <div class="gallery" id="geometry"></div>
+      <div class="row files"><button id="load-3d" aria-controls="geometry">拖动查看本轮 3D 模型</button><a href="blender-room.html?run=radio" target="_blank" rel="noopener">全屏查看 ↗</a></div>
+    </div>
+    <div class="work">
+      <h3>从几何脚本生成可编辑场景</h3>
+      <p id="shape"></p>
+      <div class="steps"></div>
+      <p id="build-line" class="muted"></p>
+      <p>交给客户前，先用灰模确认轮廓、孔位和比例。这里只交外观模型，内部电路、结构公差与开模图另议。</p>
+      <div class="row files">
+        <a download href="studio-examples/radio-run/model/scene.blend">场景 BLEND ↓</a>
+        <a download href="studio-examples/radio-run/model/model.glb">模型 GLB ↓</a>
+        <a href="studio-examples/radio-run/model/build.py">建模源代码</a>
+        <a href="studio-examples/radio-run/model/geometry.json">几何记录</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="render" class="paper process">
+  <div class="sectionhead"><h2><em>02</em>同一场景，六张图</h2><div class="stats"></div></div>
+  <div class="pair">
+    <div class="gallery trio" id="plates"></div>
+    <div class="work">
+      <h3>重新打开上一步的场景</h3>
+      <p id="render-line"></p>
+      <div class="steps"></div>
+      <p>主图与灰模用于验收。橘色背壳、旋钮和网罩用于展开图文故事。固定机身几何，只移动相机、调整布景，保持各图产品一致。</p>
+      <div class="row files"><a href="studio-examples/radio-run/model/render.json">重开与回读验证</a><a href="studio-examples/radio-run/social/plates/timings.json">四张原图计时</a><a href="studio-examples/radio-run/social/render.py">相机脚本</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="social" class="paper process">
+  <div class="sectionhead"><h2><em>03</em>三图一文的商单</h2><div class="stats"></div></div>
+  <p class="muted">三张 1080 × 1440 竖图。点图片看原尺寸，下面可查模型原话与成稿的差别。</p>
+  <div id="posters" class="gallery trio"></div>
+  <div class="pair">
+    <div class="example"><h3>本轮图文成稿</h3><p id="copy"></p>
+      <div class="row files"><a download href="studio-examples/radio-run/social/copy.txt">配文 TXT ↓</a><a download href="studio-examples/radio-run/social/review.csv">验收与复盘表 ↓</a></div>
+    </div>
+    <div class="work">
+      <h3>文案 Agent 写了哪些字？</h3>
+      <p id="editing"></p><div class="steps"></div>
+      <details><summary>两次输入、原始回复与生成速度</summary><div id="prompts"></div></details>
+      <h3>决策模型检查三件事</h3>
+      <div id="signals"></div>
+      <p class="muted" id="review-line"></p>
+      <div class="row files"><a href="studio-examples/radio-run/draft.json">千问记录</a><a href="studio-examples/radio-run/review.json">MOBIUS 记录</a><a href="studio-examples/radio-run/social/proof.json">排版检查</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="kit" class="paper process">
+  <div class="sectionhead"><h2><em>04</em>品牌招商与交付</h2><div class="stats"></div></div>
+  <div class="pair">
+    <div>
+      <div class="gallery duo" id="pitch"></div>
+      <div class="row files"><a href="studio-examples/radio-run/kit/pitch.pdf">打开两页 PDF ↗</a><a download href="studio-examples/radio-run/kit/pitch.json">可编辑 JSON ↓</a><a download href="studio-examples/radio-run/kit/metrics.csv">模拟数据 CSV ↓</a></div>
+      <p class="muted">在<a href="studio-examples/media-kit/index.html">招商卡编辑器</a>里点「读入草稿」，选择本轮 JSON 可继续演示。做真实项目请先清空示例，改用授权图片、真实报表和联系方式。</p>
+    </div>
+    <div class="work">
+      <h3>把商单样稿变成一封品牌邀约</h3>
+      <p>脚本将第三步的标题和千问定位句填入模板，上传第二步的封面。程序逐字节比对封面，检查两页 PDF 的模拟标记，再打包并解压核验。</p>
+      <div class="steps"></div>
+      <div class="example"><p id="invitation"></p></div>
+      <div class="row files"><a download href="studio-examples/radio-run/kit/invitation.txt">邀约草稿 ↓</a><a href="studio-examples/radio-run/kit/proof.json">提案校验</a></div>
+    </div>
+  </div>
+  <p class="notice">“桌边观察室”及账号指标均为演示数据。PDF 中的 ¥499 和 ¥1,398 是面向品牌的两档示例服务，不能叠加计入本单。向客户收取的提案制作费另列。未执行群发、投放或签约。</p>
+  <details class="handoff"><summary>拿这份样稿，下一步怎么谈？</summary>
+    <ol>
+      <li><b>筛选对象。</b> 优先找有新品预告、缺少结构细节图的桌面音箱或创意小家电品牌。只从官方合作入口沟通，先确认对方需要素材制作还是账号发布。</li>
+      <li><b>首轮只问三件事。</b> 能否提供可授权的三维模型或三视图？上新日是哪天？图文只在自有账号使用，还是还要投广告？</li>
+      <li><b>按素材情况发报价。</b> 已有可用模型，可从三图一文谈起。只有三视图时，先单列建模与渲染。写明一次校稿、额外改款费用和使用期限，等书面确认再开工。</li>
+      <li><b>交付后再谈下一款。</b> 先验灰模，再确认配色与文字，最后交高清文件。按约定核对回款。若有授权，发布后第 7 天再填实际阅读、收藏与询盘。</li>
+    </ol>
+    <div class="row files"><a href="studio-examples/proposals/radio-quote.md" download>两项服务报价草案 ↓</a><a href="studio-projects.html#media-radio">跟进图文项目</a><a href="traffic.html?project=blender#week">安排获客计划</a></div>
+  </details>
+</section>
+
+<section id="budget" class="paper">
+  <div class="sectionhead"><h2>这单能留多少钱？</h2><button id="reset">恢复默认估算 ↺</button></div>
+  <p class="muted">默认把 ¥899 的建模套餐拆为建模 ¥599、渲染 ¥300。工时预留给沟通、改模、选图、校稿和交付，可按自己的情况重算。修改只影响此页试算。</p>
+  <div class="pair">
+    <div>
+      <div id="inputs"></div>
+      <div class="rates" id="rates"></div>
+    </div>
+    <div class="summary">
+      <div class="between"><strong id="mode-label"></strong><a href="#ledger">切换用途 ↑</a></div>
+      <div id="costs"></div>
+      <div class="between final"><span>预计税前项目利润</span><strong data-total="profit"></strong></div>
+      <p id="break-even"></p>
+      <button type="button" id="save-estimate">导出本次试算与耗时 ↓</button>
+    </div>
+  </div>
+  <p id="assumptions" class="muted"></p>
+  <details><summary>每段人工、渠道费、其他费用和用电明细</summary><div id="breakdown"></div></details>
+</section>
+
+<section class="paper" id="trace">
+  <div class="sectionhead"><h2>本机执行记录</h2><a href="studio-examples/radio-run/run.json">查看计时与公开版文件校验值 ↗</a></div>
+  <p id="timestamp"></p>
+  <div id="events"></div>
+  <p class="muted">每行末尾依次为工序实测秒数与估算电费。各工序的模型 API 支出均为零，报价与人工按上方四个交付阶段核算。</p>
+  <p>本轮由 Python 顺序拉起各工序。文案 Agent 调用本地千问，审稿通过本机 HTTP 接口请求已加载的 MOBIUS。未走 n8n、云推理或独立 Agent 机器。</p>
+  <p class="muted">从启动建模进程计至交付包校验结束。含 Blender 启动、千问加载、审稿请求、排版和打包。沿用已有建模脚本、商单版式和招商模板。没有计入前期设计开发、模型下载、预检、MOBIUS 预热、事后报告生成和人工验收。</p>
+  <div class="row files"><a href="workflows/radio/README.md">复跑说明</a><a href="workflows/radio/produce.py">Python 编排</a><a href="workflows/radio/blender_step.py">Blender 执行</a><a href="workflows/radio/editor.mjs">文案 Agent</a><a href="workflows/radio/publish_local.py">审稿与交付</a><a download href="studio-examples/radio-run/delivery.zip">打包下载 ↓</a></div>
+  <p class="muted">公开版已从场景和图片注释中移除本机路径，重新打包并核对校验值。原始用时保持不变，未计发布前的隐私检查。<a href="studio-examples/radio-run/run-original.json">对照原始执行记录 ↗</a></p>
+  <small id="fingerprint"></small>
+</section>
+<div class="between tail"><a href="studio-lab.html#blender">← 回到 12 个案例</a><a href="studio-roadmap.html">查看工作室投入路线图 →</a></div>
+</main>
+</body>
+</html>

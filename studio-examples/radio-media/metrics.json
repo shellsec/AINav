@@ -1,0 +1,30 @@
+{
+  "engine": "Blender Cycles CPU",
+  "threads": 12,
+  "renderedInThisRun": true,
+  "seconds": {
+    "plates": {
+      "cover": 17.125,
+      "dial": 16.007,
+      "grille": 6.068,
+      "back": 14.318
+    },
+    "renderProcess": 54.52,
+    "layoutAndJpegCheck": 2.693,
+    "checksAndZip": 0.058,
+    "run": 57.27
+  },
+  "jpegSize": [
+    1080,
+    1440
+  ],
+  "items": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "copy.txt",
+    "review.csv",
+    "audit.md"
+  ],
+  "sha256": "528cc05afe0b6a001178dee950eb63bcdfd9e0352eec6f0a8861578ed5026e17"
+}

@@ -1,0 +1,61 @@
+:root{--ink:#133c3c;--muted:#496763;--pine:#00664f;--line:#d1e3df;--warn:#90420e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#ecf3f0;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0;font-weight:600}
+button:hover{color:#86511a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #eea94e;outline-offset:1px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+.shell{width:min(100%,820px);margin:auto;background:white;min-height:100vh}
+header{display:flex;align-items:center;gap:13px;color:#fff;padding:12px 20px;background:#113e40}
+header svg{flex:none}
+h1{font-size:1.3rem;line-height:1.4}
+header p{color:#d4f4e8;font-size:.8rem;margin-top:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+nav button{padding:10px 0 8px;color:var(--muted);border-bottom:3px solid transparent}
+nav [aria-pressed=true]{border-color:var(--pine);color:var(--pine)}
+main{padding:14px 20px 20px}
+#search{display:grid;grid-template-columns:85px minmax(0,1fr) 70px;gap:4px 8px}
+label{font-size:.82rem;font-weight:600}
+select{grid-column:1}
+input,select{border:1px solid #a8c1bd;padding:7px 8px;border-radius:7px;background:white;min-width:0;width:100%}
+.primary{background:var(--pine);color:white;padding:8px 13px;border-radius:7px}
+.primary:hover{background:#17524a;color:white}
+.samples,.actions,.line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px}
+.samples{margin:10px 0 13px;gap:5px 14px}
+.samples button{font-size:.8rem;color:#375f59;font-weight:500;border-bottom:1px dashed #95b5aa}
+.samples button:hover{color:var(--pine);border-color:var(--pine)}
+.line{justify-content:space-between;font-size:.86rem}
+.slip{border-radius:8px;background:#eaf6f0;overflow:hidden}
+.slip .line,.slip h2,.slip #record{padding:0 15px}
+.slip .line{padding-top:12px;color:var(--pine)}
+.slip h2{margin:5px 0 12px;font-size:1.03rem}
+#device{font-size:.8rem}
+#state:before{content:"✓";margin-right:6px}
+#record{background:radial-gradient(circle at left top,#fff 6px,transparent 6.5px),radial-gradient(circle at right top,#fff 6px,transparent 6.5px);color:var(--muted);font-size:.82rem}
+#record p:first-child{border-top:1px dashed #9fbdb5}
+#record p{padding-top:8px}
+#record b{color:var(--ink);font-weight:600}
+#record span{display:block}
+#record span + span{color:#744721}
+.slip .bottom{padding:9px 15px 12px}
+.slip.blocked{background:#fff3df}
+.slip.blocked #state,.slip.blocked #record span{color:var(--warn)}
+.slip.blocked #state:before{content:"!"}
+small,.hint,#count{font-size:.77rem;color:var(--muted)}
+.action{color:var(--pine);font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+.hint,#count{margin-top:9px}
+h2{font-size:1.02rem}
+#filter{margin:12px 0 0}
+#catalog button,#scores button{display:block;width:100%;padding:10px 2px;text-align:left;border-top:1px solid var(--line);margin-top:5px}
+#catalog span,#scores span{display:block;color:var(--muted);font-weight:400;font-size:.83rem}
+#catalog small{display:block;margin-top:3px;font-weight:400}
+.note{color:var(--muted);margin:6px 0 14px}
+#summary:not(:empty){display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+#summary b{grid-column:1/-1}
+#summary p{color:var(--pine);font-weight:600}
+meter{display:block;width:100%;height:15px}
+@media(min-width:850px){.shell{margin:36px auto;border-radius:15px;overflow:hidden;min-height:0}main{padding:22px 32px 28px}header{padding:20px 28px}.slip h2{font-size:1.25rem}.slip{margin-top:20px}.samples{gap:22px}}
+@media(max-width:430px){header{padding:11px;gap:8px}header svg{width:44px;height:43px}h1{font-size:1rem}header p{font-size:.72rem}main{padding:11px}#search{grid-template-columns:68px minmax(0,1fr) 50px;gap:4px}.primary{padding-inline:8px}input,select{padding:7px 4px;font-size:.84rem}.samples{gap:5px 11px}.samples button{font-size:.76rem}.slip h2{font-size:.95rem}.slip .line,.slip h2,.slip #record{padding-inline:10px}.line{gap:4px 9px}#record{font-size:.79rem}}

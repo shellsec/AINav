@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地 AI 部署指南 · 工具选型与私有化清单 — AINav</title>
+  <meta name="description" content="从 Strata、FLYX 到本地知识库和会议转写。按任务和系统选择工具，查看硬件要求、官方版本、联网行为，下载 Markdown 部署清单。">
+  <link rel="canonical" href="https://aiv123.com/local-ai.html">
+  <link rel="stylesheet" href="local-ai.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("ainav-theme") || "system"; } catch {}
+  </script>
+  <script defer src="local-ai-data.js"></script>
+  <script defer src="local-ai.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-inference" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.5m-.5 11h.5"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-knowledge" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="i-docs" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/><circle cx="8.5" cy="9" r="1.5"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-14 5v5h18v-5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M9 5H4v15h15v-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#i-stack"/></svg>AINav</a>
+      <nav aria-label="相关页面"><a href="index.html">工具导航</a><a href="local-ai.html" aria-current="page">本地部署</a><a href="local-hardware.html">硬件搭配</a><a href="local-model-plan.html">本地模型</a></nav>
+      <label class="theme"><svg aria-hidden="true"><use href="#i-theme"/></svg><select id="theme" aria-label="页面主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>本地 AI 部署指南</h1><p>按任务和设备选工具，检查运行条件与数据去向。<a href="local-studio.html">估算 OPC 整套预算与产量 →</a></p><p><a href="studio-lab.html">本地上新实战</a>　<a href="decision-model-plan.html#mobius">MOBIUS 本地判单</a>　<a href="agent-teams.html">Orca 与 T3 Code</a>　<a href="harness-lab.html">Orca 多 Agent 工作台</a></p></div>
+      <div class="modes" role="group" aria-label="选择视图">
+        <button id="browse" aria-pressed="true"><svg aria-hidden="true"><use href="#i-all"/></svg>工具库</button>
+        <button id="bundles" aria-pressed="false"><svg aria-hidden="true"><use href="#i-stack"/></svg>组合方案</button>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript 查看部署清单，或访问 <a href="index.html#ext-local-infer">本地推理工具目录</a>。</noscript>
+    <div class="tabs" id="tabs" role="group" aria-label="按任务筛选"></div>
+    <div class="workspace">
+      <section class="directory" aria-label="挑选工具" id="directory">
+        <div id="controls">
+          <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" aria-label="搜索工具" placeholder="搜名称、任务或硬件，如 CPU"></label>
+          <div class="filters">
+            <select id="platform" aria-label="部署环境"><option value="">全部环境</option></select>
+            <select id="method" aria-label="主要安装方式"><option value="">全部安装方式</option></select>
+          </div>
+        </div>
+        <div id="recipe" hidden></div>
+        <div class="list-head">
+          <span id="count" role="status"></span>
+          <select id="sort" aria-label="排序"><option value="pick">精选顺序</option><option value="date">版本由新到旧</option><option value="name">名称 A–Z</option></select>
+          <button class="link" id="reset" hidden>清除筛选</button>
+        </div>
+        <div id="results" tabindex="-1"></div>
+      </section>
+      <section id="detail" tabindex="-1" aria-label="部署说明"></section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>资料核对于 <time id="checked"></time>。日期为所列版本发布日（UTC），安装条件以官方说明为准。仅提供指引，不会操作你的设备。</span>
+    <a href="index.html">返回 AINav</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 队伍怎么组 · Orca 与 T3 Code 选型 — AINav</title>
+<meta name="description" content="用游戏改版、商品上新、Blender 建模、微短剧和小程序五个项目选择多 Agent 工作台，比较 Orca、T3 Code、Codex、Claude Code、Paradev 与 cmux 的分工和验收。">
+<link rel="canonical" href="https://aiv123.com/agent-teams.html">
+<link rel="stylesheet" href="studio-lab.css"><link rel="stylesheet" href="studio-ops.css">
+<script defer src="agent-teams.js"></script>
+</head>
+<body class="ops">
+<header><div class="wrap top"><a class="brand" href="index.html">AINav</a><b>AI 组队选型</b>
+<nav><a href="studio-projects.html">接单项目库</a><a href="studio-lab.html">实战工坊</a><a href="harness-lab.html">分派任务</a><a href="studio-line.html">生产与验收</a></nav><a class="quick" href="#compare">选工具 ↓</a></div></header>
+<main class="wrap">
+  <div class="ops-title">
+    <div><h1>这单需要几个 Agent？</h1><p>先选要交的东西，再看哪些任务能同时做、哪里必须等人验收。</p></div>
+    <a href="harness-lab.html#orca-run">看本机 Orca 改版实录 ↗</a>
+  </div>
+  <nav class="jobs" aria-label="选择交付项目">
+    <a id="game" href="#game"><img src="workflows/harness/game-playing.png" alt="">游戏改版</a>
+    <a id="blender" href="#blender"><img src="studio-examples/blender/hero.jpg" alt="">三维建模</a>
+    <a id="product" href="#product"><img src="case-citrus/photos/05.jpg" alt="">商品上新</a>
+    <a id="drama" href="#drama"><img src="studio-examples/drama/poster.jpg" alt="">微短剧</a>
+    <a id="shop" href="#shop"><img src="studio-examples/shop/miniprogram/art/pear.png" alt="">小程序</a>
+  </nav>
+  <section class="crew">
+    <div class="brief">
+      <div id="scene-shot"><img id="team-cover" alt=""><div><span id="job-tag"></span><h2 id="team-title"></h2></div></div>
+      <div class="brief-body">
+        <p id="goal"></p>
+        <label>工作条件<select id="need-mode"><option value="fit">按项目需要推荐</option><option value="tree">并行改不同文件</option><option value="mix">跨供应商或跨设备委派</option><option value="private">资料须留在本机</option><option value="single">一个助手，控制成本</option></select></label>
+        <div class="advice" aria-live="polite"><b id="pick-name"></b><p id="reason"></p></div>
+      </div>
+    </div>
+    <div class="org">
+      <div class="line"><h2 id="team-count"></h2><a id="sample-link">查看成果 ↗</a></div>
+      <p id="sequence"></p>
+      <div class="rail" id="org-map"></div>
+      <div class="row"><a id="assign" class="cta" href="harness-lab.html">打开任务工作台 ↗</a><a id="team-file" download>下载组队方案 ↓</a></div>
+      <small>角色分工为本站建议，可一人兼任。页面按规则生成任务草案，未启动助手或产生 API 费用。</small>
+    </div>
+  </section>
+  <section class="ops-sheet" id="compare">
+    <div class="line"><h2>Orca 和 T3 Code，怎么选？</h2><a href="#others">再看四种选择 ↓</a></div>
+    <p>两者都能管理多个助手。重点看你是要并排检查几份代码，还是要在一个主线程下持续派活、收回结果。</p>
+    <div class="versus">
+      <article><div class="line"><h3><a href="https://orca.dev/docs">Orca ↗</a></h3><span class="proof-ok">本机工作树实测</span></div>
+        <p><b>适合边改边看的项目。</b>游戏逻辑和手机界面各开一个 Git 工作树，分别看终端、页面预览和文件差异。可以把每一路改动单独退回。</p>
+        <ol><li>在设置中把 Agent permissions 改为 <b>Manual</b>，核对已有助手的启动参数。</li><li>从同一提交创建 B、C 两个工作树，锁定接口和各自能改的文件。</li><li>复查两份差异，合到临时验收分支后重新测试。交付两份补丁、测试记录和可玩包。</li></ol>
+        <p><b>代价</b>　工作树会占用磁盘，配置与依赖可能要分别准备。并行修改同一文件容易冲突。工作树仍共享系统账号的文件和网络权限。</p>
+        <small>Windows / macOS / Linux。部分 CLI 默认预填跳过审批的参数。本站实测使用 Orca 1.4.298 建工作树，由 Codex 分派两个助手，未启用实验性自动调度。</small>
+        <div class="row"><a href="harness-lab.html#orca-run">两份补丁和验收记录</a><a href="https://orca.dev/docs/agents/supported">权限</a><a href="https://orca.dev/docs/cli/orchestration">编排</a></div>
+      </article>
+      <article><div class="line"><h3><a href="https://t3.codes/docs">T3 Code ↗</a></h3><span class="proof-note">按官方文档设计</span></div>
+        <p><b>适合一个主线程跨工具派活。</b>做自提小程序时，可让一个子线程处理金额和核销，另一个审查边界条件。出门后可从已接入的设备查进度。</p>
+        <ol><li>在运行项目的主机上配置提供商，先将新线程权限改成 <b>Supervised</b>，再导入脱敏项目。</li><li>在主线程写明文件边界、验收命令，要求通过 <code>delegate_task</code> 分派子任务。需要时显式选择独立工作树和供应商。</li><li>查看子线程的改动与审批。主线程合并，在同一版本上重测重复取号与金额，交源码和回归记录。</li></ol>
+        <p><b>代价</b>　主机须在线，接入的助手和模型各自计费。T3 委派的子线程可直接交流，部分供应商自建的子任务只能经父线程沟通。</p>
+        <small>Windows / macOS / Linux，支持网页与手机。默认新线程可能是 Full access，委派权限不超过主线程。不能凭本机安装推断离线推理。本站未登录实测。</small>
+        <div class="row"><a href="https://t3.codes/docs/subagents">委派</a><a href="https://t3.codes/docs/permission-modes">权限模式</a><a href="https://t3.codes/docs/faq">数据与费用</a><a href="https://t3.codes/download">下载</a></div>
+      </article>
+    </div>
+    <details class="example-prompt"><summary>把同一个游戏需求交给两种工作台，具体怎么说？</summary>
+      <p>先用<a href="workflows/harness/original-game.zip" download>游戏原版副本</a>做演练。Orca 可分别复制 B 和 C 的任务，T3 Code 可将整份说明放进主线程。操作前确认授权和模型去向。</p>
+      <pre>目标　30 秒接橘子，保留 12 分档，新增 25 分档。
+接口　选择框 id 为 level，外层为 level-wrap。暂停时不允许换档。
+B 只改 orchard.js。每局开始读难度，最高分按档位存储。
+C 只改 index.html。补选择器和规则说明，320 px 宽不能遮挡。
+两路都从同一版本开始，分别返回改动清单、测试结果和遗留问题。
+集成人员确认后合并，在 320 与 390 px 下各跑两个档位，交两份补丁和结果截图。
+禁止接触真实客户数据、读密钥、部署或推送。发现依赖冲突先停下说明。</pre>
+    </details>
+  </section>
+  <section id="others" class="ops-sheet"><h2>已有工具够不够用？</h2>
+    <div class="matrix">
+      <div><b>工具与官方说明</b><b>用在什么地方</b><b>交付物</b><b>限制与取舍</b></div>
+      <div><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Codex 子任务 ↗</a><span>已经用 Codex，主会话分派实现、测试和复查。</span><span>变更、测试记录、可交接分支</span><span>子任务继承父级限制。共享目录仍需划分写入范围。需要隔离时<a href="https://learn.chatgpt.com/docs/environments/git-worktrees">单开工作树</a>。</span></div>
+      <div><a href="https://code.claude.com/docs/en/agent-teams">Claude Code Agent Teams ↗</a><span>跨模块故障排查，队友需要直接交流、验证不同假设。</span><span>共享任务列表、复现、修复建议</span><span>实验功能默认关闭。多会话按各自上下文消耗用量，不宜为一次小改组大队伍。</span></div>
+      <div><a href="https://docs.paradev.com/orchestration">Paradev ↗</a><span>按模块拆迁移任务，协调不同代码助手。</span><span>多工作树、逐份变更和评审</span><span><a href="https://paradev.com/download">桌面端</a>以 Mac、Linux 为主，远程和云资源需核对<a href="https://paradev.com/pricing">套餐</a>。</span></div>
+      <div><a href="https://cmux.com/">cmux ↗</a><span>在 Mac 上并排盯渲染日志、终端、助手和浏览器。</span><span>多个工作区、预览和运行日志</span><span>新版桌面有芯片及系统要求，其他平台可评估 <a href="https://cmux.com/tui">TUI</a>。测试、合并与授权仍需安排。</span></div>
+    </div>
+    <h3>一台电脑就能开工吗？</h3>
+    <p>五个样例都先用单机。固定重复的上新工序交给 n8n。需要在不确定的任务中读写文件、运行测试与请求权限时，再让 Agent 的执行环境（Harness）参与。工作台负责编排会话，模型负责生成或判断，Blender、FFmpeg 等工具才实际写出文件。</p>
+    <p>只有在并发渲染影响接单、机器长时间排队或资料必须隔离时，再考虑单独的控制机或渲染节点。严格本地项目可先用本机脚本；若要增加代码助手，可评估 <a href="https://opencode.ai/docs/models/">OpenCode 接本地模型</a>。逐项核对提供商地址、工具权限、联网、遥测与日志，本站尚未实测这套离线组合。</p>
+  </section>
+</main>
+<footer class="wrap"><span>2026-12-30 核对 · 产品名称及说明链接至官方资料</span><a href="studio-line.html">检查整条生产流程 ↗</a></footer>
+</body></html>

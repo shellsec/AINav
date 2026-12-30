@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
+  <link rel="stylesheet" href="video-happywan.css">
+  <script defer src="video-happywan.js"></script>
   <title>AI Video Plan 视频套餐横评 — AINav</title>
-  <meta name="description" content="AI视频生成套餐横向对比：可灵AI、即梦Seedance、海螺AI、Vidu、Runway、Pika、Google Veo 3、Luma、HeyGen价格功能积分对比。">
+  <meta name="description" content="HappyWan（Wan 4.0）按秒计费与多参考视频成本试算，另含可灵、即梦 Seedance、海螺、Vidu 和海外视频平台的套餐对比。">
   <link rel="canonical" href="https://aiv123.com/video-plan.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Video Plan 视频套餐横评">
@@ -104,7 +106,7 @@
       var i18n = {
         zh: {
           pageTitle: 'AI Video Plan 视频套餐横评 — AINav',
-          pageDesc: '国内外 AI 视频生成套餐一站式对比：价格、积分、功能、场景推荐。',
+          pageDesc: 'HappyWan（Wan 4.0）标准版与 Prime 视频费用测算、国内外 AI 视频套餐与功能对比。',
           title: '🎬 AI Video Plan 视频套餐横评',
           subtitle: '国内外 AI 视频生成套餐一站式对比：价格、积分、功能、场景推荐，帮你选出最划算的视频生成方案。',
           navHome: '← AINav 首页', navCoding: '编程套餐横评', navAgent: 'Agent横评',
@@ -127,7 +129,7 @@
         },
         en: {
           pageTitle: 'AI Video Plan Comparison — AINav',
-          pageDesc: 'One-stop comparison of AI video generation plans worldwide: pricing, credits, features, and scenario recommendations.',
+          pageDesc: 'Estimate HappyWan and Prime API costs and compare video generation plans, credits and features.',
           title: '🎬 AI Video Plan Comparison',
           subtitle: 'One-stop comparison of AI video generation plans worldwide: pricing, credits, features, and scenario recommendations.',
           navHome: '← AINav Home', navCoding: 'Coding Plans', navAgent: 'Agents',
@@ -237,7 +239,7 @@
     <p class="cp-subtitle" data-i18n="subtitle">国内外 AI 视频生成套餐一站式对比：价格、积分、功能、场景推荐，帮你选出最划算的视频生成方案。</p>
 
     
-    <p class="cp-updated-line"><span class="cp-updated">最后更新：2026-09-23</span> · <a href="image-plan.html">图像套餐横评</a></p>
+    <p class="cp-updated-line"><span class="cp-updated">套餐资料 2026-09-23 · HappyWan 2026-12-30</span> · <a href="image-plan.html">图像套餐横评</a></p>
     <section data-example="video" aria-label="创作实例"></section>
     <div class="cp-legend">
       <div class="cp-legend-item"><span class="cp-badge badge-hot">🔥 热门</span> 高人气</div>
@@ -251,6 +253,7 @@
     <nav class="page-toc" aria-label="本页目录">
       <div class="page-toc-hd">📑 本页目录</div>
       <ul class="page-toc-list">
+        <li><a href="#happywan">HappyWan · Wan 4.0</a></li>
         <li><a href="#domestic">国内视频</a></li>
         <li><a href="#overseas">海外视频</a></li>
       </ul>
@@ -258,6 +261,60 @@
 
     <!-- ==================== 国内 AI 视频平台 ==================== -->
     <div class="cp-section-hd" id="domestic"><span class="cp-flag">🇨🇳</span> 国内 AI 视频平台</div>
+
+    <section id="happywan" class="cp-platform" aria-labelledby="hw-title">
+      <div class="cp-platform-head">
+        <h2 id="hw-title" class="cp-platform-name"><a href="https://www.happywan.cn/" target="_blank" rel="noopener">HappyWan ↗</a></h2>
+        <span class="cp-badge badge-new" data-hw-en="Alibaba · Cloud API">阿里 · 云端 API</span>
+        <a class="hw-alias" href="https://fal.ai/happy-wan" data-hw-en="Also called Wan 4.0 ↗">也称 Wan 4.0 ↗</a>
+        <span class="hw-date" data-hw-en="Beijing rates checked Dec 30, 2026">百炼北京区 · 2026-12-30 核价</span>
+      </div>
+      <div class="hw-grid">
+        <div>
+          <h3 data-hw-en="From local previews to a 45-second video">本地选镜头，云端做最长 45 秒成片</h3>
+          <p data-hw-en="Generate from text or images, guide the first and last frames, edit or extend video. Both models output 24 fps with dialogue and sound effects. Prime also supports 4K and 4K HDR.">支持文生视频、图生视频、首尾帧控制、编辑与延长。两版均输出 24 fps，可同步生成对白与音效。Prime 另支持 4K 和 4K HDR。</p>
+          <div class="hw-flow">
+            <div><b>01</b><span data-hw-en="Test a camera move locally with pi-H3. Check the product shape and branding before sending any approved material to the cloud.">用 pi-H3 在本地预演，选定运镜。核对产品外形与商标，只把获准上云的素材交给 HappyWan。</span></div>
+            <div><b>02</b><span data-hw-en="For a radio ad, use product photos and a reference clip for movement. To lock the opening and end frames, use the separate frame mode.">拍收音机广告时，实拍图定外观，参考视频定运镜。若只需锁定开场和落版，改选首尾帧模式。</span></div>
+            <div><b>03</b><span data-hw-en="Save the result within 24 hours. Compare it with your footage locally, then add verified prices, logos and subtitles in the edit.">结果链接有效期 24 小时。及时保存，回到本地对照原片，复核旋钮、网孔和字幕，价格与商标最后合成。</span></div>
+          </div>
+          <details>
+            <summary data-hw-en="Try a 25s radio spot with one product photo">试一条 · 收音机实拍图生成 25 秒广告</summary>
+            <p class="hw-script" data-hw-en="Use the supplied photo as the product reference. Create a 25-second vertical 9:16 ad. 0–6s: daylight crosses a wood nightstand, revealing the radio. 6–14s: move slowly across the grille and dial without changing their geometry. 14–21s: the warm dial lights up with a soft click. 21–25s: hold the same frontal angle as the photo, leaving space above the product. Keep all controls, colors and markings consistent. Room tone only. No added text or music.">以实拍图中的收音机为唯一商品，生成 25 秒竖屏 9:16 广告。0–6 秒，清晨窗光扫过木质床头柜，露出收音机。6–14 秒，镜头沿正面缓慢横移，拍清网孔和旋钮。14–21 秒，轻响一声，刻度盘亮起暖光。21–25 秒，回到参考图正面角度并停稳，画面上方留白。全程保持按键数量、外壳颜色和刻度一致。只保留室内环境声，不添加字幕或音乐。</p>
+            <a href="https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide" data-hw-en="Prompt guide ↗">官方提示词指南 ↗</a>
+          </details>
+          <details>
+            <summary data-hw-en="Reference limits, deployment and extension costs">参考素材限制、部署与续拍计费</summary>
+            <p data-hw-en="Reference mode accepts up to 50 images, 10 video clips and 10 audio clips. Each clip lasts 2–45 seconds, up to 45 seconds each for video and audio in total. Do not combine these inputs with start/end frames.">全模态参考最多 50 张图片、10 段视频和 10 段音频。每段音视频 2–45 秒，视频与音频各自合计不超过 45 秒。不能与首尾帧模式混用。</p>
+            <p data-hw-en="For a one-way extension, count the new output only. A two-way extension includes the original footage in its output. Both charge separately for input video.">单向延长只返回新增片段，输出按新增时长算。双向延长的输出包含原片，按返回的完整时长算。两者都另计输入视频费用。</p>
+            <p data-hw-en="No official downloadable weights found. ComfyUI partner nodes also use a cloud service, billed separately in credits.">暂未查到官方可下载权重。ComfyUI 合作节点也走云端，按平台积分另计。</p>
+          </details>
+        </div>
+        <form id="hw-form" autocomplete="off">
+          <h3 data-hw-en="Compare API costs in CNY">这单要花多少 API 费用？</h3>
+          <div class="hw-presets">
+            <button type="button" value="spot" data-hw-en="25s product ad">25 秒商品片</button>
+            <button type="button" value="ref" data-hw-en="16.5s video reference">16.5 秒视频参考</button>
+            <button type="button" value="story" data-hw-en="45s short drama">45 秒短剧</button>
+          </div>
+          <div class="hw-inputs">
+            <label><span data-hw-en="Output format">输出规格</span><select name="format"><option>480P</option><option selected>720P</option><option>1080P</option><option>4K</option><option>4K HDR</option></select></label>
+            <label><span data-hw-en="Video input (s/run)">输入视频总秒数 / 次</span><input name="inputSec" type="number" min="0" max="45" step="any" value="0" required></label>
+            <label><span data-hw-en="Output (s/run)">输出秒数 / 次</span><input name="outputSec" type="number" min="2" max="45" step="1" value="25" required></label>
+            <label><span data-hw-en="Successful runs">成功生成次数</span><input name="runs" type="number" min="1" max="1000" step="1" value="1" required></label>
+          </div>
+          <output id="hw-result" aria-live="polite"></output>
+          <small data-hw-en="Set video input to 0 for text or stills. Each successful take is billed, including unused ones. Failed requests are free. Estimates exclude editing, labor and local compute.">纯文字或图片输入填 0。输入视频和成片分别按秒计费，成功但未采用的版本也算，失败请求不收费。估算不含后期、人工与本地算力。</small>
+        </form>
+      </div>
+      <div class="hw-links">
+        <a href="https://help.aliyun.com/zh/model-studio/happywan-guide" data-hw-en="Official guide ↗">百炼调用指南 ↗</a>
+        <a href="https://help.aliyun.com/zh/model-studio/model-pricing" data-hw-en="API rates ↗">官方价格 ↗</a>
+        <a href="https://docs.comfy.org/tutorials/partner-nodes/pricing#happywan" data-hw-en="ComfyUI credits ↗">ComfyUI 积分 ↗</a>
+        <a href="local-model-plan.html#h3-25s" data-hw-en="Local pi-H3 previews →">本地 pi-H3 选片 →</a>
+        <a href="local-model-plan.html#shot-check" data-hw-en="Compare two clips locally →">本地双画面验收 →</a>
+      </div>
+    </section>
 
     <div class="cp-platforms">
 
@@ -634,6 +691,7 @@
             </tr>
           </thead>
           <tbody>
+            <tr><td><a href="#happywan">HappyWan</a></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td><td>45s</td><td>Prime</td><td class="yes">✓</td><td class="yes">✓</td><td>核对条款</td><td>API 无免费额度</td></tr>
             <tr><td>可灵 AI</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>即梦 Seedance</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="yes">✓</td><td>—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>海螺 AI</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="yes">✓</td><td>—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
@@ -782,7 +840,7 @@
       </div>
       <div class="cp-faq-item">
         <div class="cp-faq-q">国内视频平台和海外差距大吗？<span class="cp-faq-arrow">▼</span></div>
-        <div class="cp-faq-a"><strong>差距很小，部分场景国内更强。</strong>可灵AI在画质和时长上已追平 Runway Gen-4，即梦的音视频同步是独有功能。海外优势主要在编辑工具链（Runway的帧编辑、Pika的特效），纯生成质量差距不大。</div>
+        <div class="cp-faq-a"><strong>建议拿同一个镜头对比。</strong>用同一组素材测试人物一致性、音画同步、编辑范围和交付成本。<a href="#happywan">HappyWan</a> 可同时生成对白与音效。对比时也要统计选片和重做的次数。</div>
       </div>
       <div class="cp-faq-item">
         <div class="cp-faq-q">做短视频自媒体选哪个？<span class="cp-faq-arrow">▼</span></div>

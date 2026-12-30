@@ -1,0 +1,74 @@
+#community-matrix {
+  --mx-tint: color-mix(in srgb, var(--accent) 6%, var(--panel));
+  --mx-head: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  scroll-margin-top: 9rem; margin-bottom: 1rem;
+}
+.mx:focus { outline: none; }
+#community-matrix [hidden] { display: none; }
+.mx h2 { font-size: 1.14rem; margin: 0; }
+.mx h2 span { display: inline-block; font-size: .95rem; color: var(--accent); }
+.mx .lm-note, .mx .mx-legend, .mx-count { font-size: .8rem; }
+.mx .mx-legend strong { color: var(--text); }
+.mx .mx-toolbar { margin-top: .9rem; gap: .6rem; }
+.mx .mx-filters { margin: 0; }
+.mx-filters [aria-pressed=true] { background: var(--mx-head); }
+.mx-count { color: var(--muted); }
+.mx table {
+  table-layout: fixed; border-collapse: separate; border-spacing: 0; width: 100%; margin: .7rem 0;
+  font-size: .84rem; line-height: 1.6; border: 1px solid var(--border); border-radius: .55rem; overflow: hidden;
+}
+.mx th, .mx td { text-align: left; vertical-align: top; padding: .86rem .72rem; }
+.mx th { font-weight: 650; }
+.mx thead th { padding-block: .64rem; font-size: .83rem; background: var(--panel); }
+.mx thead th:first-child { width: 15%; }
+.mx thead th:nth-child(2) { width: 21%; color: var(--accent); background: var(--mx-head); }
+.mx thead th:nth-child(3) { width: 21%; }
+.mx thead th:nth-child(4) { width: 26%; }
+.mx tbody td, .mx tbody th { border-top: 1px solid var(--border); }
+.mx tbody th span, .mx tbody td strong { display: block; margin-bottom: .18rem; }
+.mx tbody th a { font-weight: 400; font-size: .8rem; }
+.mx td small { display: block; color: var(--muted); font-size: .78rem; margin: .1rem 0 .28rem; }
+.mx-variant { background: var(--mx-tint); }
+.mx-variant span { font-size: .78rem; font-weight: 600; }
+.mx-variant b { display: block; font-size: .76rem; font-weight: 500; color: var(--oss); }
+.mx-level { display: inline-block; margin-right: .45rem; font-size: .74rem; font-weight: 600; color: var(--muted); }
+.mx-paired { color: var(--accent2); }
+.mx-more {
+  display: block; background: none; border: none; font: inherit; font-size: .79rem; color: var(--accent);
+  cursor: pointer; text-align: left; padding: .34rem 0 0;
+}
+.mx-more:hover { text-decoration: underline; }
+.mx-more::after { content: " ＋"; }
+.mx-more[aria-expanded=true]::after { content: " −"; }
+.mx-notes td { background: var(--panel); }
+.mx .mx-notes p { font-size: .84rem; margin: .14rem 0; }
+.mx-notes .lm-actions { margin-top: .4rem; font-size: .82rem; }
+.mx-files { display: flex; gap: .45rem 1rem; flex-wrap: wrap; margin: .55rem 0; font: .78rem/1.6 ui-monospace,Consolas,monospace; }
+@media (max-width: 66rem) {
+  .mx table, .mx tbody { display: block; }
+  .mx table { border: none; border-radius: 0; }
+  .mx thead { position: absolute; width: 1px; height: 1px; clip-path: inset(100%); overflow: hidden; }
+  .mx tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border: 1px solid var(--border); margin-top: .7rem; border-radius: .55rem; }
+  .mx tbody th, .mx tbody td { min-width: 0; padding: .65rem .85rem; }
+  .mx tbody th { grid-column: 1/-1; border-top: none; background: var(--panel); border-radius: .55rem .55rem 0 0; }
+  .mx tbody th span { display: inline; margin-right: .75rem; }
+  .mx td[data-field]::before { display: block; content: attr(data-field); color: var(--muted); font-size: .76rem; margin-bottom: .18rem; }
+  .mx .mx-variant::before { color: var(--accent); font-weight: 650; }
+  .mx tbody tr.mx-notes { display: block; margin-top: .22rem; overflow: hidden; }
+  .mx .mx-notes td { display: block; border: none; }
+  .mx .mx-files { display: block; }
+  .mx-files a { display: block; margin-top: .25rem; }
+  .mx-more { min-height: 2.4rem; }
+  .mx .mx-count { display: none; }
+}
+@media (max-width: 38rem) {
+  #community-matrix { scroll-margin-top: 10rem; }
+  .mx .mx-filters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; }
+  .mx .mx-filters button { padding-inline: .12rem; font-size: .78rem; }
+  .mx tbody tr { grid-template-columns: minmax(0,1fr); }
+  .mx tbody td { padding: .56rem .7rem; }
+  .mx tbody th { padding: .7rem; }
+  .mx tbody td strong { display: inline; margin-right: .55rem; }
+  .mx tbody .mx-notes strong { display: block; }
+  .mx tbody td small { margin-bottom: .08rem; }
+}

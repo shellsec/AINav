@@ -206,6 +206,7 @@
           ${model ? link("local-hardware.html?" + params,"硬件与预算") : ""}
           ${link(task.url || model.url,"模型说明")}
           ${link(...task.extra)}
+          ${["reason","image","edit","video","i2v"].includes(task.id) ? `<a href="?compare=${task.id}#community-matrix" data-compare="${task.id}">对照${task.label}社区版 ↓</a>` : ""}
         </div>
       </div>
       <details class="use-sample">
@@ -254,7 +255,8 @@
     };
     list.append(button);
   }
-  const key = new URLSearchParams(location.search).get("use");
+  const query = new URLSearchParams(location.search);
+  const key = query.get("use") || query.get("compare");
   select(tasks.find(t => t.id === key) || tasks.find(t => t.id === "i2v"));
   root.hidden = false;
 })();

@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="site-mobile.css">
   <link rel="stylesheet" href="local-community.css?v=20261230">
   <link rel="stylesheet" href="local-model-tasks.css">
+  <link rel="stylesheet" href="local-variant-matrix.css">
   <title>本地模型横评 — 推理、图片、视频与语音 · 12 类本地任务 — AINav</title>
   <meta name="description" content="2026 年 12 月本地模型指南。按推理、代码、文生图、参考图编辑、文生视频、图生视频、配音、字幕、检索与 3D 等任务，比较硬件、生成耗时和 Abliterated / Uncensored 社区版。">
   <link rel="canonical" href="https://aiv123.com/local-model-plan.html">
@@ -130,7 +131,7 @@
     <p class="cp-updated-line"><span class="cp-updated">核对于 2026-12-30</span>　电脑本地部署 · 消费级单卡与统一内存</p>
 
     <nav class="lm-browse" aria-label="本页目录">
-      <a href="#use-cases">12 类任务</a><a href="#qwen4">千问 4</a><a href="#choices">按设备选模型</a><a href="#abliterated">低拒答 · Abliterated / Uncensored</a><a href="#size">文件大小</a>
+      <a href="#use-cases">12 类任务</a><a href="#qwen4">千问 4</a><a href="#choices">按设备选模型</a><a href="#community-matrix" data-compare="all">Abliterated / Uncensored 五类对照</a><a href="#abliterated">低拒答试跑</a><a href="#size">文件大小</a>
       <a href="#speed">生成速度</a><a href="#trial">试跑命令</a><a href="local-hardware.html">整机价格 →</a><a href="local-studio.html">OPC 服务预算 →</a>
     </nav>
 
@@ -142,6 +143,24 @@
       <div class="use-choices" role="group" aria-label="按交付任务查看模型"></div>
       <article class="use-card" id="use-card" aria-label="选中任务的试跑方案"></article>
       <p class="use-note">配图是示意或工坊素材。按第三方同一配置逐项折算，未含选片、返工与剪辑，实际交付另计。<a href="#abliterated">比较 6 个低拒答社区版 ↓</a></p>
+    </section>
+
+    <section class="lm-extra mx" id="community-matrix" tabindex="-1" aria-labelledby="mx-title" hidden>
+      <div class="lm-line">
+        <h2 id="mx-title">原版与社区版 <span>Abliterated / Uncensored</span></h2>
+        <span class="lm-note">权重与资料核对 · 2026-12-30</span>
+      </div>
+      <p>改了哪里，值得换吗？先看同题结果。Abliterated 通常指减弱拒答倾向的权重修改，Uncensored 是发布者标签。只换文字编码器，生成画面的主模型仍是原版。</p>
+      <div class="lm-line mx-toolbar">
+        <div class="lm-switch mx-filters" role="group" aria-label="按任务筛选社区版"></div>
+        <span class="mx-count" role="status"></span>
+      </div>
+      <p class="mx-legend"><strong>实测</strong> 为作者公布的设备与测试范围。<strong>试配</strong> 为本站容量建议，尚未上机。大小按文件计，显存峰值另列。月份为 2026 年发布或更新月份。</p>
+      <table aria-labelledby="mx-title">
+        <thead><tr><th scope="col">任务与原版</th><th scope="col">Abliterated / Uncensored</th><th scope="col">硬件搭配</th><th scope="col">实际效果与证据</th><th scope="col">用途与验收</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="mx-legend">跨任务版本只计一次。对照数字按原版 → 社区版排列，工作流和样例不代表提速或质量承诺。接单前逐项核对底座、合并权重与素材许可。<a href="#abliterated">用自己的 10 条样本比较交付结果 ↓</a></p>
     </section>
 
     <section class="lm-start" id="qwen4">
@@ -198,7 +217,7 @@
       </div>
       <p>差评里有粗话，模型就跳过整条售后诉求？拿同一批脱敏材料，试试社区版能否保留原意、少漏字段。原版已经做得好，就继续用原版。</p>
       <p><strong>Abliterated</strong> 通常通过修改权重减弱拒答倾向，Heretic 是其中一种工具。<strong>Uncensored</strong> 是作者使用的宽泛标签，也可能采用偏好训练。两类有交集，标签无法保证准确率或零拒答。<a href="https://arxiv.org/abs/2406.11717">拒答方向研究 ↗</a></p>
-      <p><strong>图片和视频也有社区版吗？</strong>　有。<a href="?use=edit#use-cases">Qwen 图像编辑</a> 和 <a href="?use=video#use-cases">MiniMax H3 视频</a> 案例里列出的社区组件改动了文字编码器。生成画面的主模型另选，常规版测速也需要重新验证。下面 6 款主要处理文字和看图任务。</p>
+      <p><a href="?compare=image#community-matrix" data-compare="image">文生图</a>、<a href="?compare=edit#community-matrix" data-compare="edit">图片编辑</a>、<a href="?compare=video#community-matrix" data-compare="video">文生视频</a>和<a href="?compare=i2v#community-matrix" data-compare="i2v">图生视频</a>的硬件与效果见上方对照表。下方 6 款以文字和看图任务为主。</p>
       <div class="variant-grid" id="variant-grid" hidden>
         <div>
           <div class="lm-line variant-key"><strong>选一项任务看试跑方案</strong><span>主权重 · GB</span></div>
@@ -336,7 +355,8 @@
   <script src="local-hardware-data.js?v=20261230b"></script>
   <script src="local-community.js?v=20261230"></script>
   <script src="local-capacity.js?v=20261230b"></script>
-  <script src="local-model-tasks.js"></script>
+  <script src="local-variant-matrix.js"></script>
+  <script src="local-model-tasks.js?v=20261230c"></script>
   <script>
     (function () {
       const controls = document.querySelectorAll("[data-tokens]");

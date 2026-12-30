@@ -121,6 +121,7 @@
     const bench = measured(gpu,model,task);
     const tool = toolById.get(model.tool);
     const budget = host(gpu.id);
+    const compareType = ({qwen4:"reason",qwen4xl:"reason",qwen4iq:"reason",q4spell:"reason",gemmaheretic:"reason",gemma4:"reason",klein:"image",klein3:"image",qimage21:"image",qedit2511:"edit",h3:"video",fasth3:"video",ltx25:"i2v",wan22:"i2v"})[model.id];
     const plan = task === "voice" ? "subtitles" : task === "image" ? "photo" : task === "video" ? "solo" : "copy";
     $("bundle-link").href = "local-studio.html?plan=" + plan;
     const ready = fit.ok && bench && (!bench.ram || bench.ram === ram);
@@ -138,6 +139,7 @@
       <p class="budget">${gpu.price ? gpu.ram + "GB 预设整机约 " + range(budget) + (ram > gpu.ram ? "，升级至 " + ram + "GB 的差价另计" : "") : "复用整机 · 新增 ¥0"}</p>
       <div class="sources">${ext(model.url,model.community ? "原版模型" : "模型与工作流")}${model.weights ? ext(model.weights,model.community ? "社区权重" : "模型权重") : ""}
       ${(model.refs || []).map(([label,url]) => ext(url,label)).join("")}
+      ${compareType ? `<a href="local-model-plan.html?compare=${compareType}#community-matrix">同类社区版与实测对照</a>` : ""}
       ${model.community ? `<a href="${communityLink(model)}">用途与原版对照测试</a>` : ""}<a href="local-ai.html?tool=${model.tool}">${tool.title} 部署清单</a>
       ${fit.ok ? '<a href="#cost" id="jump-cost">估算成品成本 ↓</a>' : '<button id="alternative" class="link">查看其他方案</button>'}</div>`;
     if (fit.ok) $("jump-cost").onclick = e => { e.preventDefault(); $("cost").scrollIntoView(); };

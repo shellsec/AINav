@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 新品实战 · 从市场调研、原型测试到首单与复盘 — AINav</title>
+<meta name="description" content="跟着一台床头收音机，核对 6 份真实资料、亲手测试两种按键、试算改版回本量。附实体消费品与软件团队案例、六步 AI 提示词和可下载验证包。">
+<link rel="canonical" href="https://aiv123.com/market-lab.html">
+<link rel="stylesheet" href="market-lab.css">
+<script defer src="market-lab-core.js"></script>
+<script defer src="market-lab.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html">AINav</a><h1>AI 新品实战</h1>
+  <nav aria-label="本页目录"><a href="#evidence">市场调研</a><a href="#steps">开发流程</a><a href="#economics">算改版账</a><a href="#cases">企业案例</a><a href="#kit">带走模板 ↓</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero" id="prototype">
+    <div class="lead">
+      <div class="eyebrow"><i></i> 产品验证实验　/　床头收音机</div>
+      <h2>少按两次，<br>值得改模具吗？</h2>
+      <p>有人嫌预设键难按，有人用熟了觉得很方便。我们让 AI 整理公开评价，做了两个能操作的版本。先试换台，再看什么证据能让你下单打样。</p>
+      <div class="row"><button class="solid" id="start">试用两版原型 →</button><a href="#evidence">先看调研底稿 ↓</a></div>
+      <small>按键模拟，无音频。顺序随机，每轮记录你的点击和时间。</small>
+    </div>
+    <div class="bench" id="bench">
+      <div class="benchline"><span>DUNE / 02</span><span id="trialBadge">交互概念 · 待测试</span></div>
+      <div class="radio" aria-label="床头收音机交互原型">
+        <div class="radio-face">
+          <div class="speaker" aria-hidden="true"></div>
+          <div class="controls">
+            <div class="radio-word">D U N E <i></i> 02</div>
+            <div class="lcd"><span id="band">FM</span><b id="frequency">88.6</b><span id="station">台 1</span></div>
+            <div class="scale" aria-hidden="true"></div>
+            <div id="radioKeys" class="keys" role="group" aria-label="模拟面板按键">
+              <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="taskline"><strong id="task" role="status">目标 · 从收藏台 1 切到收藏台 2</strong><button id="abandon" hidden>跳过此版</button></div>
+      <small id="instruction">点「试用两版原型」开始。只比较操作路径。</small>
+    </div>
+  </section>
+  <section id="results" class="paper" hidden aria-live="polite"></section>
+  <noscript><p>请启用 JavaScript 操作原型和计算器。下方企业案例与原文可直接阅读。</p></noscript>
+
+  <section id="evidence" class="zone">
+    <div class="heading"><div><div class="kicker">01 / 市场调研</div><h2>六份资料，能支持哪个决定？</h2></div><span class="pill">AI 归纳 · 可逐条回看原文</span></div>
+    <div class="evidence-grid">
+      <div class="paper sources">
+        <div class="switches" id="filters" role="group" aria-label="按证据类型筛选"></div>
+        <div id="records"></div>
+        <small>前三份来自 2018 年同批众测，另两份来自同一英国评测站，最后一份是品牌规格。资料跨年份、跨市场，既不能当作六名独立访谈对象，也不足以推算国内购买比例。</small>
+      </div>
+      <aside class="brief">
+        <a class="reference" href="radio-run.html"><img src="studio-examples/radio-run/model/hero.jpg" alt="工坊原有的橘色 DUNE 01 收音机渲染图"><span>上一版 · 看建模与图文商单 ↗</span></a>
+        <div class="brief-text">
+          <div class="kicker">DUNE / 02　立项草案</div>
+          <h3>先改交互，暂缓开模</h3>
+          <p><b>目标人群</b>　睡前反复切换少数常听电台的人。先验证这类人是否常遇到麻烦。</p>
+          <p><b>最小改动</b>　根据 R1、R5，把三个收藏台直接映射到三个键。R6 表明这种设计已有竞品。</p>
+          <p><b>可能推翻它的证据</b>　R2–R4 提示，防误触、区分触感、改标识可能更重要。加测一个中键带凸点的纸板样件。</p>
+          <p><b>下一步</b>　找同一目标群体的 6 人，3 人先试 A、3 人先试 B。首次和第三次各记一次。若熟悉后差异消失，或误碰增加，就暂停改模。</p>
+          <a class="text" href="#kit">把这个方案换成我的产品 →</a>
+        </div>
+      </aside>
+    </div>
+    <div class="paper fresh" id="research">
+      <h3>要在国内上新，还缺三份近期数据</h3>
+      <div class="stepcols">
+        <div><b>01　最近谁在搜？</b><p>在<a href="https://index.baidu.com/">百度指数</a>比较「收音机」「老人收音机」「床头收音机」，统一地区，看近 90 天和去年同期。无收录就写未知。出海时另查 <a href="https://trends.google.com/trends/explore">Google Trends</a>。<a href="https://index.baidu.com/Helper">加权搜索频次</a>和<a href="https://support.google.com/trends/answer/4365533">相对热度</a>都不能换算成销量。</p>
+          <button class="text" data-table="trends">下载趋势记录表 ↓</button></div>
+        <div><b>02　同样的钱还能买什么？</b><p>在同一平台各找一款低价机、带独立预设键的同价机和替代品。留存同日到手价与条款，区分会员价。逐条核对近期好评和差评。如果便宜的现成机已能解决，先问买家还缺什么。</p>
+          <button class="text" data-table="rivals">下载竞品对照表 ↓</button></div>
+        <div><b>03　卖得出，也做得出吗？</b><p>把同一版按键图发给两家供应商，请对方分别报打样、100 台与 500 台的含税到仓价。单列工装归属、首件验收和不良品处理。等书面报价回来，再改下面的成本假设。</p>
+          <button class="text" data-table="quotes">下载工厂询价表 ↓</button></div>
+      </div>
+      <small id="tableNote" role="status">三张 CSV 都是空表。核对后把摘要和出处放进下方验证包，让 AI 找冲突和缺项。</small>
+    </div>
+  </section>
+
+  <section id="steps" class="zone">
+    <div class="heading"><div><div class="kicker">02 / 从调研到首单</div><h2>用一周做出第一轮判断</h2></div><span>建议节奏，打样与真实订单按实际交期推进</span></div>
+    <div class="paper playbook">
+      <div id="stages" class="stages" role="group" aria-label="开发步骤"></div>
+      <div id="stepBody"></div>
+      <div class="tools"><a href="local-model-plan.html?use=reason#use-cases">千问 · 拆需求</a><a href="local-model-plan.html?use=asr#use-cases">Whisper · 访谈转写</a><a href="blender-room.html">Blender · 做样</a><a href="traffic.html?project=product#week">流量实战 · 找客户</a><a href="studio-projects.html?panel=track#product">客户跟进与回款</a></div>
+    </div>
+  </section>
+
+  <section class="zone" id="economics">
+    <div class="heading"><div><div class="kicker">03 / 商业验证</div><h2>多卖 20 元，能收回改版费吗？</h2></div><button id="defaults" class="text">恢复示例数值 ↺</button></div>
+    <div class="paper numbers">
+      <div>
+        <p class="hint">下面是两种互斥方案的假设，同一销售周期、人民币计价。比较继续卖 A 与全部改卖 B。</p>
+        <form id="money" autocomplete="off">
+          <label>A 售价 / 台<input name="priceA" type="number" min="0" max="1000000" step=".01" value="199" required></label>
+          <label>B 售价 / 台<input name="priceB" type="number" min="0" max="1000000" step=".01" value="219" required></label>
+          <label>A 变动成本 / 台<input name="cost" type="number" min="0" max="1000000" step=".01" value="110" required></label>
+          <label>B 每台新增成本<input name="add" type="number" min="0" max="1000000" step=".01" value="6" required></label>
+          <label>A 净留单量<input name="qtyA" type="number" min="0" max="1000000" step="1" value="100" required></label>
+          <label>B 净留单量<input name="qtyB" type="number" min="0" max="1000000" step="1" value="100" required></label>
+          <label class="wide">B 新增一次投入（打样、工装、设计工时）<input name="fixed" type="number" min="0" max="1000000" step=".01" value="1800" required></label>
+        </form>
+        <small>净留单量扣除取消和退款。把生产、包装、物流、平台费、获客、预计退换损耗及按单人工计入变动成本。未计两版共用的固定开支和税费。</small>
+      </div>
+      <div id="ledger" aria-live="polite"></div>
+    </div>
+    <div id="pilot" class="paper numbers">
+      <div>
+        <h3>试卖 B 版，需要报多少次价？</h3>
+        <small>有记录再填。只算同一渠道、同一售价、过完退款期的一批人，每人一台，重复报价只算一次。</small>
+        <form id="sales" autocomplete="off">
+          <label>有效报价人数<input name="offered" type="number" min="1" max="1000000" step="1"></label>
+          <label>实际付款人数<input name="paid" type="number" min="0" max="1000000" step="1"></label>
+          <label>付款后取消或退款人数<input name="returned" type="number" min="0" max="1000000" step="1"></label>
+          <label>渠道花费 / 元<input name="spend" type="number" min="0" max="1000000" step=".01"></label>
+        </form>
+      </div>
+      <div class="pilot-summary">
+        <div id="outcome" role="status"></div>
+        <div class="row"><button class="outline" id="useNet" hidden>把净留单量填入 B 版 ↑</button><button class="text" id="clearSales">清空试卖记录</button></div>
+        <small>这里只反推所需报价人数。请核对上方变动成本中已包含的获客费，渠道花费不会自动重复扣减。小样本不能预测市场规模。</small>
+      </div>
+    </div>
+  </section>
+  <section class="zone" id="cases">
+    <div class="heading"><div><div class="kicker">04 / 团队复盘</div><h2>AI 真正参与了哪一步？</h2></div><span>企业自述、实验结果和实际交易分别看</span></div>
+    <div class="stories">
+      <article><span>消费品　/　京东 × 维达</span><h3>厨房纸被拿来处理食材</h3>
+        <p>京东披露，团队用 AI 分析消费者数据，发现用户拿厨房纸接触食材。维达与京东把发现转成产品和包装要求，推出明确标示用途的双层厨房纸，三个月内完成开发和上市。</p>
+        <p><b>可以照做</b>　在评论里找“还拿它来做什么”，让研发验证性能，再写进包装。案例未披露利润。</p>
+        <a href="https://jdcorporateblog.com/jd-coms-ai-targets-your-kitchen/">京东案例 · 2019 ↗</a>
+      </article>
+      <article><span>方案筛选　/　宝洁</span><h3>776 人实验，提案阶段节省了时间</h3>
+        <p>宝洁员工随机分组做新品方案。与未使用 AI 的个人组相比，使用 AI 的个人组用时少 16.4%，质量评分高 0.37 个标准差。研究测的是前期提案，未测销量或量产周期。</p>
+        <p><b>可以照做</b>　同一份需求，先独立写方案，再让 AI 提一版。隐藏作者，让销售和研发按相同标准打分。</p>
+        <a href="https://www.nber.org/papers/w33641">研究论文 ↗</a>　<a href="https://aiinstitute.hbs.edu/the-cybernetic-teammate-how-ai-is-reshaping-collaboration-and-expertise-in-the-workplace/">哈佛研究摘要 ↗</a>
+      </article>
+      <article><span>实物打样　/　味好美 × IBM</span><h3>三款调味料上市后，仍要复盘去留</h3>
+        <p>AI 从历史配方及中间版本中给出候选，研发做样、品尝和修改。团队报告了三款产品。品牌后来把其中一款同名规格列为 2026 年 6 月停产，未说明原因。</p>
+        <p><b>可以照做</b>　把失败样也存入版本库。首发以后继续看复购、投诉和退货，停产原因不能归给 AI。</p>
+        <a href="https://www.computationalcreativity.net/iccc2019/assets/creative-submissions/iccc19-lougee-computational-creativity-enabled-one-pan-seasonings-for-retail-sale.pdf">研究记录 ↗</a>　<a href="https://www.mccormick.com/pages/discontinued">停产清单 ↗</a>
+      </article>
+      <article><span>需求排序　/　Dovetail</span><h3>聊天入口和主动摘要，客户更期待哪个？</h3>
+        <p>团队日常用 AI 整理工单、流失反馈和满意度调查，支持人员再拆分宽泛的主题。在 Ask Dovetail 项目中，客户看过原型后对主动摘要更兴奋。团队在 15 个客户工作区内测两个月后发布。</p>
+        <p><b>可以照做</b>　把“主动送达”和“自己来查”做成两套演示，观察一周后还有谁在用。</p>
+        <a href="https://dovetail.com/blog/how-dovetail-uses-channels/">反馈归类 ↗</a>　<a href="https://dovetail.com/blog/how-we-built-ask-dovetail/">原型复盘 ↗</a>
+      </article>
+      <article><span>首单　/　Backchannel</span><h3>一段原型录像，换来付款请求</h3>
+        <p>创始人反复收到求职辅导请求，用 Lovable 搭起分步指导原型，录屏发给潜在用户。第一位看完就问怎么付费，他随后建了收款链接。后续用户反馈又促成了社区功能。</p>
+        <p><b>可以照做</b>　先录一段完成具体任务的视频，给目标用户真实报价。访谈未披露成交价、净收入或利润。</p>
+        <a href="https://lovable.dev/blog/from-recruitment-to-innovation-backchannel">厂商对创始人的采访 ↗</a>
+      </article>
+      <article><span>方向调整　/　WeGlow</span><h3>从点亮蜡烛，转到帮机构发起募款</h3>
+        <p>团队早期投入近三年和约十万欧元。重做时用 Lovable 一天搭出可点灯、接受捐款的活动原型，后来又根据反馈增加邮件工具。报道提及的 130 多万欧元是机构筹款额。</p>
+        <p><b>可以照做</b>　用户说喜欢但迟迟不买，就问他目前已经为哪一步付费，再围绕那一步做演示。</p>
+        <a href="https://lovable.dev/customers/weglow">厂商客户访谈 ↗</a>
+      </article>
+    </div>
+    <aside class="source-note"><b>别让 AI 替买家答题。</b> NN/g 用一项有 604 名真人受访者的研究做对照，模拟受访者给出的总体方向相近，答案多样性却更低。真实买家、真实试用和真实付款各自解决不同的问题。<a href="https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/">对照研究 ↗</a>　<a href="https://www.strategyzer.com/library/dont-believe-your-customers">行为验证方法 ↗</a></aside>
+  </section>
+
+  <section class="zone" id="kit">
+    <div class="heading"><div><div class="kicker">05 / 复用到自己的项目</div><h2>带走一份能执行的验证包</h2></div></div>
+    <div class="paper pack">
+      <div>
+        <label>选择起点<select id="template">
+          <option value="radio">实物新品 · 床头收音机</option>
+          <option value="mini">小程序 · 门店改价校验</option>
+          <option value="service">接单服务 · 买家评论归因</option>
+          <option value="own">从空白项目开始</option>
+        </select></label>
+        <label>产品、目标人群与问题<input id="project" maxlength="180" placeholder="写清谁在什么情况下想完成什么"></label>
+        <label>调研资料与出处<textarea id="notes" maxlength="18000" rows="7" placeholder="每条一行，写上编号、出处、行为和后果。去掉个人及客户隐私。"></textarea></label>
+        <small>只在本页处理，不上传、不调用模型，刷新会清空。换项目会在本页保留各自草稿。原型结果、成本和试卖记录仅随收音机示例导出。</small>
+      </div>
+      <div>
+        <label>当前步骤<select id="stageChoice"></select></label>
+        <label>可交给本地模型或 Agent 的提示词<textarea id="prompt" rows="9" readonly></textarea></label>
+        <div class="row"><button id="copy" class="solid">复制提示词</button><button id="download" class="outline">下载完整验证包 ↓</button></div>
+        <div class="row"><button id="sheet" class="text">下载空白访谈表 CSV ↓</button><span id="notice" role="status"></span></div>
+        <small>验证包含六步提示词、取证计划、访谈问题、原型验收、试卖话术和复盘表。可粘贴到 <a href="local-model-plan.html?use=reason#use-cases">本地推理模型</a> 中使用。</small>
+      </div>
+    </div>
+    <div class="service"><h3>没有工厂，也能把调研做成服务</h3><p>找刚上新、评论里反复出现同一问题的商家。先用 3 条公开评价做一页演示，约对方核对。得到授权后再接一批脱敏工单，交付「证据表、三个改进方向、一份测试方案」。先约定抽检方式和一轮修改，不承诺销量。</p>
+      <p>示例报价 699 元。假设 5 小时 × 80 元人工，另付 40 元工具与渠道费，剩余 259 元。若多改 3 小时，只剩 19 元。这里还没扣税和固定开支，也没有实际成交。</p>
+      <div class="row"><a href="traffic.html?project=ops-reviews#week">安排首周获客 →</a><a href="studio-projects.html">看可接项目 →</a><a href="studio-desk.html">核算自己的报价 →</a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">公开资料核对 2026-12-30　·　AINav 内部概念验证，未完成真人访谈、实物打样或收款。<a href="index.html">回首页 ↑</a></footer>
+</body>
+</html>

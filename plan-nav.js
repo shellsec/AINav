@@ -17,6 +17,7 @@
     { href: "studio-roadmap.html", zh: "工作室投入路线图", en: "Studio roadmap", match: ["studio-roadmap.html"], group: "models" },
     { href: "blender-hardware.html", zh: "建模购机指南", en: "Blender hardware", match: ["blender-hardware.html"], group: "models" },
     { href: "studio-playbook.html", zh: "工作室 60 问", en: "Studio field guide", match: ["studio-playbook.html"], group: "models" },
+    { href: "market-lab.html", zh: "AI 新品实战", en: "AI product lab", match: ["market-lab.html"], group: "models" },
     { href: "traffic.html", zh: "流量实战", en: "Audience growth", match: ["traffic.html"], group: "models" },
     { href: "studio-projects.html", zh: "接单项目库", en: "Freelance projects", match: ["studio-projects.html"], group: "models" },
     { href: "studio-lab.html", zh: "实战工坊", en: "Studio projects", match: ["studio-lab.html","studio-case.html"], group: "models" },

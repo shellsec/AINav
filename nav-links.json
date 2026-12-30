@@ -87,6 +87,17 @@
       "homeI18n": "studioPlaybook"
     },
     {
+      "href": "market-lab.html",
+      "zh": "AI 新品实战",
+      "en": "AI product lab",
+      "match": ["market-lab.html"],
+      "nav": ["sub", "plan", "home"],
+      "homeGroup": "tools",
+      "planGroup": "models",
+      "homeTitle": "做市场调研、比较竞品，从需求验证走到新品打样",
+      "homeI18n": "marketLab"
+    },
+    {
       "href": "traffic.html",
       "zh": "流量实战",
       "en": "Audience growth",
@@ -490,6 +501,7 @@
     { "loc": "https://aiv123.com/studio-roadmap.html", "changefreq": "weekly", "priority": "0.9" },
     { "loc": "https://aiv123.com/blender-hardware.html", "changefreq": "monthly", "priority": "0.8" },
     { "loc": "https://aiv123.com/studio-playbook.html", "changefreq": "weekly", "priority": "0.9" },
+    { "loc": "https://aiv123.com/market-lab.html", "changefreq": "weekly", "priority": "0.9" },
     { "loc": "https://aiv123.com/traffic.html", "changefreq": "weekly", "priority": "0.9" },
     { "loc": "https://aiv123.com/studio-projects.html", "changefreq": "weekly", "priority": "0.9" },
     { "loc": "https://aiv123.com/studio-lab.html", "changefreq": "weekly", "priority": "0.9" },

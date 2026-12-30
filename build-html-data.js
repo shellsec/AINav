@@ -299,6 +299,12 @@ const localSections = {
   vision: "AI-开源模型-0", search: "ext-rag-vector",
 };
 const presets = {
+  cpm2heretic: ["cpu", "MiniCPM5 2B Heretic abliterated Abiray CPU 128G 差评转工单 客诉整理", 128],
+  gemmaheretic: ["5060ti", "Gemma4 E4B Heretic abliterated spale04 5060 Ti 16G 游戏对白汉化 台词翻译"],
+  cpm15fit: ["5060ti", "MiniCPM5 15B A2.5B FIT abliterated SC117 5060 Ti 16G 访谈剪辑标注 字幕"],
+  musehui: ["3090", "Muse Glimmer 1.5 30B Huihui abliterated 3090 24G 商单图文审稿 核查清单"],
+  q4hui: ["v16", "千问4 Qwen 4 35B A3B Huihui abliterated X99 V100 16GB 128G 离线研究 悬疑短剧分镜", 128],
+  q4spell: ["3090", "千问4 Qwen 4 35B A3B Spellbreak uncensored 偏好训练 3090 24G 128G 品牌合作纪要 授权", 128],
   qwen4xl: ["5060ti", "千问4 千问 4 Qwen 4 5060 Ti 16GB llama.cpp"],
   qwen4iq: ["3060", "千问4 千问 4 Qwen 4 3060 12G GGUF"],
   qwen4vl: ["5060ti", "千问4 千问 4 Qwen 4 多模态 视觉 图片理解"],
@@ -314,16 +320,16 @@ const presets = {
   gpt120: ["v32", "128G"], small: ["cpu", "无独显"],
 };
 const modelCards = hardware.models.map(m => {
-  const [gpu, aliases] = presets[m.id] || ["5060ti", ""];
+  const [gpu, aliases, ram] = presets[m.id] || ["5060ti", ""];
   const category = m.tasks[0];
   const runtime = localCatalog.tools.find(t => t.id === m.tool).title;
   return {
-    id: "model-" + m.id, category, title: m.name, link: m.weights || m.url, added: "2026-12-29",
+    id: "model-" + m.id, category, title: m.name, link: m.weights || m.url, added: m.community ? "2026-12-30" : "2026-12-29",
     subtitle: [hardware.tasks[category].name, m.spec, runtime].join(" · "),
     en: "Local " + ({ video: "video generation", text: "writing", code: "coding", image: "image generation",
       vision: "image understanding", voice: "transcription", search: "embeddings" })[category] + " with " + runtime,
-    keywords: aliases + " 硬件搭配 " + m.tasks.map(k => hardware.tasks[k].name).join(" "),
-    href: "local-hardware.html?gpu=" + gpu + "&model=" + m.id
+    keywords: aliases + (m.community ? " 低拒答 减少误拒 社区版 GGUF" : "") + " 硬件搭配 " + m.tasks.map(k => hardware.tasks[k].name).join(" "),
+    href: "local-hardware.html?gpu=" + gpu + (ram ? "&ram=" + ram : "") + "&model=" + m.id
   };
 });
 const menuLinks = new Set();

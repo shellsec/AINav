@@ -84,11 +84,45 @@ test("the generated navigation exposes every model, with legal query parameters"
   assert.match(read("sitemap.xml"), /\/local-hardware\.html<\/loc>/);
   assert.match(index,/href="local-hardware\.html"/);
   const found = new Set();
-  for (const [,id,mid] of index.matchAll(/href="local-hardware\.html\?gpu=([^&"]+)&amp;model=([^"]+)"/g)) {
+  for (const [,id,ram,mid] of index.matchAll(/href="local-hardware\.html\?gpu=([^&"]+)(?:&amp;ram=(\d+))?&amp;model=([^&"]+)"/g)) {
     const g = gpu(id);
     assert.ok(g && model(mid));
-    assert.ok(match(g,g.ram,model(mid)).ok, id + " / " + mid);
+    assert.ok(match(g,ram ? Number(ram) : g.ram,model(mid)).ok, id + " / " + mid);
     found.add(mid);
   }
   assert.deepEqual(found,new Set(models.map(m => m.id)));
+});
+
+test("community cards link to text-only weight estimates without changing default recommendations", () => {
+  const index = read("index.html");
+  const cards = index.split("<article ").map(s => s.split("</article>",1)[0]);
+  const variants = require("../local-community.js").getVariants({models});
+  for (const [mid,id,ram,weight,label] of [
+    ["cpm2heretic","cpu",128,1.4541,"纯 CPU"],
+    ["gemmaheretic","5060ti",64,4.9381,"权重可放显存"],
+    ["cpm15fit","5060ti",64,8.485,"权重可放显存"],
+    ["musehui","3090",64,14.609,"权重可放显存"],
+    ["q4hui","v16",128,32.7682,"需混合加载"],
+    ["q4spell","3090",128,32.4675,"需混合加载"]
+  ]) {
+    const m = model(mid);
+    assert.equal(m.community,true);
+    assert.equal(m.weight,weight);
+    assert.notEqual(m.url,m.weights);
+    assert.equal(match(gpu(id),ram,m).label,label);
+    const card = cards.find(s => s.includes('data-link="' + m.weights + '"'));
+    assert.ok(card,mid);
+    const keywords = card.match(/data-keywords="([^"]+)"/)[1];
+    assert.ok(keywords.includes(mid === "q4spell" ? "uncensored" : "abliterated"));
+    assert.ok(keywords.includes("低拒答"));
+    const item = variants.find(v => v.id === mid);
+    assert.ok(keywords.includes(item.task));
+    assert.equal(item.gpu,id);
+    assert.equal(item.ram,ram);
+    const params = new URLSearchParams(card.match(/href="local-hardware\.html\?([^"]+)"/)[1].replaceAll("&amp;","&"));
+    assert.equal(params.get("model"),mid);
+    assert.equal(params.get("gpu"),id);
+    assert.equal(Number(params.get("ram") || gpu(id).ram),ram);
+  }
+  for (const g of profiles) assert.ok(!suggest(g,g.ram,"text").community);
 });

@@ -35,6 +35,16 @@ const localCapacity = (() => {
   const qwenSheet = "https://weightsandwonders.com/static/files/gpu-tier-list-qwen-4-35b-test-sheet.pdf";
   const imageSheet = "https://insiderllm.com/guides/flux-locally-complete-guide/";
   const benchmark = {
+    "5060ti/gemmaheretic": {
+      name: "Gemma 4 E4B · Heretic", short: "99 tok/s", tps: 99, textOnly: true,
+      url: "https://huggingface.co/spale04/gemma-4-E4B-it-heretic-GGUF",
+      text: "作者用 llama-bench b12387 测 Gemma 4 E4B Heretic Q4_K_M，RTX 5060 Ti 16GB 全层加载，解码约 99 token/s。未计加载、提示处理或人工审校。"
+    },
+    "cpu/gemmaheretic": {
+      name: "Gemma 4 E4B · 7500F 六线程", short: "17.1 tok/s", tps: 17.1, textOnly: true,
+      url: "https://huggingface.co/spale04/gemma-4-E4B-it-heretic-GGUF",
+      text: "社区作者在 Ryzen 5 7500F 上用六线程跑 Heretic Q4_K_M，纯 CPU 解码约 17.1 token/s。双路 E5 等其他处理器需各自测速。"
+    },
     "cpu/gemma4": {
       name: "Gemma 4 · 文本", short: "3.39 tok/s", tps: 3.39, textOnly: true,
       url: "https://www.reddit.com/r/LocalLLM/comments/1wbpq19/cpu_inference_ddr3ddr4/",

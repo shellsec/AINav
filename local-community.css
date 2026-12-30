@@ -1,0 +1,70 @@
+.variants {
+  --wash: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  --line: color-mix(in srgb, var(--accent) 38%, var(--border));
+  font-size: .88rem;
+}
+.variants [hidden] { display: none; }
+.variants h2 { font-size: 1.15rem; margin: 0; }
+.variants h2 span { color: var(--accent); font-size: .94rem; display: inline-block; }
+.variants strong { color: var(--text); }
+.variants .lm-note { font-size: .8rem; color: var(--muted); }
+.variant-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.4rem; margin: 1.2rem 0 .9rem; }
+.variant-key { color: var(--muted); font-size: .81rem; }
+.variants button, .variants input {
+  color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: .5rem;
+  font: inherit; padding: .44rem .75rem;
+}
+.variants button { cursor: pointer; }
+.variants button:hover, .variants button:focus-visible { border-color: var(--accent); }
+#variant-options { display: grid; grid-template-columns: minmax(0,1fr); gap: .38rem; margin-top: .5rem; }
+#variant-options button {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .1rem .5rem; align-items: center;
+  text-align: left; line-height: 1.45; padding: .55rem .75rem;
+}
+#variant-options button[aria-pressed=true] { background: var(--wash); border-color: var(--accent); }
+#variant-options button[aria-pressed=true] strong { color: var(--accent); }
+#variant-options small { color: var(--muted); font-size: .79rem; grid-column: 1/-1; }
+#variant-options span { font-weight: 600; font-size: .83rem; }
+#variant-options i { display: block; grid-column: 1/-1; background: var(--border); border-radius: 6px; height: 4px; margin-top: .25rem; }
+#variant-options i::before { content: ""; display: block; width: var(--width); background: var(--line); border-radius: inherit; height: 100%; }
+#variant-options [aria-pressed=true] i::before { background: var(--accent); }
+#variant-detail {
+  min-width: 0; padding: 1rem 1.1rem; border-radius: .7rem; background: var(--wash);
+  border: 1px solid var(--line); scroll-margin-top: 8rem; align-self: start;
+}
+#variant-detail .lm-line { font-size: .8rem; gap: .2rem .65rem; }
+#variant-detail h3 { font-size: 1.08rem; margin: .25rem 0 .68rem; }
+.variant-brief {
+  border-left: .21rem solid var(--accent); padding: .7rem .9rem; border-radius: 0 .4rem .4rem 0;
+  background: var(--card); display: flex; align-items: center; gap: .85rem;
+}
+.variant-brief a { flex: 0 0 auto; text-align: center; font-size: .8rem; }
+.variant-brief img { display: block; border-radius: .35rem; margin-bottom: .2rem; }
+.variant-prompt { white-space: pre-wrap; }
+#variant-detail .lm-actions { margin: .65rem 0; font-size: .82rem; gap: .45rem .8rem; }
+#variant-detail .lm-actions:last-child { margin-bottom: 0; }
+#variant-detail .variant-copy { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 650; }
+#variant-detail details { margin-top: .72rem; font-size: .8rem; }
+#variant-detail summary { color: var(--accent); font-size: .84rem; }
+#variant-detail details[open] summary { margin-bottom: .35rem; }
+#variant-compare { border-block: 1px solid var(--border); padding: .85rem 0; }
+#variant-score { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; align-items: center; }
+.variant-inputs { display: grid; grid-template-columns: auto 1fr 1fr; gap: .5rem .85rem; align-items: center; }
+.variant-inputs input { width: 100%; min-width: 0; }
+#variant-result { display: block; margin: .45rem 0 .7rem; color: var(--accent); }
+@media (max-width: 54rem) {
+  .variant-grid, #variant-score { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  #variant-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #variant-options button { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr auto auto; align-content: start; gap: .17rem; padding: .55rem; }
+  #variant-options span { grid-row: 3; }
+  #variant-options small { align-self: start; line-height: 1.35; }
+  #variant-detail { scroll-margin-top: 10rem; }
+}
+@media (max-width: 32rem) {
+  #variant-detail { padding: .78rem; }
+  .variant-brief { padding: .62rem; display: flow-root; }
+  .variant-brief a { float: right; margin: .25rem 0 .45rem .75rem; }
+  .variant-inputs { gap: .35rem; font-size: .82rem; }
+  .variant-inputs input { padding: .4rem; font-size: 1rem; }
+  .variants button { min-height: 2.7rem; }
+}

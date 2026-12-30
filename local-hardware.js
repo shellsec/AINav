@@ -91,6 +91,17 @@
     try { localStorage.setItem("ainav-theme", $("theme").value); } catch {}
   };
 
+  const communityLink = m => "local-model-plan.html?variant=" + m.id + "#abliterated";
+
+  function trialInfo() {
+    const item = window.localCommunityVariants?.find(v => v.id === model.id);
+    if (!item) return tasks[task];
+    return {
+      output: item.task, prompt: item.prompt, check: item.check, unit: "份成品",
+      art: item.id === "musehui" ? ["studio-examples/radio-run/social/plates/cover.jpg", "收音机封面 · 下载审稿样图"] : null
+    };
+  }
+
   function restore() {
     const params = new URLSearchParams(location.hash.slice(1) || location.search);
     gpu = byGpu(params.get("gpu")) || byGpu("5060ti");
@@ -103,7 +114,7 @@
   }
 
   function render(update = true) {
-    const taskInfo = tasks[task], fit = match(gpu, ram, model);
+    const taskInfo = trialInfo(), fit = match(gpu, ram, model);
     const bench = measured(gpu,model,task);
     const tool = toolById.get(model.tool);
     const budget = host(gpu.id);
@@ -114,7 +125,7 @@
     $("ram").value = ram;
     $("ram-name").textContent = gpu.type === "mac" ? "统一内存" : "主机内存";
     for (const btn of $("tasks").children) btn.setAttribute("aria-pressed", btn.dataset.task === task);
-    $("model").replaceChildren(...models.filter(m => m.tasks.includes(task)).map(m => new Option(m.name, m.id)));
+    $("model").replaceChildren(...models.filter(m => m.tasks.includes(task)).map(m => new Option(m.community ? m.name + "（社区版）" : m.name, m.id)));
     $("model").value = model.id;
     $("selected").innerHTML = `<div class="match-title"><span class="fit ${fit.ok ? "" : "warn"}">${fit.label}</span>
       <span>${taskInfo.output}</span></div>
@@ -122,7 +133,8 @@
       <p>${model.size || "权重文件约 " + model.weight.toFixed(2) + " GiB，未计入运行时和缓存。"}</p>
       <p class="advice">${fit.reason}</p>
       <p class="budget">${gpu.price ? gpu.ram + "GB 预设整机约 " + range(budget) : "复用整机 · 新增 ¥0"}</p>
-      <div class="sources">${ext(model.url,"模型与工作流")}${model.weights ? ext(model.weights,"模型权重") : ""}<a href="local-ai.html?tool=${model.tool}">${tool.title} 部署清单</a>
+      <div class="sources">${ext(model.url,model.community ? "原版模型" : "模型与工作流")}${model.weights ? ext(model.weights,model.community ? "社区权重" : "模型权重") : ""}
+      ${model.community ? `<a href="${communityLink(model)}">用途与原版对照测试</a>` : ""}<a href="local-ai.html?tool=${model.tool}">${tool.title} 部署清单</a>
       ${fit.ok ? '<a href="#cost" id="jump-cost">估算成品成本 ↓</a>' : '<button id="alternative" class="link">查看其他方案</button>'}</div>`;
     if (fit.ok) $("jump-cost").onclick = e => { e.preventDefault(); $("cost").scrollIntoView(); };
     else $("alternative").onclick = () => {
@@ -140,7 +152,7 @@
       ? `<strong>社区实测参考</strong>　${bench.text} ${ext(bench.url,"查看原始记录")}<br>记录来自其他机器，不能保证复现同一速度。${bench.ram && bench.ram !== ram ? "原机内存 " + bench.ram + "GB，与当前选择不同。" : ""}`
       : "本组合按公开资料和容量估算，暂无本站核对过的同卡同模型测速。请记录首次加载、第二次生成和成品可用率。";
     $("trial").hidden = $("cost").hidden = !fit.ok;
-    const art = {
+    const art = model.community ? taskInfo.art : {
       text: ["local-studio-cup.png","陶杯商品图 · 试写详情页"],
       video: ["local-studio-cup.png","陶杯分镜参考 · 静态示意"],
       image: ["local-studio-cup.png","从主图到特写，再到使用场景"],
@@ -149,8 +161,10 @@
     $("reference-art").hidden = !art;
     if (fit.ok && art) {
       $("reference-art").href = $("trial-art").src = art[0];
+      $("reference-art").toggleAttribute("download", !!model.community);
       $("trial-art").alt = art[1];
-      $("trial-caption").textContent = art[1] + " · AI 示意图 ↗";
+      $("trial-art").style.objectFit = model.community ? "contain" : "";
+      $("trial-caption").textContent = art[1] + (model.community ? " ↗" : " · AI 示意图 ↗");
     }
     $("how").textContent = model.how;
     $("sample").textContent = taskInfo.prompt;
@@ -159,7 +173,7 @@
     $("compare-title").textContent = "对比设备 · " + model.name;
     $("rows").innerHTML = profiles.map(g => {
       const result = match(g, ram, model);
-      const speed = example(g.id,model.id,task);
+      const speed = model.community ? measured(g,model,task) : example(g.id,model.id,task);
       return `<tr class="${g.id === gpu.id ? "chosen" : ""}">
         <td><button data-id="${g.id}" aria-pressed="${g.id === gpu.id}">${g.name}</button></td>
         <td data-label="单卡样本">${g.source ? ext(priceUrl(g), money(g.price)) : "复用"}</td>
@@ -225,16 +239,19 @@
     }
   };
   $("export").onclick = () => {
-    const t = tasks[task], tool = toolById.get(model.tool);
+    const t = trialInfo(), tool = toolById.get(model.tool);
     const fit = match(gpu,ram,model), bench = measured(gpu,model,task);
     const lines = [
       "# " + t.output + " · " + model.name, "",
       gpu.name + " · " + ram + "GB " + (gpu.type === "mac" ? "统一内存" : "主存"),
       "", gpu.note, "", model.spec, "", fit.label + "。 " + fit.reason, "",
-      "[模型说明](" + model.url + ")", "",
+      ...(model.community ? ["[原版模型](" + model.url + ")", "[社区权重](" + model.weights + ")",
+        "[用途与原版对照测试](" + new URL(communityLink(model), location.href) + ")"] : ["[模型说明](" + model.url + ")"]), "",
       "## " + tool.title + " 部署", "", "[项目文档](" + (tool.guide || "https://github.com/" + tool.repo) + ")",
       "", tool.requires, "", ...tool.steps.map(step => "- [ ] " + step), "", tool.privacy,
-      "", "## 试跑与验收", "", model.how, "", t.prompt, "", t.check, "",
+      "", "## 试跑与验收", "", model.how, "",
+      ...(t.art ? ["[审稿样图](" + new URL(t.art[0], location.href) + ")", ""] : []),
+      t.prompt, "", t.check, "",
       "- [ ] 记录第二次生成所需时间、显存峰值和实际可用率。", ""
     ];
     if (bench) lines.push(bench.text, "", "[其他机器的实测记录](" + bench.url + ")", "");

@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="site-mobile.css">
+  <link rel="stylesheet" href="local-community.css?v=20261230">
   <title>本地模型横评 — Qwen4 · 新模型与实测速度 · 整机预算 — AINav</title>
-  <meta name="description" content="2026 年 12 月本地模型指南。按任务比较 Qwen4、MiniCPM5、MiniCPM-o 5.5 与 Muse Glimmer 1.5，查看 GGUF 体积、解码速度、整机预算和试跑命令。">
+  <meta name="description" content="2026 年 12 月本地模型指南。按任务比较 Qwen4、MiniCPM5、Gemma 4、Muse Glimmer 与 Abliterated / Uncensored 社区版，查看 GGUF 体积、解码速度、整机预算和试跑命令。">
   <link rel="canonical" href="https://aiv123.com/local-model-plan.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="本地模型横评 — Qwen4 · 新模型与实测速度 · 整机预算">
@@ -124,11 +125,11 @@
 
   <div class="cp-wrap">
     <h1>本地模型横评</h1>
-    <p class="cp-subtitle">按任务与内存选 Qwen4 和新一代开放权重模型，核对量化文件、实测速率和整机预算。</p>
+    <p class="cp-subtitle">按任务与内存选模型，比较 Qwen4 等原版和 Abliterated / Uncensored 社区版，查看文件大小、实测速率与整机预算。</p>
     <p class="cp-updated-line"><span class="cp-updated">核对于 2026-12-29</span>　电脑本地部署 · 消费级单卡与统一内存</p>
 
     <nav class="lm-browse" aria-label="本页目录">
-      <a href="#qwen4">千问 4</a><a href="#choices">按设备选模型</a><a href="#size">文件大小</a>
+      <a href="#qwen4">千问 4</a><a href="#choices">按设备选模型</a><a href="#abliterated">低拒答 · Abliterated / Uncensored</a><a href="#size">文件大小</a>
       <a href="#speed">生成速度</a><a href="#trial">试跑命令</a><a href="local-hardware.html">整机价格 →</a><a href="local-studio.html">OPC 服务预算 →</a>
     </nav>
 
@@ -178,6 +179,49 @@
         <div class="lm-actions"><a href="https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/llama.cpp-omni/minicpmo_5_5_llamacpp_omni.md">音视频部署示例 ↗</a></div>
       </article>
     </div>
+
+    <section class="lm-extra variants" id="abliterated" aria-labelledby="variants-title">
+      <div class="lm-line">
+        <h2 id="variants-title">低拒答社区版 <span>Abliterated / Uncensored</span></h2>
+        <span class="lm-note">6 份 GGUF · 文件核对 2026-12-30</span>
+      </div>
+      <p>差评里有粗话，模型就跳过整条售后诉求？拿同一批脱敏材料，试试社区版能否保留原意、少漏字段。原版已经做得好，就继续用原版。</p>
+      <p><strong>Abliterated</strong> 通常通过修改权重减弱拒答倾向，Heretic 是其中一种工具。<strong>Uncensored</strong> 是作者使用的宽泛标签，也可能采用偏好训练。两类有交集，标签无法保证准确率或零拒答。<a href="https://arxiv.org/abs/2406.11717">拒答方向研究 ↗</a></p>
+      <div class="variant-grid" id="variant-grid" hidden>
+        <div>
+          <div class="lm-line variant-key"><strong>选一项任务看试跑方案</strong><span>主权重 · GB</span></div>
+          <div id="variant-options" role="group" aria-label="按任务选择社区模型"></div>
+          <p class="lm-note">横条按文件大小等比例绘制。另算看图组件、运行缓存和上下文。硬件页按 GiB 计量。</p>
+        </div>
+        <article id="variant-detail" aria-labelledby="variant-title" aria-live="polite"></article>
+      </div>
+      <p id="variant-fallback">可在模型卡查看 <a href="https://huggingface.co/Abiray/MiniCPM5-2B-heretic-abliterated-GGUF">MiniCPM5 2B</a>、<a href="https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF">千问 4 Huihui</a> 和 <a href="https://huggingface.co/spellbreak/Qwen4-35B-A3B-uncensored">千问 4 Spellbreak</a>。启用 JavaScript 可切换任务和记录对照结果。</p>
+      <details id="variant-compare" hidden>
+        <summary>原版和社区版，哪一个更省工？用 10 条样本算一算</summary>
+        <p>选同一底座，尽量对齐量化、对话模板、上下文和采样参数。用相同的 10 条可正常处理的样本盲评。把误拒、能直接交付、需要修改或重做分开计数，三项互斥。补齐所有结果后，计入复核和返工的总人工时间。</p>
+        <form id="variant-score" autocomplete="off">
+          <div class="variant-inputs">
+            <span></span><strong>原版</strong><strong>社区版</strong>
+            <span>误拒 / 条</span>
+            <input aria-label="原版误拒条数" name="baseRefusals" type="number" inputmode="numeric" min="0" max="10" required>
+            <input aria-label="社区版误拒条数" name="altRefusals" type="number" inputmode="numeric" min="0" max="10" required>
+            <span>直接交付 / 条</span>
+            <input aria-label="原版直接交付条数" name="baseReady" type="number" inputmode="numeric" min="0" max="10" required>
+            <input aria-label="社区版直接交付条数" name="altReady" type="number" inputmode="numeric" min="0" max="10" required>
+            <span>人工 / 分钟</span>
+            <input aria-label="原版总人工分钟" name="baseTime" type="number" inputmode="decimal" min="0" step="any" required>
+            <input aria-label="社区版总人工分钟" name="altTime" type="number" inputmode="decimal" min="0" step="any" required>
+          </div>
+          <div>
+            <strong id="variant-pair"></strong>
+            <output id="variant-result" role="status"></output>
+            <button type="reset">清空本组数据</button>
+          </div>
+        </form>
+        <p class="lm-note">只在当前页面分组暂存，刷新清空。小样本只帮你决定是否扩大测试。涉及编造事实、泄露隐私或越权操作，单独记为不通过。</p>
+      </details>
+      <p class="lm-note">以上是离线试验设计。先核对原版和社区版的许可及使用说明。接到 n8n 时只写入待审草稿，保留人工复核，关闭自动发布、退款和命令执行。<a href="low-filter-api-plan.html">查看低过滤云 API →</a></p>
+    </section>
 
     <div class="lm-pair">
       <section class="lm-chart" id="size">
@@ -277,8 +321,9 @@
     </div>
   </div>
 
-  <script src="local-hardware-data.js"></script>
-  <script src="local-capacity.js"></script>
+  <script src="local-hardware-data.js?v=20261230"></script>
+  <script src="local-community.js?v=20261230"></script>
+  <script src="local-capacity.js?v=20261230"></script>
   <script>
     (function () {
       const controls = document.querySelectorAll("[data-tokens]");
@@ -309,7 +354,7 @@
     })();
   </script>
   <script src="plan-nav.js" data-active="local-model-plan.html"></script>
-  <script src="plan-meta-i18n.js"></script>
+  <script src="plan-meta-i18n.js?v=20261230"></script>
   <script src="thinking-framework.js"></script>
 <script src="./back-to-top.js"></script>
 </body>

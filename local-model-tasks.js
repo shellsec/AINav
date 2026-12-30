@@ -206,6 +206,7 @@
           ${model ? link("local-hardware.html?" + params,"硬件与预算") : ""}
           ${link(task.url || model.url,"模型说明")}
           ${link(...task.extra)}
+          ${["video","i2v"].includes(task.id) ? '<a href="#h3-25s">4070 Ti SUPER · 25 秒选片预算 ↓</a><a href="#h3-tela">5090 · 换造型保原衣 ↓</a>' : ""}
           ${["reason","image","edit","video","i2v"].includes(task.id) ? `<a href="?compare=${task.id}#community-matrix" data-compare="${task.id}">对照${task.label}社区版 ↓</a>` : ""}
         </div>
       </div>

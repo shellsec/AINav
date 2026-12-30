@@ -1,0 +1,28 @@
+.h3-test h2 { font-size: 1.14rem; line-height: 1.45; margin: 0; }
+.h3-grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 2rem; margin: 1.1rem 0; }
+.h3-time { margin-bottom: 1rem; font-size: .9rem; }
+.h3-test .lm-track { margin-top: .35rem; height: .68rem; }
+.h3-test p strong { color: var(--text); }
+.h3-calc { align-self: start; padding: 1rem; background: var(--panel); border: 1px solid var(--border); border-radius: .65rem; }
+.h3-calc button { border: none; background: none; font: inherit; font-size: .82rem; color: var(--accent); cursor: pointer; }
+.h3-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem 1rem; margin: .6rem 0; }
+.h3-inputs label, .h3-calc small { color: var(--muted); font-size: .8rem; }
+.h3-inputs label { display: flex; flex-direction: column; justify-content: end; }
+.h3-inputs input { display: block; background: var(--card); color: var(--text); font: inherit; font-size: 1rem; border: 1px solid var(--border); padding: .3rem .5rem; border-radius: .35rem; width: 100%; min-width: 0; margin-top: .15rem; }
+.h3-calc output { display: block; white-space: pre-line; font-size: .9rem; font-weight: 600; margin: .6rem 0 .25rem; }
+.h3-test details { border-top: 1px solid var(--border); padding-top: .8rem; }
+@media(max-width: 54rem) { .h3-grid { grid-template-columns: minmax(0,1fr); gap: 1rem; } }
+.tela-stages, .shot-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin-top: 1rem; }
+.tela-stages > div { padding: .9rem 1rem; border-radius: .45rem; background: var(--panel); border-left: 3px solid var(--accent); font-size: .92rem; }
+.tela-stages > div + div { border-color: var(--oss); }
+#shot-check { margin-top: 1rem; scroll-margin-top: 10rem; }
+.shot-pair label { font-size: .87rem; font-weight: 600; }
+.shot-pair input, .shot-range { display: block; width: 100%; margin: .6rem 0; accent-color: var(--accent); }
+.shot-range { cursor: pointer; min-height: 1.5rem; }
+.shot-pair video { width: 100%; height: min(48vh,30vw); background: #060c12; object-fit: contain; }
+#shot-check output { font-size: .86rem; }
+@media(max-width: 38rem) {
+  .tela-stages { grid-template-columns: minmax(0,1fr); }
+  .shot-pair video { height: min(38vh,69vw); }
+  .shot-pair input { font-size: .74rem; }
+}

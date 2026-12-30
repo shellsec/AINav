@@ -12,7 +12,7 @@
   </script>
   <script defer src="local-ai-data.js"></script>
   <link rel="stylesheet" href="local-hardware.css">
-  <script defer src="local-hardware-data.js?v=20261230b"></script>
+  <script defer src="local-hardware-data.js?v=20261230d"></script>
   <script defer src="local-capacity.js?v=20261230b"></script>
   <script defer src="local-cost.js"></script>
   <script defer src="local-community.js?v=20261230b"></script>
@@ -72,11 +72,12 @@
       <section class="compare" id="compare">
         <h2 id="compare-title"></h2>
         <p>适配按当前 <span id="same-ram"></span> 主存初筛。点设备保留主存与模型，整机价始终按各行标注的预设主存估算。</p>
-        <p>点速度看原始测试。「另测」为同平台的其他模型，不能代入当前任务。tok/s 指每秒解码的 token 数。</p>
+        <p>点速度看原始测试。「另测」为同平台的其他模型，不能代入当前任务。tok/s 指每秒解码的 token 数。<a href="local-model-plan.html#h3-25s">另看 4070 Ti SUPER 16GB 的 25 秒视频对照 →</a>　<a href="local-model-plan.html#h3-tela">5090 服装短片 →</a></p>
         <table>
           <thead><tr><th>显卡或平台</th><th>单卡样本</th><th>整机估算</th><th>速度与产出</th><th>适配初筛</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
+        <p><a href="local-model-plan.html#qwen4-ud">只有 16GB 主存？按内存选千问 4 v3.5 量化与命令 →</a></p>
         <a href="local-studio.html" id="bundle-link">把整机组合成 OPC 工作室 →</a>
         <details>
           <summary>整机配件预算与数据来源</summary>

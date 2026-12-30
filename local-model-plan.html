@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="local-community.css?v=20261230">
   <link rel="stylesheet" href="local-model-tasks.css">
   <link rel="stylesheet" href="local-variant-matrix.css">
+  <link rel="stylesheet" href="local-video-lab.css">
   <title>本地模型横评 — 推理、图片、视频与语音 · 12 类本地任务 — AINav</title>
   <meta name="description" content="2026 年 12 月本地模型指南。按推理、代码、文生图、参考图编辑、文生视频、图生视频、配音、字幕、检索与 3D 等任务，比较硬件、生成耗时和 Abliterated / Uncensored 社区版。">
   <link rel="canonical" href="https://aiv123.com/local-model-plan.html">
@@ -85,6 +86,26 @@
     .lm-track i, .lm-track b { display: block; float: left; height: 100%; background: var(--accent); }
     .lm-track b { background: var(--oss); }
     #speed .lm-track i { background: var(--accent2); }
+    .ud-table { margin-top: 1rem; }
+    .ud-head, .ud-table button { display: grid; grid-template-columns: 1fr 1.25fr 1.9fr .95fr 1.85fr; width: 100%; align-items: center; gap: .5rem; padding: .65rem; text-align: left; font: inherit; font-size: .86rem; color: inherit; }
+    .ud-head { color: var(--muted); font-size: .8rem; }
+    .ud-table button { background: transparent; border: 1px solid transparent; border-top-color: var(--border); cursor: pointer; }
+    .ud-table button:hover { background: var(--bg); }
+    .ud-table button[aria-pressed=true] { background: color-mix(in srgb,var(--accent) 8%,var(--panel)); border-color: var(--accent); border-radius: .45rem; box-shadow: inset 3px 0 var(--accent); }
+    #qwen4-ud, #h3-25s, #h3-tela { scroll-margin-top: 10rem; }
+    .ud-table strong { color: var(--accent); }
+    #qwen4-ud .ud-note { font-size: .8rem; }
+    #ud-run { margin: 1rem 0; padding: 1rem; background: var(--bg); border-radius: .55rem; font-size: .88rem; }
+    #ud-run code { user-select: all; }
+    @media(max-width: 58rem) {
+      .ud-head { display:none; }
+      .ud-table button { grid-template-columns: minmax(0,1fr) auto; gap: .2rem .5rem; font-size: .82rem; }
+      .ud-table button span:nth-child(3), .ud-table button span:last-child { color: var(--muted); grid-column:1/-1; }
+      .ud-table button span:nth-child(4) { grid-column:2;grid-row:3; }
+      .ud-table button span:last-child { grid-column:1;grid-row:3; }
+      .ud-table button span:nth-child(4)::before { content:"保留率 "; }
+      .ud-table button span:nth-child(3)::before { content:"主文件 + 查表 "; }
+    }
     .lm-key { padding-left: .45rem; border-left: .45rem solid var(--accent); margin-right: .8rem; }
     .lm-key:last-child { border-color: var(--oss); }
     .lm-chart .lm-note, .lm-start .lm-note { font-size: .8rem; }
@@ -131,8 +152,8 @@
     <p class="cp-updated-line"><span class="cp-updated">核对于 2026-12-30</span>　电脑本地部署 · 消费级单卡与统一内存</p>
 
     <nav class="lm-browse" aria-label="本页目录">
-      <a href="#use-cases">12 类任务</a><a href="#qwen4">千问 4</a><a href="#choices">按设备选模型</a><a href="#community-matrix" data-compare="all">Abliterated / Uncensored 五类对照</a><a href="#abliterated">低拒答试跑</a><a href="#size">文件大小</a>
-      <a href="#speed">生成速度</a><a href="#trial">试跑命令</a><a href="local-hardware.html">整机价格 →</a><a href="local-studio.html">OPC 服务预算 →</a>
+      <a href="#use-cases">12 类任务</a><a href="#qwen4">千问 4</a><a href="#qwen4-ud">16GB 跑 35B · 选量化</a><a href="#choices">按设备选模型</a><a href="#community-matrix" data-compare="all">Abliterated / Uncensored 五类对照</a><a href="#abliterated">低拒答试跑</a><a href="#size">文件大小</a>
+      <a href="#h3-25s">4070 Ti SUPER · 25 秒视频</a><a href="#h3-tela">5090 · 服装短片</a><a href="#speed">生成速度</a><a href="#trial">试跑命令</a><a href="local-hardware.html">整机价格 →</a><a href="local-studio.html">OPC 服务预算 →</a>
     </nav>
 
     <section class="lm-extra use-cases" id="use-cases" aria-labelledby="use-heading" hidden>
@@ -143,6 +164,88 @@
       <div class="use-choices" role="group" aria-label="按交付任务查看模型"></div>
       <article class="use-card" id="use-card" aria-label="选中任务的试跑方案"></article>
       <p class="use-note">配图是示意或工坊素材。按第三方同一配置逐项折算，未含选片、返工与剪辑，实际交付另计。<a href="#abliterated">比较 6 个低拒答社区版 ↓</a></p>
+    </section>
+
+    <section class="lm-extra h3-test" id="h3-25s" aria-labelledby="h3-title">
+      <div class="lm-line">
+        <h2 id="h3-title">25 秒视频，哪些镜头值得多等 9 分 57 秒？</h2>
+        <span class="lm-chip">MiniMax H3 · RTX 4070 Ti SUPER 16GB</span>
+      </div>
+      <p><a href="https://x.com/PixelAigc/status/2137898442055626790" target="_blank" rel="noopener">PixelAIGC 个人测试 ↗</a>　同一提示词、同一种子。作者日常用 pi-H3 1.5，认为它在速度、稳定性和提示词执行上更均衡，追求细节时才用带 CrispVAE 的流程。本站未复测。</p>
+      <div class="h3-grid">
+        <div>
+          <div class="h3-time">
+            <div class="lm-line"><strong>pi-H3 1.5 · 4 步</strong><b>3 分钟</b></div>
+            <div class="lm-track" aria-hidden="true"><i style="width:23.17%"></i></div>
+          </div>
+          <div class="h3-time">
+            <div class="lm-line"><strong>含 CrispVAE 的流程</strong><b>12 分 57 秒</b></div>
+            <div class="lm-track" aria-hidden="true"><b style="width:100%"></b></div>
+          </div>
+          <p><strong>后者耗时约为前者的 4.32 倍，选 4 步流程可少等约 76.8%。</strong> 这组数字比较两条生成流程。pi-H3 是少步适配器，DWD 版直接输出画面，跳过视频 VAE 解码。CrispVAE 负责解码，单靠这次计时无法判断哪一步更慢。</p>
+          <p>做商品片时，先用 4 步筛运镜、动作和声音。过审的镜头若丢失面料或网孔纹理，再用另一条流程重跑，复核构图和商品外观。相同种子也可能出不同画面。</p>
+        </div>
+        <form class="h3-calc" id="h3-batch" autocomplete="off">
+          <div class="lm-line"><strong>先选片，再精做</strong><button type="reset">恢复样本</button></div>
+          <div class="h3-inputs">
+            <label>候选数 · 每条 25 秒<input type="number" name="clips" min="1" max="1000" value="4" required></label>
+            <label>选中重跑的条数<input type="number" name="reruns" min="0" max="1000" value="1" required></label>
+            <label>pi-H3 秒 / 条<input type="number" name="quick" min="1" max="86400" value="180" required></label>
+            <label>含 CrispVAE 秒 / 条<input type="number" name="detail" min="1" max="86400" value="777" required></label>
+          </div>
+          <output aria-live="polite"></output>
+          <small>可改为同规格实测秒数。按单卡串行估算，重跑另算完整一条。未计人工、剪辑和额外重试。别直接套入工作室的 5 秒镜头预算。</small>
+        </form>
+      </div>
+      <details>
+        <summary>怎么复现，怎么单测解码速度？</summary>
+        <p><strong>测整条流程。</strong> 这份摘要未说明分辨率、帧率、文生或图生、第二组采样步数、是否用 DWD、量化与卸载、冷热启动和计时起止点。下载作者的 ComfyUI 模板后先核对参数，4070 示例默认 10 秒。固定输入和输出规格，分记加载、采样、解码与导出，冷启动单记，热机各跑三次取中位数。</p>
+        <p><strong>只测解码。</strong> 选输出视频潜变量的 H3 流程，保存同一份采样结果，分别送原版 VAE 和 CrispVAE 解码。用专用节点加载带 enc 的权重。直接出帧的 DWD 路线跳过此步，不能在末尾再接一次解码。</p>
+        <p><strong>另一张卡的独立对照。</strong> <a href="https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE">CrispVAE 作者</a>在 RTX 5090、INT8、1280 × 736、15 秒片段上测得，单独解码从原版的 15.03 秒降至 6.02 秒。这个数字只覆盖解码环节。</p>
+      </details>
+      <div class="lm-actions">
+        <a href="https://github.com/pixelaigc/ComfyUI-MiniMax-H3-pi-H3-Workflow">作者的 4070 工作流 ↗</a>
+        <a href="https://huggingface.co/Lakonik/pi-H3">pi-H3 1.5 权重 ↗</a>
+        <a href="https://github.com/dheeai/ComfyUI-H3-CrispVAE">CrispVAE 节点与示例 ↗</a>
+        <a href="local-studio.html">核算整单预算 →</a>
+      </div>
+    </section>
+
+    <section class="lm-extra h3-test" id="h3-tela" aria-labelledby="tela-title">
+      <div class="lm-line">
+        <h2 id="tela-title">服装短片 · 换人物和发型，保留原衣</h2>
+        <span class="lm-chip">RTX 5090 · 16.5 秒连续镜头 · 两轮采样合计约 10 分钟</span>
+      </div>
+      <p><a href="https://x.com/fanju_ai/status/2138122916504240539" target="_blank" rel="noopener">饭局 @fanju_ai 的测试 ↗</a>　用 ComfyUI 经 Mie-Tela 节点调用 Tela，运行 MiniMax H3。作者称，人物俯身低头时中分低盘发和白色波浪耳坠保持稳定，浅冰蓝缎面裙与顶光下的肤质自然。这里记录作者观感，本站未复测。</p>
+      <div class="tela-stages">
+        <div><strong>01　先确认人物与动作</strong><p>0.55 MP · 396 帧。单张脸部近照作参考，character_swap 权重 1.05，写实人像去油 LoRA 权重 0.35。先检查转头和低头时，原来的齐刘海是否再次出现。</p></div>
+        <div><strong>02　放大后低强度重绘</strong><p>3D Latent 放大至 896 × 1632，约 1.46 MP（作者标为 1.4 MP）。Euler 采样 6 步，重绘强度 0.25，character_swap 降至 0.55。看耳坠边缘、肩带宽度、缎面褶皱和高光是否连续。</p></div>
+      </div>
+      <p>396 帧 ÷ 16.5 秒推算为 24 fps。原帖未列一采步数、完整权重版本或分段耗时。10 分钟仅指两轮采样，与上面 25 秒生成任务的输入、规格和计时范围不同。</p>
+      <details id="shot-check">
+        <summary>本地对照片段 · 在同一个时间点检查原片与成片</summary>
+        <p>选两段已获授权、起点对齐的素材。只在当前浏览器预览，不上传。这里按时间定位，变帧率和剪辑错位会影响对照。建议用浏览器可解码的 MP4 或 WebM。</p>
+        <div class="shot-pair">
+          <div><label>原片<input type="file" accept="video/*"></label><video muted playsinline preload="auto" aria-label="原片画面" hidden></video></div>
+          <div><label>成片<input type="file" accept="video/*"></label><video muted playsinline preload="auto" aria-label="成片画面" hidden></video></div>
+        </div>
+        <input class="shot-range" type="range" min="0" max="0" step="any" value="0" disabled aria-label="共同时间轴">
+        <div class="lm-line">
+          <div class="lm-switch" role="group" aria-label="定位画面">
+            <button type="button" data-shift="-1" disabled>− 1/24 秒</button>
+            <button type="button" data-shift="1" disabled>+ 1/24 秒</button>
+            <button type="button" id="shot-clear">清空素材</button>
+          </div>
+          <output>请选择两段视频</output>
+        </div>
+        <p>先拖到俯身、转头、手部遮挡处，再小步移动。对照服装的颜色、纹理、版型和配件，记录问题时码。涉及商品展示时，衣料或剪裁改变就退回修改。另行确认人物肖像、素材改编和投放授权。</p>
+      </details>
+      <div class="lm-actions">
+        <a href="#shot-check" id="shot-open">本地对照工具 ↑</a>
+        <a href="https://github.com/MieMieeeee/ComfyUI-Mie-Tela/blob/main/README_CN.md">Mie-Tela 中文说明 ↗</a>
+        <a href="https://github.com/MieMieeeee/ComfyUI-Mie-Tela/blob/main/example_workflows/Tela%20H3%20Two%20Stage%20V2.json">两阶段接线示例，非原帖参数 ↗</a>
+        <a href="https://github.com/sfumato-ai/tela">Tela 运行时 ↗</a>
+      </div>
     </section>
 
     <section class="lm-extra mx" id="community-matrix" tabindex="-1" aria-labelledby="mx-title" hidden>
@@ -173,6 +276,7 @@
       <p><strong>X99 + V100 16GB + 128GB 主存</strong> 可从 Strata 分层推理试起。<span data-host="v16"></span>RTX 5060 Ti 16GB 搭配 64GB 主存可试 llama.cpp。<span data-host="5060ti"></span></p>
       <p class="lm-note">单机预算按预设主存、显卡挂牌样本与配件估算。请核实 V100 的板型、散热与驱动。模型与运行时不同，显存占用和首字等待时间也会变。</p>
       <div class="lm-actions">
+        <a href="#qwen4-ud">按内存选 v3.5 量化 ↓</a>
         <a href="local-hardware.html?gpu=v16&amp;ram=128&amp;model=qwen4">X99 配置清单 →</a>
         <a href="local-hardware.html?gpu=5060ti&amp;ram=64&amp;model=qwen4xl">5060 Ti 配置清单 →</a>
         <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">千问官方模型卡 ↗</a>
@@ -180,6 +284,40 @@
       </div>
       </div>
       <a class="lm-visual" href="local-hardware.html?gpu=5060ti&amp;model=qwen4xl"><img src="art/compute.jpg" alt="AI 绘制的桌面推理主机示意图" width="1672" height="941"><span>看显卡实测和整机预算 ↗</span></a>
+    </section>
+
+    <section class="lm-extra" id="qwen4-ud" aria-labelledby="ud-heading">
+      <div class="lm-line">
+        <h2 id="ud-heading" class="lm-other" style="margin:0">16GB 电脑，千问 4 该下哪一版？</h2>
+        <span class="lm-chip">Unsloth Dynamic v3.5 · 2026-12-28 更新</span>
+      </div>
+      <p><strong>只有 16GB 主存，先试 IQ1_S 或 IQ2_XXS。</strong> 关闭占内存的程序，从单会话、短文本开始。若持续读盘、首字等很久，换小模型。16GB 独显另配 64GB 主存则可试分层加载 Q4_K_XL。先用同一组订单比较首字等待时间和提取准确率。</p>
+      <p>Qwen4 的 35B 主干每次激活约 3B 参数，另有 20B 查表嵌入和 2B MTP。Engram 查找表放在 SSD，运行时按需读取。下表按可供推理的内存粗选，CPU 看可用主存，独显看显存和卸载安排，Mac 看统一内存。另留系统、运行时和上下文缓存空间。</p>
+      <div class="ud-table" role="group" aria-label="选择量化版本，更新下方命令">
+        <div class="ud-head" aria-hidden="true"><span>内存参考</span><span>选量化版本</span><span>主文件 + 查表 → 合计 GB</span><span>综合保留率</span><span>建议先验证</span></div>
+        <button type="button" data-ud="UD-IQ1_S" aria-pressed="false" aria-controls="ud-run"><span>16GB · 先试</span><strong>UD-IQ1_S</strong><span>10.37 + 11.52 → 21.89 GB</span><span>未列分</span><span>短文本提取，先核对数字</span></button>
+        <button type="button" data-ud="UD-IQ2_XXS" aria-pressed="false" aria-controls="ud-run"><span>16GB · 有余量</span><strong>UD-IQ2_XXS</strong><span>12.40 + 11.52 → 23.92 GB</span><span>未列分</span><span>短问答，观察内存峰值</span></button>
+        <button type="button" data-ud="UD-IQ2_XS" aria-pressed="false" aria-controls="ud-run"><span>16GB · 较紧</span><strong>UD-IQ2_XS</strong><span>13.00 + 11.52 → 24.52 GB</span><span>93.35%</span><span>对比小样本工具调用</span></button>
+        <button type="button" data-ud="UD-IQ3_XXS" aria-pressed="false" aria-controls="ud-run"><span>18GB · 临界</span><strong>UD-IQ3_XXS</strong><span>17.30 + 11.52 → 28.82 GB</span><span>95.31%</span><span>仅试短上下文，留意换页</span></button>
+        <button type="button" data-ud="UD-Q3_K_XL" aria-pressed="false" aria-controls="ud-run"><span>24GB</span><strong>UD-Q3_K_XL</strong><span>19.36 + 11.52 → 30.88 GB</span><span>96.15%</span><span>拆订单、批量写商品摘要</span></button>
+        <button type="button" data-ud="UD-Q4_K_XL" aria-pressed="true" aria-controls="ud-run"><span>32GB</span><strong>UD-Q4_K_XL</strong><span>25.10 + 11.52 → 36.62 GB</span><span>97.08%</span><span>代码、Agent 与结构化交付</span></button>
+        <button type="button" data-ud="UD-Q8_K_XL" aria-pressed="false" aria-controls="ud-run"><span>48GB 以上</span><strong>UD-Q8_K_XL</strong><span>41.65 + 21.76 → 63.41 GB</span><span>98.45%</span><span>对同一批难题复核量化损失</span></button>
+      </div>
+      <p class="ud-note">容量为两个 GGUF 分片的下载大小。档位是试跑建议，不能保证整机装了对应容量就够用。保留率是 Unsloth 在特定任务下相对官方 FP8 的综合分，未列分表示作者对照表没有该项。</p>
+      <div id="ud-run">
+        <div class="lm-line"><a id="ud-files" href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_XL">UD-Q4_K_XL 两个分片 ↗</a><span class="lm-note">选上表任一行切换命令 · 仅文本</span></div>
+        <code class="lm-cmd" id="ud-download">hf download unsloth/Qwen4-35B-A3B-GGUF --include "UD-Q4_K_XL/*" --local-dir ./qwen4</code>
+        <code class="lm-cmd" id="ud-serve">llama-server --model ./qwen4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -c 2048 -np 1</code>
+        <div class="lm-switch"><button type="button" data-copy-ud="ud-download">复制下载命令</button><button type="button" data-copy-ud="ud-serve">复制启动命令</button><span role="status" id="ud-status"></span></div>
+        <p>在 SSD 目录运行，需先安装 hf 和支持 Qwen4 的新版 llama.cpp。两片放在一起，指定第一片启动。也可用 <a href="https://unsloth.ai/download">Unsloth Desktop</a>。纯 CPU 可在启动命令末尾加 <code>-ngl 0</code>。先用 2K 上下文测 10 条订单的数量、金额与交期，记录首字延迟、峰值占用和错填率。看图另配 mmproj。</p>
+      </div>
+      <details>
+        <summary>Q4_K_M、Q4_K_XL 和 400+ tok/s，为什么容易选错？</summary>
+        <p><strong>核对版本。</strong> 截至 12 月 30 日，UD-Q4_K_XL 主分片标有 12 月 28 日的 Dynamic v3.5 更新。UD-Q4_K_M 和 UD-IQ4_XS 仍是 12 月 7 日的 MTP 更新。此前下过旧 XL 的用户可重新下载到空目录，勿混用不同版本。</p>
+        <p><strong>核对评测。</strong> Unsloth 的 DeepSWE v1.1 测试中，Q4_K_XL 得 64.52%，官方 FP8 得 65.49%，相差 0.97 个百分点。该项使用 512K 上下文，任务评测统一使用 BF16 查找表。普通下载包的查找表精度不同。厂商称相对其他受测量化的推理 token 用量减少 10%–20%，具体取决于任务。</p>
+        <p><strong>核对速度。</strong> 400+ tok/s 来自 Unsloth 的 RTX 5090 单 Agent 示例。16GB 主存的 CPU 机器要单独测。下方已有的 llama.cpp 与 Strata 速度采用各自的版本和负载，不能互换。</p>
+      </details>
+      <div class="lm-actions"><a href="https://unsloth.ai/docs/models/qwen4">内存与部署指南 ↗</a><a href="https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs">v3.5 原始评测 ↗</a><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main">分片更新记录 ↗</a><a href="#speed">看其他设备测速 ↓</a></div>
     </section>
 
     <h2 class="lm-other" id="choices">手头的设备，还能跑哪些模型？</h2>
@@ -317,7 +455,7 @@
 
     <section class="lm-extra" id="trial">
       <h2 class="lm-other" style="margin:0">选一条路径试跑</h2>
-      <p>先装对应工具并核对 Qwen4 支持。以下三条路径各自使用不同的模型包，选一条即可。首次拉取权重需要联网。</p>
+      <p>先装对应工具并核对 Qwen4 支持。要试新版请用<a href="#qwen4-ud">Unsloth Dynamic v3.5 两片下载和启动命令</a>。以下另有三种方案，选一条即可。首次拉取权重需要联网。</p>
       <div class="lm-pair">
         <div>
           <a href="https://ollama.com/library/qwen4:35b-a3b">Ollama · 官方库约 37GB</a>
@@ -352,11 +490,43 @@
     </div>
   </div>
 
-  <script src="local-hardware-data.js?v=20261230b"></script>
+  <script src="local-hardware-data.js?v=20261230d"></script>
   <script src="local-community.js?v=20261230"></script>
   <script src="local-capacity.js?v=20261230b"></script>
   <script src="local-variant-matrix.js"></script>
-  <script src="local-model-tasks.js?v=20261230c"></script>
+  <script src="local-model-tasks.js?v=20261230d"></script>
+  <script src="local-video-lab.js"></script>
+  <script>
+    (() => {
+      const lab = document.getElementById("qwen4-ud");
+      const options = lab.querySelectorAll("[data-ud]");
+      const status = lab.querySelector("#ud-status");
+      const files = lab.querySelector("#ud-files");
+      const commands = Array.from(lab.querySelectorAll("code.lm-cmd"), el => [el,el.textContent]);
+      for (const option of options) option.onclick = () => {
+        const q = option.dataset.ud;
+        for (const other of options) other.setAttribute("aria-pressed",String(other === option));
+        for (const [el,pattern] of commands) el.textContent = pattern.replaceAll("UD-Q4_K_XL",q);
+        files.textContent = q + " 两个分片 ↗";
+        files.href = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/" + q;
+        status.textContent = "已切换至 " + q;
+      };
+      for (const button of lab.querySelectorAll("[data-copy-ud]")) button.onclick = async () => {
+        const el = document.getElementById(button.dataset.copyUd);
+        try {
+          await navigator.clipboard.writeText(el.textContent);
+          status.textContent = "已复制" + button.textContent.slice(2);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+          status.textContent = "已选中，请手动复制";
+        }
+      };
+    })();
+  </script>
+
   <script>
     (function () {
       const controls = document.querySelectorAll("[data-tokens]");

@@ -117,14 +117,14 @@
     $("next-public").textContent=news?.upcoming || missing;
   }
   function display() {
-    const {data,loading,error,nextAt,enabled}=state;
+    const {data,loading,error,nextAt,enabled,published}=state;
     $("title").textContent=selected.name+" 重置公告";
     $("origin").href=selected.url;
     $("clear").hidden=!enabled;
     highlights();
     const status=$("status");
     status.replaceChildren();
-    if(!enabled)status.append(element("p","请到 AI HOT 原站查看此平台的最新公告。"));
+    if(!enabled && !published)status.append(element("p","请到 AI HOT 原站查看此平台的最新公告。"));
     else if(loading)status.append(element("p","正在同步 AI HOT…"));
     else if(error || !data)status.append(element("p",(error || "暂时没有缓存。")+(data?" 下方为上次同步的缓存。":" 可直接查看原站。"),"warning"));
     if(data){
@@ -132,7 +132,7 @@
       status.append(element("p","AI HOT · "+format(data.fetchedAt)+" 同步"+stamp));
       if(data.delayed)status.append(element("p","来源监控可能有延迟，请核对原始消息。","warning"));
     }
-    if(enabled && !loading && nextAt>Date.now())status.append(element("p","下次检查 "+format(nextAt)+"（北京时间）"));
+    if((enabled || published) && !loading && nextAt>Date.now())status.append(element("p",(published?"本页下次检查 ":"下次检查 ")+format(nextAt)+"（北京时间）"));
     const events=(data?.events || []).slice().sort((a,b)=>{
       const key=e=>e.phase==="announced" && !e.expired && Date.parse(e.end||e.start)>Date.now()?Infinity:when(e);
       return key(b)-key(a) || (Date.parse(b.time)||0)-(Date.parse(a.time)||0);

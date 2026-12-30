@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="local-ai.css">
   <link rel="stylesheet" href="resets.css?v=2">
   <script>try { document.documentElement.dataset.theme=localStorage.getItem("ainav-theme") || "system"; } catch {}</script>
-  <script defer src="reset-feed.js?v=2"></script>
+  <script defer src="reset-feed.js?v=3"></script>
   <script defer src="reset-clock.js?v=2"></script>
-  <script defer src="resets.js?v=2"></script>
+  <script defer src="resets.js?v=3"></script>
 </head>
 <body>
   <header class="top"><div class="wrap">
@@ -57,7 +57,7 @@
     <details class="sources-box">
       <summary>数据来源与同步说明</summary>
       <p class="info">AI HOT 返回近 7 天内有更新的记录和仍在跟踪的预告，可能包含早期事件的修订。上方按发生时间或消息时间排序。已观测到账只代表部分账户，时间均为北京时间。</p>
-      <p class="info">打开页面或切换平台时自动检查。监控页每 30 分钟、首页每 60 分钟检查一次，已有新鲜缓存时复用。切到后台暂停，遇到限流自动延后。只缓存公告摘要，最长保留 24 小时。个人提醒单独保存在本机。</p>
+      <p class="info">本站定时从 AI HOT 同步，遇到限流自动延后。打开页面即可查看上次结果，监控页每 30 分钟、首页每 60 分钟检查站点更新，切到后台暂停。超过 24 小时的公告缓存不再展示。个人提醒单独保存在本机。</p>
       <div class="actions"><a href="https://aihot.news/resets" target="_blank" rel="noopener noreferrer">AI HOT 重置监控 ↗</a><a href="https://aihot.news/agent?tab=api" target="_blank" rel="noopener noreferrer">接口文档 ↗</a><button id="clear" class="link" hidden>清除公告缓存</button></div>
     </details>
   </main>

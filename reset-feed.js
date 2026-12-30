@@ -257,8 +257,55 @@
       if (!pending.has(id)) pending.set(id, poll(s, generation).finally(() => pending.delete(id)));
       return pending.get(id);
     }
+    // Production Pages bundles only selected notice fields, never post bodies.
+    // Revalidate the first-party page while visible without contacting AI HOT.
+    const marker='<script type="application/json" id="reset-snapshot">';
+    let published=env.document?.getElementById?.("reset-snapshot")?.textContent;
+    let publication, refreshing, lastRead=now();
+    try { if(published) publication=JSON.parse(published); } catch {}
+    function watchPublished(id,render,page) {
+      const delay=page==="home"?HOUR:HOUR/2,doc=env.document;
+      let stop=false,timer,error="";
+      function show() {
+        if(stop)return;
+        const row=publication?.entries?.[id], t=now();
+        const valid=row && Number.isFinite(row.fetchedAt) && row.fetchedAt<=t+600000 &&
+          row.fetchedAt+TTL>t && Array.isArray(row.events);
+        const data=valid?{fetchedAt:row.fetchedAt,checkedAt:iso(row.checkedAt),
+          delayed:!!row.delayed||publication.failed?.includes(id)||t-row.fetchedAt>7*HOUR,
+          events:row.events.map(e=>normalize(e,service(id),true)).filter(Boolean)}:null;
+        const nextAt=lastRead+delay;
+        render({id,data,enabled:false,published:true,nextAt,error:error||(!data?"暂时没有可用的站点同步记录，请查看原站。":"")});
+        env.clearTimeout(timer);
+        if(!doc.hidden)timer=env.setTimeout(check,Math.max(1000,Math.min(nextAt,valid?row.fetchedAt+TTL:Infinity)-t+80));
+      }
+      async function check() {
+        if(stop||doc.hidden)return;
+        if(now()-lastRead>=delay){
+          if(!refreshing)refreshing=(async()=>{
+            try {
+              const response=await env.fetch("/resets.html",{cache:"no-cache",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(15000)});
+              if(!response.ok)throw Error();
+              const raw=(await response.text()).split(marker)[1]?.split("</script>")[0];
+              const fresh=JSON.parse(raw);
+              if(!fresh.entries||!Number.isFinite(fresh.at))throw Error();
+              if(!publication||fresh.at>=publication.at)publication=fresh;
+              return "";
+            }catch{return "暂时无法更新站点记录。";}
+            finally{lastRead=now();refreshing=null;}
+          })();
+          error=await refreshing;
+        }
+        show();
+      }
+      doc.addEventListener("visibilitychange",check);
+      env.addEventListener("pageshow",check);
+      check();
+      return ()=>{stop=true;env.clearTimeout(timer);doc.removeEventListener("visibilitychange",check);env.removeEventListener("pageshow",check);};
+    }
     // Only the selected platform is active. Two tabs share cache and cooldown.
     function watch(id, render, page="monitor") {
+      if(authorized && env.document) return watchPublished(id,render,page);
       const period=page==="home" ? HOUR : HOUR/2;
       const due=data=>Math.max(next(id), data ? data.fetchedAt+period : 0, retryAt);
       let retryAt=0;

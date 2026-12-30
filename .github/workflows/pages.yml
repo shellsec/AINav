@@ -1,0 +1,77 @@
+name: AINav Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '14,44 * * * *'
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: 'Optional initial public display snapshot (one-time setup)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ainav-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      ready: ${{ steps.view.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /resets.html
+            /reset-feed.js
+            /scripts/publish-reset-pages.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: view
+        name: Prepare the two reset panels
+        env:
+          RESET_BOOTSTRAP: ${{ inputs.snapshot }}
+        run: |
+          mkdir _site
+          node scripts/publish-reset-pages.cjs
+      - if: steps.view.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - if: steps.view.outputs.ready == 'true'
+        name: Assemble the existing static site
+        run: |
+          git -C source archive HEAD -- . ':(exclude).github' ':(exclude).gitignore' ':(exclude).gitattributes' ':(exclude)index.html' ':(exclude)resets.html' | tar -xf - -C _site
+          test -s _site/index.html && test -s _site/resets.html && test -s _site/CNAME
+          python3 source/scripts/check-internal-links.py _site
+      - if: steps.view.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          retention-days: 1
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

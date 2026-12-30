@@ -109,7 +109,8 @@ python scripts/check-internal-links.py
 
 [重置监控](resets.html) 与首页通过 `reset-feed.js` 自动读取 [AI HOT 接口](https://aihot.news/agent?tab=api)。站方已确认获得两页的展示授权，线上限定 `https://aiv123.com/`、`/index.html` 与 `/resets.html`。其他部署请遵循 [AI HOT 使用规则](https://aihot.news/terms)，自行核对授权。上游公告不随仓库分发。
 
-- 首页只查 Codex，监控页按平台查询。标签页可见时，首页每 60 分钟、监控页每 30 分钟检查 status，首次或版本变化才抓 recent，同版本才写入缓存。两个页面共用本机缓存和限流时间，缓存最长保留 24 小时，错误时退避。
+- GitHub Pages 使用 `.github/workflows/pages.yml` 发布 `main` 根目录。每小时第 14、44 分钟计划检查五个平台，实际触发取决于 GitHub 排队。先请求 status，仅首次或版本变化时读取 recent。没有变化时跳过重发，每 6 小时刷新一次显示时间。上游限流自动延后，状态码 566、567 至少暂停一小时。
+- 构建时只将展示字段嵌入两页，原始帖子、完整响应和历史快照不写入 Git。首页只展示 Codex，页面可见时每 60 分钟检查站点更新，监控页每 30 分钟检查。访客无须跨站请求。超过 24 小时的缓存停止展示。首次配置用 workflow_dispatch 输入已核对的展示摘要，后续构建复用线上版本号和 ETag。
 - 最近重置取已核实的发生日、到账观测或明确的确认消息，按北京时间展示。下次预告只使用未过期的公告窗口。重置卡独立展示。个人提醒保存在本机，不随外部数据更新。
 - `reset-ledger.js` 和官方来源巡检脚本保留供离线核对，不再参与两页的显示。入口改动后执行 `node build-html-data.js` 和 `node --test scripts/test-reset-*.cjs`。
 

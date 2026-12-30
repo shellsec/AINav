@@ -3,8 +3,14 @@ main { font-variant-numeric: tabular-nums; }
 .highlights div { background: var(--mint); padding: .85rem 1rem; border-radius: .65rem; font-size: .82rem; color: var(--teal); }
 .highlights div + div { background: light-dark(#fff3df,#442e22); color: light-dark(#834307,#ffd59f); }
 .highlights strong { display: block; font-weight: 650; font-size: 1rem; margin-top: .22rem; }
-#history { margin-bottom: .9rem; }
-.sources-box + details { margin-top: 1rem; }
+.policy { margin-top: 1rem; }
+article .observed { color:var(--teal);font-weight:600; }
+#status { display:flex;gap:.2rem 1rem;flex-wrap:wrap;justify-content:space-between; }
+#status .warning { flex-basis:100%; }
+#events { margin-top:.45rem; }
+#events .actions .info { margin-left:auto;font-size:.78rem; }
+#events article h3 { overflow-wrap:anywhere; }
+#events article:last-child { border-bottom:0; }
 .sources-box summary { cursor: pointer; font-weight: 600; }
 .sources-box .heading { margin-top: 1rem; }
 @media (max-width: 520px) {
@@ -25,11 +31,9 @@ main { font-variant-numeric: tabular-nums; }
 .board section, .sources-box { padding: 1.5rem; }
 h2 { font-size: 1.25rem; line-height: 1.4; }
 h3 { font-size: 1rem; }
-.heading,.actions,#links,.event-top { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.2rem; font-size: .88rem; }
+.heading,.actions,.event-top { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.2rem; font-size: .88rem; }
 .heading { justify-content: space-between; margin-bottom: .6rem; }
-.actions,#links,#controls,#status:not(:empty),#hint:not(:empty) { margin-top: .9rem; }
-#gate { margin-top: .45rem; }
-#controls input { accent-color: var(--teal); vertical-align: middle; }
+.actions,#status:not(:empty),#hint:not(:empty) { margin-top: .9rem; }
 button:disabled { opacity: .6; cursor: default; }
 .warning { color: light-dark(#914000,#ffbe87); }
 .guide { padding: 1.5rem; margin-top: 1.1rem; background: var(--wash); border-radius: .7rem; }
@@ -68,7 +72,9 @@ article .actions { margin-top: .4rem; font-size: .83rem; }
   .intro { flex-direction: column; align-items: start; gap: .35rem; }
   #now { font-size: .8rem; }
   .guide { padding: 1rem; }
-  #events:has(article) { max-height: 21rem; overflow: auto; }
+  #events .actions .info { margin-left:0; }
+  .bulletins { order:0; }
+  .timer { order:1; }
   .dial svg { width: 5.8rem; }
   .dial { gap: .75rem; }
   .dial strong { font-size: 1.5rem; }

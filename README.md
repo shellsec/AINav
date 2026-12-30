@@ -107,15 +107,12 @@ python scripts/check-internal-links.py
 
 ### 重置监控和页面配图
 
-[重置监控](resets.html) 与首页读取同一份 `reset-ledger.js`。首页直接显示 Codex 最近重置、下次预告和可选个人提醒。时间按北京展示。普通用量周期与临时重置分开，个人时间按设备时区输入并保留在本机，可导出日历。
+[重置监控](resets.html) 与首页通过 `reset-feed.js` 自动读取 [AI HOT 接口](https://aihot.news/agent?tab=api)。站方已确认获得两页的展示授权，线上限定 `https://aiv123.com/`、`/index.html` 与 `/resets.html`。其他部署请遵循 [AI HOT 使用规则](https://aihot.news/terms)，自行核对授权。上游公告不随仓库分发。
 
-1. `node scripts/refresh-reset-scan.cjs` 直读 Codex 与 Antigravity 的 RSS 和 Claude 帮助中心，生成 `reset-scan.js` 供监控页展示检查时间、异常和候选链接。只查看结果可用 `node scripts/watch-reset-sources.cjs`。空结果不保证没有重置。
-2. 可用 `node scripts/refresh-reset-scan.cjs --watch` 在维护机前台每 30 分钟检查一次免费来源，出错延至 60 分钟，Ctrl+C 停止。静态站需随站点发布新快照才能对外更新。仓库未安装常驻或定时任务。
-3. 团队发帖是独立渠道。已知链接可用 `node scripts/watch-reset-sources.cjs --ledger` 或 `--verify-post 原帖URL` 调用 [X oEmbed](https://docs.x.com/x-for-websites/oembed-api) 核对帖子和作者。未知帖检索可在维护机设置环境变量 `X_BEARER_TOKEN`，再单次运行 `node scripts/watch-reset-sources.cjs --x`。使用 [X 近 7 天搜索](https://docs.x.com/x-api/posts/search-posts-recent)，含回复，最多 100 条，[按量计费](https://docs.x.com/x-api/getting-started/pricing)。不把令牌交给网页。使用 `refresh-reset-scan.cjs --x` 会把候选链接也写入本地快照。
-4. 审核套餐、时区和是否要手动领券后更新 `reset-ledger.js` 的 `activity` 和核对时间 `checked`，再执行 `node build-html-data.js`。已确认的团队公告用 `reset`，用户回报用 `report`，发放未核实用 `pending`，重置卡用 `credit`。预告用 `preview` 写带偏移的起止时间，窗口结束后自动撤下预告。若提前落地或撤回，请更新原记录，避免重复。旧快照会标注存档。
+- 首页只查 Codex，监控页按平台查询。标签页可见时，首页每 60 分钟、监控页每 30 分钟检查 status，首次或版本变化才抓 recent，同版本才写入缓存。两个页面共用本机缓存和限流时间，缓存最长保留 24 小时，错误时退避。
+- 最近重置取已核实的发生日、到账观测或明确的确认消息，按北京时间展示。下次预告只使用未过期的公告窗口。重置卡独立展示。个人提醒保存在本机，不随外部数据更新。
+- `reset-ledger.js` 和官方来源巡检脚本保留供离线核对，不再参与两页的显示。入口改动后执行 `node build-html-data.js` 和 `node --test scripts/test-reset-*.cjs`。
 
-- 在本地文件或回环地址打开时，可按需读取 [AI HOT 公开接口](https://aihot.news/agent?tab=api)。先查所选平台的 status，版本变化时才查 recent。页面可见且用户启用后才持续检查，最短间隔 10 分钟。公告快照最多保留 24 小时，支持条件请求、退避和撤回。仓库不打包上游数据。
-- 本站含广告及推广。根据 [AI HOT 公开使用规则](https://aihot.news/terms)，公开版的外部参考区只提供 AI HOT 链接。主记录与首页不使用该站的接口、译文或实测时间。
 - 更新首页改 `build-html-data.js`、`home-focus.css`，更新专题配图和范例改 `art/`、`plan-examples.js` 与 `plan-examples.css`。配图为 AI 生成示意，不作为指定模型或设备实测。
 - 重置模块测试执行 `node --test scripts/test-reset-*.cjs`。
 

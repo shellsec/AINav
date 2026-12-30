@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { createFeed } = require("../reset-feed.js");
+const { createFeed, summary, receiptText } = require("../reset-feed.js");
 
 const minute = 60_000;
 const stamp = "2026-05-15T15:12:00+08:00";
@@ -38,16 +38,16 @@ function fixture(...responses) {
   return { env, create, feed: create(), cache, calls, advance: ms => { time += ms; }, now: () => time };
 }
 
-test("only file and loopback pages enable the client, no connection on initialization", async () => {
+test("only the authorized public pages and local origins can use the feed", async () => {
   const f = fixture();
-  for (const href of ["https://aiv123.com/", "https://localhost.test/", "https://127.0.0.1.example/", "https://example.com/?sync=1"]) {
+  for (const href of ["https://aiv123.com/elsewhere", "http://aiv123.com/", "https://aiv123.com.evil.test/", "https://localhost.test/", "https://127.0.0.1.example/", "https://example.com/?sync=1"]) {
     f.env.location = new URL(href);
     const feed = f.create();
     assert.equal(feed.enabled, false);
     assert.equal(feed.peek("codex"), null);
     await assert.rejects(feed.load("codex"), /未启用/);
   }
-  for (const href of ["file:///demo.html", "http://localhost:8000/", "http://127.0.0.1/", "http://[::1]/"]) {
+  for (const href of ["https://aiv123.com/", "https://aiv123.com/index.html", "https://aiv123.com/resets.html?service=claude", "file:///demo.html", "http://localhost:8000/", "http://127.0.0.1/", "http://[::1]/"]) {
     f.env.location = new URL(href);
     assert.equal(f.create().enabled, true);
   }
@@ -172,4 +172,67 @@ test("works without storage, rejects unexpected payloads and respects long cache
   const bad = fixture(json({ product: "codex" }, { "Cache-Control": "public, max-age=900" }));
   await assert.rejects(bad.feed.load("codex"), e => e.nextAt === bad.now() + 15 * minute && /格式/.test(e.message));
   assert.equal(bad.feed.peek("codex"), null);
+});
+
+test("summary uses receipt days, not modification times, cards or past deadlines",async()=>{
+  const from="2026-05-15T11:20:00+08:00", through="2026-05-15T11:22:00+08:00";
+  const f=fixture(status("one"),recent("one",[
+    makeEvent({id:"older",occurredOn:"2026-05-12",presentation:{phase:"completed"}}),
+    makeEvent({id:"some",presentation:{phase:"in_progress",expired:true,receipt:{day:"2026-05-15",observed:{from,through}}}}),
+    makeEvent({id:"card",type:"reset_credit",occurredOn:"2026-05-15",presentation:{phase:"completed"}}),
+    makeEvent({id:"guess",presentation:{phase:"announced"},schedule:{from,through}}),
+    makeEvent({id:"unknown",occurredOn:"2026-05-15",presentation:{phase:"completed",formUnclear:true}})
+  ]));
+  const data=await f.feed.load("codex");
+  const news=summary(data.events,f.now());
+  assert.equal(news.last.id,"some");
+  assert.equal(news.past,"05/15 · 部分到账");
+  assert.equal(receiptText(news.last),"2026/05/15 11:20–11:22");
+  assert.equal(news.next,undefined);
+  assert.equal(summary(data.events.slice(2),f.now()).last,undefined);
+  assert.deepEqual(f.create().peek("codex"),data);
+});
+
+test("only a future announced window becomes the next reset and expires without a completion",async()=>{
+  const end="2026-05-16T10:00:00+08:00";
+  const future={presentation:{phase:"announced"},schedule:{precision:"deadline",from:end,through:end}};
+  const f=fixture(status("one"),recent("one",[
+    makeEvent({...future,id:"expired",presentation:{phase:"announced",expired:true}}),
+    makeEvent({...future,id:"card",type:"reset_credit"}),
+    makeEvent({...future,id:"real"})
+  ]));
+  const {events}=await f.feed.load("codex");
+  const news=summary(events,f.now());
+  assert.equal(news.next.id,"real");
+  assert.equal(news.upcoming,"05/16 10:00 前");
+  const expired=summary(events,Date.parse(end));
+  assert.equal(expired.next,undefined);
+  assert.equal(expired.last,undefined);
+});
+
+test("visible home and monitor share a cache but check after 60 and 30 minutes respectively",async()=>{
+  for(const [page,minutes] of [["home",60],["monitor",30]]){
+    const f=fixture(status("v"),recent("v"),new Response(null,{status:304}));
+    const env=f.env, doc=new EventTarget(), win=new EventTarget();
+    let delay, callback;
+    Object.assign(env,{document:doc,addEventListener:win.addEventListener.bind(win),
+      removeEventListener:win.removeEventListener.bind(win),setTimeout(cb,ms){delay=ms;callback=cb;},clearTimeout(){}});
+    await f.feed.load("codex");
+    const updates=[];
+    const stop=f.create().watch("codex",e=>updates.push(e),page);
+    assert.equal(updates.at(-1).nextAt,f.now()+minutes*minute);
+    assert.equal(delay,minutes*minute+50);
+    f.advance(minutes*minute);doc.hidden=true;
+    await callback();
+    assert.equal(f.calls.length,2);
+    doc.hidden=false;
+    doc.dispatchEvent(new Event("visibilitychange"));
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(f.calls.length,3);
+    assert.equal(updates.at(-1).data.fetchedAt,f.now());
+    stop();
+    f.advance(minutes*minute);
+    await callback();
+    assert.equal(f.calls.length,3);
+  }
 });

@@ -20,7 +20,6 @@ const {
 const { buildToolPages } = require("./scripts/build-tool-pages.js");
 const localCatalog = require("./local-ai-data.js");
 const hardware = require("./local-hardware-data.js");
-const resetNews = require("./reset-ledger.js").summary("codex");
 const ROOT = __dirname;
 syncPlanNavJs();
 const siteDataPath = path.join(ROOT, "site-data.json");
@@ -1219,8 +1218,11 @@ const html = `<!DOCTYPE html>
   <link rel="stylesheet" href="site-mobile.css">
   <title>AINav — AI 工具导航 | ${toolCountLabel} AI工具一网打尽</title>
   <link rel="stylesheet" href="home-focus.css">
-  <script defer src="reset-ledger.js"></script>
-  <script defer src="reset-clock.js"></script>
+  <script>
+function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('article.card').getAttribute('data-link')).hostname}catch(e){}var srcs=['https://icons.duckduckgo.com/ip3/'+d+'.ico','https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=64'];if(d&&el._fb<srcs.length){el.src=srcs[el._fb++]}else{var t=el.closest('article.card');var ch=(t?t.getAttribute('data-title'):'').trim().charAt(0).toUpperCase()||'?';var pl=['#0969da','#1a7f37','#bf3989','#8250df','#cf222e','#953800','#0550ae','#116329'];var sp=document.createElement('span');sp.className='card-icon-ph';sp.style.cssText='display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;border-radius:8px;background:'+pl[ch.charCodeAt(0)%pl.length];sp.textContent=ch;el.replaceWith(sp)}}
+  </script>
+  <script defer src="reset-feed.js?v=2"></script>
+  <script defer src="reset-clock.js?v=2"></script>
   <meta name="description" content="AINav 是最全的 AI 工具导航站，收录 ${toolCountLabel} AI 工具，涵盖 ChatGPT、Midjourney、智能体、RAG、MCP、本地推理等分类，支持收藏、搜索、深浅主题切换。">
   <meta name="keywords" content="AI工具导航,AI导航,AI工具大全,ChatGPT,Midjourney,AI工具推荐,人工智能工具,AINav">
   <link rel="canonical" href="https://aiv123.com/">
@@ -2261,9 +2263,9 @@ const html = `<!DOCTYPE html>
         <a href="resets.html" class="focus-reset">
           <svg viewBox="0 0 64 64" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="3"><circle cx="32" cy="32" r="29" stroke-dasharray="1.5 4.57"/><path d="M16 18a21 21 0 1 1-4 20M16 9v11h11M32 18v14l10 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>
-            <b>Codex <span data-i18n="resetTracker">重置监控</span> <em id="reset-zone">北京时间</em></b>
-            <small id="reset-last">最近重置　${resetNews.past}</small>
-            <small id="reset-next">下次预告　${resetNews.next?"约 ":""}${resetNews.upcoming}</small>
+            <b>Codex <span data-i18n="resetTracker">重置监控</span> <em id="reset-zone">AI HOT · 北京时间</em></b>
+            <small id="reset-last">最近重置　同步中…</small>
+            <small id="reset-next">下次预告　同步中…</small>
             <small id="reset-preview" hidden></small>
           </span>
         </a>
@@ -2330,7 +2332,6 @@ const html = `<!DOCTYPE html>
     </div>
   </div>
   <script>
-function fallbackIcon(el){el._fb=el._fb||0;var d='';try{d=new URL(el.closest('article.card').getAttribute('data-link')).hostname}catch(e){}var srcs=['https://icons.duckduckgo.com/ip3/'+d+'.ico','https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=64'];if(d&&el._fb<srcs.length){el.src=srcs[el._fb++]}else{var t=el.closest('article.card');var ch=(t?t.getAttribute('data-title'):'').trim().charAt(0).toUpperCase()||'?';var pl=['#0969da','#1a7f37','#bf3989','#8250df','#cf222e','#953800','#0550ae','#116329'];var sp=document.createElement('span');sp.className='card-icon-ph';sp.style.cssText='display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;border-radius:8px;background:'+pl[ch.charCodeAt(0)%pl.length];sp.textContent=ch;el.replaceWith(sp)}}
 (function () {
   var FAV_KEY = "ainav-favorites-v1";
   var THEME_KEY = "ainav-theme";

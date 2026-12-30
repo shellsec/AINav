@@ -50,18 +50,22 @@ if (typeof module !== "undefined") module.exports=resetClock;
 else {
   const badge=document.getElementById("reset-preview");
   if (badge) {
-    let saved=resetClock.read();
+    let saved=resetClock.read(), feed={loading:true};
     function update() {
       const now=Date.now(), entry=resetClock.next(saved,now);
       const en=document.documentElement.lang==="en";
-      const news=resetLedger.summary("codex",now,en);
+      const news=feed.data && resetFeed.summary(feed.data.events,now,en);
+      const empty=feed.loading?(en?"Syncing…":"同步中…"):(en?"View source":"查看原站");
+      const cached=feed.data && (feed.error || now>feed.nextAt+60000);
+      const origin="AI HOT · "+(en?"UTC+8":"北京时间");
+      const warning=cached?(en?" · cached":" · 缓存"):feed.data?.delayed?(en?" · delayed":" · 延迟"):"";
       const write=(id,value)=>{
         const el=document.getElementById(id);
         if (el.textContent!==value) el.textContent=value;
       };
-      write("reset-zone",(en?"UTC+8":"北京时间")+(news.stale?(en?" · archived":" · 存档"):""));
-      write("reset-last",(en?"Last　":"最近重置　")+news.past);
-      write("reset-next",(en?"Next　":"下次预告　")+(news.next?(en?"~ ":"约 "):"")+news.upcoming);
+      write("reset-zone",origin+warning);
+      write("reset-last",(en?"Last　":"最近重置　")+(news?.past||empty));
+      write("reset-next",(en?"Next　":"下次预告　")+(news?.upcoming||empty));
       badge.hidden=!entry;
       if (entry) write("reset-preview",(en?"Mine · ":"我的提醒 · ")+resetClock.names[entry[0]]+" "+resetClock.left(entry[1].end,now,en));
     }
@@ -72,7 +76,7 @@ else {
       e.preventDefault();
       location.href="resets.html?service="+entry[0];
     });
-    update();
+    resetFeed.watch("codex",snapshot=>{feed=snapshot;update();},"home");
     addEventListener("storage",refresh);
     addEventListener("pageshow",refresh);
     addEventListener("focus",refresh);

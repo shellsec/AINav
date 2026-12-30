@@ -44,9 +44,14 @@ test("calendar export contains an absolute UTC reminder only for a future deadli
   assert.throws(()=>clock.calendar("codex",now-1,now));
 });
 
-test("published entry points use the personal clock without fetching a service feed", () => {
+test("published entry points share the feed while keeping personal reminders", () => {
   for(const name of ["index.html","free-tier.html","plan-nav.js","sitemap.xml"]) assert.match(read(name),/resets\.html/);
   assert.match(read("index.html"),/reset-clock\.js/);
-  assert.doesNotMatch(read("index.html"),/reset-feed\.js/);
+  for(const name of ["index.html","resets.html","build-html-data.js"]){
+    const html=read(name);
+    assert.match(html,/reset-feed\.js/);
+    assert.doesNotMatch(html,/reset-ledger\.js|reset-scan\.js|resetNews/);
+    assert.ok(html.indexOf("reset-feed.js")<html.indexOf("reset-clock.js"));
+  }
   for(const name of ["image","frame","voice","studio","compute"]) assert.ok(existsSync(path.join(__dirname,"..","art",name+".jpg")));
 });

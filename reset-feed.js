@@ -1,9 +1,8 @@
 // https://aihot.news/agent?tab=api · https://aihot.news/openapi-v1.json
-// Local, private use by default. Only enable public use with the appropriate
-// written permission under https://aihot.news/terms. No data is bundled.
+// Public display is scoped to the two authorized pages on aiv123.com.
 (function () {
   "use strict";
-  const PUBLIC_SYNC_AUTHORIZED = false;
+  const pages = new Set(["/", "/index.html", "/resets.html"]);
   const ORIGIN = "https://aihot.news";
   const INTERVAL = 10 * 60 * 1000;
   const HOUR = 60 * 60 * 1000;
@@ -33,23 +32,93 @@
     } catch { /* No valid source link. */ }
     return fallback;
   }
+  function day(value) {
+    return typeof value==="string" && /^\d{4}-\d\d-\d\d$/.test(value) &&
+      Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value ? value : null;
+  }
+  const bj = ms=>new Date(ms+28800000).toISOString().slice(0,16).replace("T"," ").replaceAll("-","/");
   function normalize(event, source, cached = false) {
     if (!event || !safeText(event.id) || !["direct_reset", "reset_credit"].includes(event.type)) return null;
     const p = event.presentation;
     // A passed deadline is never proof of a completed reset. Ignore "estimate".
     const phase = cached ? event.phase : (p?.phase ?? event.status);
     const title = safeText(cached ? event.title : event.displayLabel, 64);
+    const receipt = p?.receipt;
+    const timing = cached ? event : {
+      day: event.occurredOn, received: receipt?.day,
+      from: receipt?.observed?.from, through: receipt?.observed?.through,
+      confirmed: event.confirmedAt, started: p?.startedAt, reported: p?.reportedAt || event.createdAt,
+      start: event.schedule?.from, end: event.schedule?.through, precision: event.schedule?.precision,
+      expired: p?.expired, unclear: p?.formUnclear, inferred: p?.timeInferred,
+      headline: event.title
+    };
+    const detail = {};
+    for (const k of ["day","received"]) if (day(timing[k])) detail[k]=timing[k];
+    for (const k of ["from","through","confirmed","started","reported","start","end"]) {
+      if (iso(timing[k])) detail[k]=timing[k];
+    }
+    for (const k of ["expired","unclear","inferred"]) if (timing[k]===true) detail[k]=true;
+    if (safeText(timing.headline)) detail.headline=safeText(timing.headline,120);
+    if (safeText(timing.precision)) detail.precision=safeText(timing.precision,30);
     return {
-      id: safeText(event.id), type: event.type,
+      ...detail, id: safeText(event.id), type: event.type,
       title: title || (event.type === "reset_credit" ? "发放重置卡" : "额度重置"),
       phase: phases.has(phase) ? phase : "unverified",
-      scope: safeText(p?.scopeLabel) || safeText(event.scope),
+      scope: safeText(p?.scopeLabel) || safeText(event.scope) || safeText(p?.audienceZh),
       time: iso(cached ? event.time : event.updatedAt),
       schedule: safeText(cached ? event.schedule : event.schedule?.label),
       url: safeLink(event.url, source.url),
       originalUrl: safeLink(cached ? event.originalUrl : event.posts?.[0]?.url)
     };
   }
+  const plus8 = "+08:00";
+  const timestamp = value => Date.parse(value) || 0;
+  function when(e) {
+    const d=e.received || e.day;
+    return timestamp(e.through) || (d ? timestamp(d+"T00:00:00"+plus8) : 0)
+      || timestamp(e.confirmed) || timestamp(e.started) || timestamp(e.reported);
+  }
+  function receiptText(e) {
+    if (!e.through || !e.from || timestamp(e.from)>timestamp(e.through)) return "";
+    const start=bj(timestamp(e.from)), end=bj(timestamp(e.through));
+    if(start===end) return start;
+    return start+"–"+end.slice(start.slice(0,10)===end.slice(0,10)?11:0);
+  }
+  function summary(events, now=Date.now(), en=false) {
+    const direct=events.filter(e=>e.type==="direct_reset"&&!e.unclear);
+    const proven=direct.filter(e=>e.phase!=="unverified" && e.phase!=="announced" &&
+      (e.received || e.day || e.through ||
+        (["completed","received","mostly","confirmed"].includes(e.phase)&&e.confirmed))
+      && when(e)>0 && when(e)<=now);
+    const last=proven.sort((a,b)=>when(b)-when(a))[0];
+    let past=en?"No confirmed reset on file":"暂无已核实记录";
+    if(last){
+      const date=bj(when(last)).slice(0,10);
+      const label=last.phase==="completed"?(en?"completed":"已完成"):
+        last.phase==="mostly"?(en?"mostly received":"多数到账"):
+        last.received || last.through || last.phase==="received" ? (en?"some received":"部分到账"):
+        (en?"confirmed":"已确认");
+      past=date.slice(date.slice(0,4)===bj(now).slice(0,4)?5:0)+" · "+label;
+    }
+    // Use the announcement window, never a model estimate or a card's expiry.
+    const next=direct.filter(e=>!e.expired && !e.received && !e.day && !e.through &&
+      (e.phase==="announced" || e.phase==="in_progress") &&
+      timestamp(e.end || e.start)>now && (!e.end || timestamp(e.start)<=timestamp(e.end)))
+      .sort((a,b)=>timestamp(a.start||a.end)-timestamp(b.start||b.end))[0];
+    let upcoming=en?"No upcoming notice":"暂无有效预告";
+    if(next){
+      const start=timestamp(next.start), end=timestamp(next.end);
+      const startText=start?bj(start).slice(5):"";
+      const endText=end?bj(end).slice(5):"";
+      upcoming=next.precision==="deadline" && end ?
+        (en?"By "+endText:endText+" 前") :
+        start && end && start<end ? startText+"–"+endText.slice(startText.slice(0,5)===endText.slice(0,5)?6:0) :
+        startText||endText;
+      if(next.inferred || next.precision==="approximate")upcoming=(en?"~ ":"约 ")+upcoming;
+    }
+    return {last,next,past,upcoming};
+  }
+
   function failure(message, nextAt) {
     return Object.assign(new Error(message), { nextAt });
   }
@@ -60,9 +129,10 @@
   }
 
   function createFeed(env, now = Date.now) {
-    const { protocol, hostname } = env.location;
+    const { protocol, hostname, origin, pathname } = env.location;
+    const authorized = origin === "https://aiv123.com" && pages.has(pathname);
     const enabled = protocol === "file:" || (["http:", "https:"].includes(protocol)
-      && (PUBLIC_SYNC_AUTHORIZED || ["localhost", "127.0.0.1", "[::1]"].includes(hostname)));
+      && (authorized || ["localhost", "127.0.0.1", "[::1]"].includes(hostname)));
     const pending = new Map(), memory = new Map();
     let generation = 0;
     // file: storage can be unavailable. Keep the same cooldown in this tab.
@@ -92,13 +162,13 @@
     function snapshot(s) {
       const raw = read(s.id);
       if (!raw) return null;
-      if (!Array.isArray(raw.events) || !Number.isFinite(raw.fetchedAt) || raw.fetchedAt + TTL <= now()
+      if (raw.format!==2 || !Array.isArray(raw.events) || !Number.isFinite(raw.fetchedAt) || raw.fetchedAt + TTL <= now()
           || typeof raw.revision !== "string" || !raw.revision) {
         write(s.id, null);
         return null;
       }
       return {
-        revision: raw.revision, etag: safeText(raw.etag, 512),
+        revision: raw.revision, delayed: raw.delayed===true, etag: safeText(raw.etag, 512),
         checkedAt: iso(raw.checkedAt), fetchedAt: raw.fetchedAt,
         events: raw.events.map(e => normalize(e, s, true)).filter(Boolean)
       };
@@ -106,7 +176,7 @@
     function peek(id) {
       const data = enabled && service(id) && snapshot(service(id));
       if (!data) return null;
-      return { checkedAt: data.checkedAt, fetchedAt: data.fetchedAt, nextAt: next(id), events: data.events };
+      return { checkedAt: data.checkedAt, delayed:data.delayed, fetchedAt: data.fetchedAt, nextAt: next(id), events: data.events };
     }
     async function poll(s, token) {
       const { id } = s;
@@ -167,16 +237,17 @@
         write(id, null);
         const { data: recent } = await request("recent");
         ensureActive();
-        if (recent.revision !== status.data.revision || recent.timezone !== "Asia/Shanghai" || !Array.isArray(recent.events)) {
+        if ((recent.product && recent.product!==id) || recent.revision !== status.data.revision || recent.timezone !== "Asia/Shanghai" || !Array.isArray(recent.events)) {
           throw failure("近期记录与版本信息暂未同步，请稍后重试。", next(id));
         }
         data = {
           revision: recent.revision, checkedAt: iso(recent.checkedAt),
+          delayed: Boolean(recent.outage || (recent.monitor?.status && recent.monitor.status!=="healthy")),
           events: recent.events.map(e => normalize(e, s)).filter(Boolean)
         };
       }
       write("errors:" + id, null);
-      write(id, { ...data, etag: status ? status.etag : old.etag, fetchedAt: now() });
+      write(id, { ...data, format:2, etag: status ? status.etag : old.etag, fetchedAt: now() });
       return peek(id);
     }
     async function load(id) {
@@ -186,8 +257,54 @@
       if (!pending.has(id)) pending.set(id, poll(s, generation).finally(() => pending.delete(id)));
       return pending.get(id);
     }
-    return Object.freeze({ enabled, services, load, peek, clear });
+    // Only the selected platform is active. Two tabs share cache and cooldown.
+    function watch(id, render, page="monitor") {
+      const period=page==="home" ? HOUR : HOUR/2;
+      const due=data=>Math.max(next(id), data ? data.fetchedAt+period : 0, retryAt);
+      let retryAt=0;
+      const doc=env.document;
+      let stopped=false, loading=false, error="", timer;
+      function publish(){
+        if(stopped)return;
+        const data=peek(id);
+        const nextAt=due(data);
+        render({id,data,loading,error,nextAt,enabled});
+        env.clearTimeout(timer);
+        if(!enabled || doc.hidden || loading || stopped)return;
+        const expiry=data ? data.fetchedAt+TTL : Infinity;
+        timer=env.setTimeout(check, Math.max(1000,Math.min(nextAt,expiry)-now()+50));
+      }
+      async function check(){
+        if(stopped)return;
+        if(!enabled || loading || doc.hidden || due(peek(id))>now()){publish();return;}
+        loading=true;
+        error="";
+        publish();
+        try {
+          const task=()=>!stopped && !doc.hidden && due(peek(id))<=now() ? load(id) : null;
+          if(env.navigator?.locks?.request) await env.navigator.locks.request(PREFIX+id,task);
+          else await task();
+        }catch(e){error=e.message;retryAt=now()+period;}
+        finally{loading=false;publish();}
+      }
+      function changed(evt){
+        if(!evt.key || evt.key===PREFIX+id){error="";retryAt=0;check();}
+        else if(evt.key===PREFIX+"blocked" || evt.key===PREFIX+"next:"+id)publish();
+      }
+      env.addEventListener("storage",changed);
+      doc.addEventListener("visibilitychange",check);
+      env.addEventListener("pageshow",check);
+      check();
+      return ()=>{
+        stopped=true;
+        env.clearTimeout(timer);
+        env.removeEventListener("storage",changed);
+        doc.removeEventListener("visibilitychange",check);
+        env.removeEventListener("pageshow",check);
+      };
+    }
+    return Object.freeze({ enabled, services, load, peek, clear, watch, summary, bj, when, receiptText });
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = { createFeed };
+  if (typeof module !== "undefined" && module.exports) module.exports = { createFeed, summary, when, receiptText };
   else window.resetFeed = createFeed(window);
 })();

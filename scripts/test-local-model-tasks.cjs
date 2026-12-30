@@ -57,3 +57,21 @@ test("one GPU and one reviewer may work in parallel but must wait for prior oper
     for (const job of bars) assert.ok(job.review[0]>=job.render[1]);
   }
 });
+
+test("Buckwell laptop rates use matched workloads, separate from demo and desktop estimates", () => {
+  const read = name => fs.readFileSync(path.resolve(__dirname, "..", name), "utf8");
+  const page = read("local-model-plan.html");
+  const lab = page.match(/<section[^>]+id="buckwell"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const presets = [...lab.matchAll(/data-bw="([^"]+)"/g)].map(m => m[1].split(",").map(Number));
+  const modes = [...lab.matchAll(/class="lm-bar"/g)].length;
+  assert.equal(modes, 4);
+  assert.equal(presets.length, 6);
+  for (const rates of presets) {
+    assert.equal(rates.length, modes);
+    assert.ok(rates.every(n => Number.isFinite(n) && n > 0));
+  }
+  // Archived Full 8/8, in order: pooled, Python, SVG, JSON, arithmetic, prose.
+  assert.deepEqual(presets.map(r => r[2]), [383.2, 436.6, 396.4, 485.3, 321.3, 210.3]);
+  assert.doesNotMatch(lab, /data-rate=/);
+  assert.match(read("local-hardware.html"), /href="local-model-plan\.html#buckwell"/);
+});

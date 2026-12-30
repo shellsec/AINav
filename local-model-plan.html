@@ -106,6 +106,25 @@
       .ud-table button span:nth-child(4)::before { content:"保留率 "; }
       .ud-table button span:nth-child(3)::before { content:"主文件 + 查表 "; }
     }
+    #buckwell { scroll-margin-top: 10rem; }
+    #buckwell h3 { font-size: 1rem; margin: 0; }
+    .bw-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.65rem; margin-top: 1.1rem; }
+    #buckwell p strong { color: var(--text); }
+    .bw-runs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; margin: 1rem 0; }
+    .bw-runs a { padding: .72rem; font-size: .8rem; background: var(--panel); border: 1px solid var(--border); border-radius: .6rem; }
+    .bw-runs b { display: block; color: var(--text); font-size: 1.6rem; margin-top: .3rem; line-height: 1.3; }
+    .bw-runs small { color: var(--muted); font-size: .76rem; }
+    .bw-bars .lm-track i { background: var(--muted); }
+    .bw-bars .lm-bar:nth-child(3) .lm-track i { background: var(--accent); }
+    .bw-bars .lm-bar:nth-child(4) .lm-track i { background: var(--oss); }
+    #buckwell details { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--border); }
+    @media(min-width: 38.01rem) { .bw-bars .lm-bar { grid-template-columns: 7.1rem minmax(0,1fr) 5.65rem; } }
+    @media(max-width: 60rem) { .bw-grid { grid-template-columns: minmax(0,1fr); } }
+    @media(max-width: 30rem) {
+      .bw-runs a { padding: .5rem .35rem; }
+      .bw-runs b { font-size: 1.18rem; }
+      .bw-runs span { display: block; min-height: 3.2em; }
+    }
     .lm-key { padding-left: .45rem; border-left: .45rem solid var(--accent); margin-right: .8rem; }
     .lm-key:last-child { border-color: var(--oss); }
     .lm-chart .lm-note, .lm-start .lm-note { font-size: .8rem; }
@@ -153,7 +172,7 @@
 
     <nav class="lm-browse" aria-label="本页目录">
       <a href="#use-cases">12 类任务</a><a href="#qwen4">千问 4</a><a href="#qwen4-ud">16GB 跑 35B · 选量化</a><a href="#choices">按设备选模型</a><a href="#community-matrix" data-compare="all">Abliterated / Uncensored 五类对照</a><a href="#abliterated">低拒答试跑</a><a href="#size">文件大小</a>
-      <a href="#h3-25s">4070 Ti SUPER · 25 秒视频</a><a href="#h3-tela">5090 · 服装短片</a><a href="#speed">生成速度</a><a href="#trial">试跑命令</a><a href="local-hardware.html">整机价格 →</a><a href="local-studio.html">OPC 服务预算 →</a>
+      <a href="#h3-25s">4070 Ti SUPER · 25 秒视频</a><a href="#h3-tela">5090 · 服装短片</a><a href="#speed">生成速度</a><a href="#buckwell">5070 Ti 笔记本测速</a><a href="#trial">试跑命令</a><a href="local-hardware.html">整机价格 →</a><a href="local-studio.html">OPC 服务预算 →</a>
     </nav>
 
     <section class="lm-extra use-cases" id="use-cases" aria-labelledby="use-heading" hidden>
@@ -317,7 +336,7 @@
         <p><strong>核对评测。</strong> Unsloth 的 DeepSWE v1.1 测试中，Q4_K_XL 得 64.52%，官方 FP8 得 65.49%，相差 0.97 个百分点。该项使用 512K 上下文，任务评测统一使用 BF16 查找表。普通下载包的查找表精度不同。厂商称相对其他受测量化的推理 token 用量减少 10%–20%，具体取决于任务。</p>
         <p><strong>核对速度。</strong> 400+ tok/s 来自 Unsloth 的 RTX 5090 单 Agent 示例。16GB 主存的 CPU 机器要单独测。下方已有的 llama.cpp 与 Strata 速度采用各自的版本和负载，不能互换。</p>
       </details>
-      <div class="lm-actions"><a href="https://unsloth.ai/docs/models/qwen4">内存与部署指南 ↗</a><a href="https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs">v3.5 原始评测 ↗</a><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main">分片更新记录 ↗</a><a href="#speed">看其他设备测速 ↓</a></div>
+      <div class="lm-actions"><a href="https://unsloth.ai/docs/models/qwen4">内存与部署指南 ↗</a><a href="https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs">v3.5 原始评测 ↗</a><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main">分片更新记录 ↗</a><a href="#buckwell">另看 12GB 笔记本 · NVFP4 + DFlash 2 ↓</a><a href="#speed">看其他设备测速 ↓</a></div>
     </section>
 
     <h2 class="lm-other" id="choices">手头的设备，还能跑哪些模型？</h2>
@@ -442,7 +461,7 @@
             <div class="lm-track" aria-hidden="true"><i style="width:49.51%"></i></div><strong data-rate="82.2">6.1 秒</strong>
           </div>
         </div>
-        <p class="lm-note">条形越短，估计等待时间越少。不同主机和引擎的公开记录仅供试跑参考。<a href="#measure">查看测试条件 ↓</a></p>
+        <p class="lm-note">条形越短，估计等待时间越少。不同主机和引擎的公开记录仅供试跑参考。<a href="#measure">查看测试条件 ↓</a>　<a href="#buckwell">笔记本按任务查速度 ↓</a></p>
       </section>
     </div>
     <details class="lm-extra" id="measure">
@@ -452,6 +471,54 @@
       <p><strong>V100 PCIe 16GB</strong> 来自 <a href="https://github.com/Niko1221/Strata/blob/v0.2.45/docs/bench-results/2026-12-03-qwen4-35b-a3b-1x-v100/README.md">Strata 社区报告</a>。E5-2690 v4、94.3 GiB 主存、UD-Q4_K_M，短对话生成 100 个 token，六次解码速度中位数为 77.8 token/s，首字约 0.33 秒。</p>
       <p>这里用目标输出量除以解码速度。换到其他输出长度、量化、缓存或主存配置时均为外推。测评时的分片版本可能与今天下载的不同，采购前应当用实际资料复测。</p>
     </details>
+
+    <section class="lm-extra" id="buckwell" aria-labelledby="bw-title">
+      <div class="lm-line">
+        <h2 id="bw-title" class="lm-other" style="margin:0">12GB 笔记本跑千问 4，日常能有多快？</h2>
+        <span class="lm-chip">RTX 5070 Ti Laptop · 12GB 显存 + 32GB 主存</span>
+      </div>
+      <p>Core Ultra 9 285H · Windows 11 · Qwen4-35B-A3B · NVFP4 + DFlash 2。开发者 fawn 为 Basalt 做了 Buckwell 补丁。以下是作者早期构建的存档数据，本站未在同机复测。</p>
+      <div class="bw-grid">
+        <div>
+          <h3>黑洞演示 · SVG + JavaScript</h3>
+          <p><a href="https://x.com/fawnunwrap/status/2131388148773204276">最初帖子 ↗</a> 报出持续 732、峰值 825 tok/s。作者后来说明原始日志没有保留，两项均待核实。下列为留有日志的解码速度。</p>
+          <div class="bw-runs">
+            <a href="https://github.com/fawnster/buckwell-v1/blob/c43d3bbe99b6ea69e6731419b14999a90eab093a/logs/2026-12-11/05_gargantua_732.server.log"><span>原设置复跑 ↗</span><b>691.7</b><small>tok/s</small></a>
+            <a href="https://github.com/fawnster/buckwell-v1/blob/c43d3bbe99b6ea69e6731419b14999a90eab093a/logs/2026-12-12/tiers_v2/clean_k4_garg.server.log"><span>K4 最快一轮 ↗</span><b>707.5</b><small>tok/s</small></a>
+            <a href="https://github.com/fawnster/buckwell-v1/blob/c43d3bbe99b6ea69e6731419b14999a90eab093a/logs/2026-12-12/tiers_v2/clean_k5_garg.server.log"><span>Balanced ↗</span><b>666.6</b><small>tok/s</small></a>
+          </div>
+          <p><strong>窗口上限 524,288，三次实际输入均为 1,398 token。</strong> 原设置复跑输出 12,858 token，首字约 0.82 秒，解码 18.59 秒，<a href="https://github.com/fawnster/buckwell-v1/blob/c43d3bbe99b6ea69e6731419b14999a90eab093a/logs/2026-12-11/05_gargantua_732.json">合计约 19.41 秒 ↗</a>，另计首次加载。</p>
+          <p>K4 在另一组五项测试中只过了三项。做客户项目，先看 Full 8/8 和自己的验收结果。</p>
+        </div>
+        <div class="bw-tasks">
+          <h3>同一台笔记本 · 按任务看解码速度</h3>
+          <div class="lm-switch" role="group" aria-label="切换笔记本测试任务">
+            <button type="button" aria-pressed="true" data-bw="237.7,293.8,383.2,497.6">五项综合</button>
+            <button type="button" aria-pressed="false" data-bw="292.1,374.1,436.6,601.3">Python</button>
+            <button type="button" aria-pressed="false" data-bw="234.4,273.8,396.4,483.6">SVG</button>
+            <button type="button" aria-pressed="false" data-bw="294.9,375.7,485.3,603.0">JSON</button>
+            <button type="button" aria-pressed="false" data-bw="228.6,287.9,321.3,508.4">算术</button>
+            <button type="button" aria-pressed="false" data-bw="142.8,176.2,210.3,252.2">技术写作</button>
+          </div>
+          <div class="bw-bars" aria-live="polite" aria-atomic="true">
+            <div class="lm-bar"><span>原版 Basalt</span><div class="lm-track" aria-hidden="true"><i></i></div><strong>237.7 tok/s</strong></div>
+            <div class="lm-bar"><span>Strict</span><div class="lm-track" aria-hidden="true"><i></i></div><strong>293.8 tok/s</strong></div>
+            <div class="lm-bar"><span>Full 8/8 · 默认</span><div class="lm-track" aria-hidden="true"><i></i></div><strong>383.2 tok/s</strong></div>
+            <div class="lm-bar"><span>Balanced</span><div class="lm-track" aria-hidden="true"><i></i></div><strong>497.6 tok/s</strong></div>
+          </div>
+          <p>原版、Strict 和 Full 8/8 各测三轮，Balanced 仅一轮。Full 8/8 保留每次选中的八个专家，原有检查通过 15/15。Balanced 可能跳过部分专家，通过 5/5。样本量小，检查通过率不能代替业务准确率。</p>
+          <p>五项综合按总输出量和总解码时间计算。SVG 小题与黑洞长演示是两种任务。</p>
+        </div>
+      </div>
+      <details>
+        <summary>12GB 显存怎么装下？在自己的机器上怎么试？</summary>
+        <p><strong>看分配。</strong> 原设置复跑的权重加载耗时 12.6 秒，显卡分到 8.9 GiB，主存分到 9.1 GiB，IQ4_NL 查找表按需从 SSD 读取。另需缓存和运行空间。单请求开启 DFlash 2 推测解码，草稿接纳率约 91%。日志提示会跳过部分专家，可能改变答案。</p>
+        <p><strong>看兼容。</strong> Buckwell v1.1.0 面向 NVIDIA Blackwell，需支持 CUDA 13 的驱动。按<a href="https://github.com/fawnster/buckwell-v1/blob/c43d3bbe99b6ea69e6731419b14999a90eab093a/START-HERE.md">安装说明</a>准备编译环境和约 34.4 GB 的 <a href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb">NVFP4 .basalt 文件</a>，另留构建空间。上面的 Unsloth GGUF 命令用于另一套引擎。早期成绩不能直接套用到新版。</p>
+        <p><strong>试业务。</strong> Windows 完成安装后，在项目目录运行下面的命令预览配置。确认 GPU、主存、端口与上下文后再按说明启动。先用 Full 8/8，固定输入和输出上限，每种任务测三次。提取订单 JSON 要核对金额和交期，生成 SVG 要查标签和渲染。分记加载、首字、解码和通过率。</p>
+        <code class="lm-cmd">.\buckwell.cmd start -DryRun</code>
+      </details>
+      <div class="lm-actions"><a href="https://github.com/fawnster/buckwell-v1#black-hole-demo--svg--javascript">作者更正与日志 ↗</a><a href="https://github.com/fawnster/buckwell-v1/blob/c43d3bbe99b6ea69e6731419b14999a90eab093a/benchmarks/README.md">测试方法 ↗</a><a href="https://github.com/fawnster/buckwell-v1/blob/c43d3bbe99b6ea69e6731419b14999a90eab093a/START-HERE.md">Windows / Linux 部署 ↗</a><a href="#qwen4-ud">对照 GGUF 路线 ↑</a></div>
+    </section>
 
     <section class="lm-extra" id="trial">
       <h2 class="lm-other" style="margin:0">选一条路径试跑</h2>
@@ -529,6 +596,21 @@
 
   <script>
     (function () {
+      const laptop = document.getElementById("buckwell");
+      const workloads = laptop.querySelectorAll("[data-bw]");
+      const bars = laptop.querySelectorAll(".bw-bars .lm-bar");
+      // Keep the horizontal scale fixed across tasks. The SVG+JS demo is a separate workload.
+      const max = Math.max(...Array.from(workloads).flatMap(button => button.dataset.bw.split(",").map(Number)));
+      function showTask(button) {
+        const rates = button.dataset.bw.split(",");
+        for (const item of workloads) item.setAttribute("aria-pressed", String(item === button));
+        bars.forEach((bar,i) => {
+          bar.querySelector("strong").textContent = rates[i] + " tok/s";
+          bar.querySelector("i").style.width = (100 * Number(rates[i]) / max) + "%";
+        });
+      }
+      for (const item of workloads) item.onclick = () => showTask(item);
+      showTask(workloads[0]);
       const controls = document.querySelectorAll("[data-tokens]");
       const times = document.querySelectorAll("[data-rate]");
       for (const button of controls) button.addEventListener("click", function () {

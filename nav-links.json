@@ -291,6 +291,26 @@
       "homeTitle": "决策模型 · MOBIUS-1 Flash 部署与工单分流、Jev 和 Laya"
     },
     {
+      "href": "security-models.html",
+      "zh": "网络安全",
+      "en": "Security",
+      "match": ["security-models.html"],
+      "nav": ["sub", "plan", "home"],
+      "homeGroup": "models",
+      "planGroup": "models",
+      "homeTitle": "网络安全与 AI 防护 · DNS、邮件、日志、脱敏及 Agent 审核"
+    },
+    {
+      "href": "specialist-models.html",
+      "zh": "专用模型",
+      "en": "Specialists",
+      "match": ["specialist-models.html"],
+      "nav": ["sub", "plan", "home"],
+      "homeGroup": "models",
+      "planGroup": "models",
+      "homeTitle": "专用模型选型 · OCR、检索、字幕翻译、三维与时序预测"
+    },
+    {
       "href": "low-filter-api-plan.html",
       "zh": "低过滤API",
       "en": "Low-filter",
@@ -511,6 +531,8 @@
     { "loc": "https://aiv123.com/local-hardware.html", "changefreq": "weekly", "priority": "0.85" },
     { "loc": "https://aiv123.com/edge-model-plan.html", "changefreq": "weekly", "priority": "0.7" },
     { "loc": "https://aiv123.com/decision-model-plan.html", "changefreq": "monthly", "priority": "0.65" },
+    { "loc": "https://aiv123.com/security-models.html", "changefreq": "weekly", "priority": "0.85" },
+    { "loc": "https://aiv123.com/specialist-models.html", "changefreq": "weekly", "priority": "0.85" },
     { "loc": "https://aiv123.com/low-filter-api-plan.html", "changefreq": "monthly", "priority": "0.65" },
     { "loc": "https://aiv123.com/coding-plan.html", "changefreq": "monthly", "priority": "0.7" },
     { "loc": "https://aiv123.com/agent-plan.html", "changefreq": "monthly", "priority": "0.7" },

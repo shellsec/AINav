@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网络安全与 AI 防护 · 本地模型实战 — AINav</title>
+  <meta name="description" content="12 款本地防护模型，覆盖异常域名、邮件初筛、告警分流、隐私脱敏和内容审核。通过两组公开评测，看懂误报和漏报如何影响值班工作。">
+  <link rel="canonical" href="https://aiv123.com/security-models.html">
+  <meta property="og:title" content="网络安全与 AI 防护 · AINav">
+  <meta property="og:description" content="12 款本地防护模型，覆盖异常域名、邮件初筛、告警分流、隐私脱敏和内容审核。通过两组公开评测，看懂误报和漏报如何影响值班工作。">
+  <meta property="og:image" content="https://aiv123.com/art/defense.jpg">
+  <meta property="og:url" content="https://aiv123.com/security-models.html">
+  <link rel="stylesheet" href="model-field.css?v=270101">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("ainav-theme") || "system"; } catch {}</script>
+  <script defer src="security-catalog.js?v=270101"></script>
+  <script defer src="model-field.js?v=270101"></script>
+</head>
+<body data-guide="security">
+  <header><div class="wrap top">
+    <a class="brand" href="index.html">AI<span>Nav</span></a>
+    <nav aria-label="模型指南">
+      <a href="local-model-plan.html">本地模型</a>
+      <a href="security-models.html" aria-current="page">网络安全</a>
+      <a href="specialist-models.html">专用模型</a>
+      <a href="local-hardware.html">硬件搭配</a>
+      <a href="local-ai.html">部署指南</a>
+      <a href="studio-lab.html">实战工坊</a>
+    </nav>
+    <select aria-label="页面主题" id="theme"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker">安全运营与内容审核　/　本地模型实战</p>
+        <h1>网络安全与 AI 防护</h1>
+        <p class="intro">12 款本地防护模型，覆盖异常域名、邮件初筛、告警分流、隐私脱敏和内容审核。通过两组公开评测，看懂误报和漏报如何影响值班工作。</p>
+        <div class="actions"><a href="#catalog" class="primary">按设备挑模型 ↓</a><a href="#workflow">查看审单流程 →</a></div>
+      </div>
+      <figure><img src="art/defense.jpg" width="1536" height="1024" fetchpriority="high" alt="网线连接桌面网络设备，玻璃盾牌代表防护"><figcaption>AI 示意图</figcaption></figure>
+    </section>
+    <section id="lab" class="lab" aria-labelledby="lab-title">
+      <div class="lab-top">
+        <div><p class="kicker">告警分流实验　/　作者实测</p><h2 id="lab-title">模型标出的告警，有多少值得跟进？</h2></div>
+        <div class="switch" role="group" aria-label="切换评测集">
+          <button type="button" aria-pressed="true" data-set="0">实验室 w6</button>
+          <button type="button" aria-pressed="false" data-set="1">DEDALE 第 3–4 周</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="chart">
+          <div class="legend"><b id="volume">434 个告警窗口</b><span>每个窗口 10 分钟</span></div>
+          <table id="matrix" aria-label="模型预测与实际结果对照">
+            <thead><tr><th></th><th scope="col">实际需跟进</th><th scope="col">实际正常</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">优先看</th><td class="good"><b id="tp">25</b>命中</td><td class="bad"><b id="fp">10</b>误报</td></tr>
+              <tr><th scope="row">排后面</th><td class="bad"><b id="fn">3</b>漏报</td><td><b id="tn">396</b>正确排后</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reading" aria-live="polite">
+          <p id="outcome"></p>
+          <div class="numbers" id="stats"></div>
+          <p class="fine" id="interpret"></p>
+          <a href="https://huggingface.co/ragraph-ai/Qwen3.5-4B-Wazuh-Triage-LoRA" target="_blank" rel="noopener noreferrer">RAGraph 评测原表 ↗</a>
+        </div>
+      </div>
+      <details class="explain"><summary>这四个数怎么用？</summary>
+        <p>精确率看优先队列里有多少真正需要跟进。召回率看实际需跟进的窗口中有多少被标出。F1 是两者的调和平均。指标按原表计数计算，四舍五入后显示。</p>
+        <p>RAGraph 用 Qwen3.5-4B 搭配三个 LoRA 适配器为 Wazuh 告警分流。DEDALE 正常样本按完整两周加权。窗口数量不等于独立事件数量。先让人工复核优先队列，再抽检其余窗口，保留所有原始记录。本站未连接你的日志。</p>
+      </details>
+    </section>
+    <section id="catalog" aria-labelledby="list-title">
+      <div class="headline">
+        <div><p class="kicker">模型目录　/　资料核对 2026-12-31</p><h2 id="list-title">按任务和设备选模型</h2></div>
+        <button class="download" id="save" type="button">下载筛选清单 ↓</button>
+      </div>
+      <div id="filters" role="group" aria-label="选择任务"></div>
+      <div class="controls">
+        <label>设备<select id="device"><option value="">全部设备</option><option value="0">仅 CPU</option><option value="8">8 GB 显存</option><option value="12">12 GB 显存</option><option value="16">16 GB 显存</option><option value="24">24 GB 及以上</option></select></label>
+        <input id="query" type="search" placeholder="搜模型或任务，如脱敏、告警" aria-label="搜索模型或任务">
+        <output id="count" aria-live="polite"></output>
+        <button type="button" id="clear">重置</button>
+      </div>
+      <p class="fine">按单任务、短输入给出保守试配档位。更高显存会包含低档及 CPU 方案。下载量与运行占用分开看，长文、批量和高分辨率需实测。许可为模型卡标注，商用前核对底座、依赖和素材授权。</p>
+      <div id="cards"></div>
+      <noscript>请启用 JavaScript 使用筛选和导出。可先阅读下方流程和来源。</noscript>
+    </section>
+    <section id="workflow">
+      <p class="kicker">工作室实践　/　流程示例</p>
+      <h2>一份 399 元上新订单，在哪里加审核？</h2>
+      <div class="flow">
+        <article><span>01</span><h3>先在本地脱敏</h3><p>客户发来报价单，先用 Privacy Filter 标记个人信息。把姓名、电话和编号替换成占位符，核对原件。</p></article>
+        <article><span>02</span><h3>再让 Agent 拆单</h3><p>CJK Guard 标记附件中的可疑指令。只交给模型提取字段，发信、改价等操作由独立权限控制。</p></article>
+        <article><span>03</span><h3>交付前人工签字</h3><p>Qwen3Guard 检查文案，ShieldGemma 复核画面。人工核对价格、授权与收件人，记录最终决定。</p></article>
+      </div>
+      <div class="actions"><a href="specialist-models.html">查 OCR、检索与翻译模型 →</a><a href="local-ai.html?tool=locally-uncensored">试拆 399 元订单 →</a><a href="studio-line.html">生产与验收 →</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap">AINav · 示例和筛选在浏览器本地运行，不读取你的业务数据。模型实测均注明来源，本站未做硬件复测。<a href="contact.html">纠错反馈</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* Keep the example and its labels readable without a script or an image overlay. */
+.method-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  background: var(--card);
+  border: 1px solid var(--border, var(--line));
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1rem 0 1.5rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.method-visual figcaption { padding: .95rem clamp(1rem, 2.5vw, 2rem); align-self: center; }
+.method-visual figcaption > span { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.method-visual figcaption > strong {
+  display: block;
+  margin-top: .15rem;
+  line-height: 1.45;
+  font-size: clamp(1.05rem, 1.7vw, 1.32rem);
+  text-wrap: balance;
+}
+.method-visual figcaption p { font-size: .92rem; line-height: 1.65; max-width: 65ch; margin: .4rem 0; }
+.method-visual a, .method-visual summary {
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding-block: .22rem;
+}
+.method-visual a { display: inline-block; }
+.method-visual :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.method-visual details[open] p { padding-left: .8rem; border-left: 2px solid var(--accent); }
+.method-visual .method-art { position: relative; min-height: 11.8rem; overflow: hidden; }
+.method-visual .method-art > img { position: absolute; height: 100%; width: 100%; object-fit: cover; }
+.method-visual .method-brief > img { object-position: 50% 12%; }
+.method-visual .method-shield > img { object-position: 50% 30%; }
+.method-visual .method-bags { background: #d8eee6; }
+.method-visual .method-bags > img { object-fit: contain; }
+.method-visual .method-spread,
+.method-visual .method-pair {
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr 1fr;
+  background: #183537;
+  padding: .8rem;
+  gap: .6rem;
+}
+.method-visual .method-spread img {
+  width: 100%;
+  height: auto;
+  max-width: 8rem;
+  box-shadow: 0 6px 16px #091a1c70;
+}
+.method-visual .method-spread img:first-child { justify-self: end; transform: rotate(-5deg); }
+.method-visual .method-spread img:last-child { justify-self: start; transform: rotate(5deg); }
+.method-visual .method-pair { background: #242a32; color: #edf1f6; font-size: .8rem; text-align: center; }
+.method-visual .method-pair img { width: 100%; height: auto; display: block; margin-bottom: .38rem; border-radius: 5px; }
+.method-visual .method-plot { padding: 1.15rem 1rem; color: #f1f7f8; background: #12353b; align-content: center; }
+.method-visual .method-plot > div {
+  display: grid;
+  grid-template-columns: auto 1fr 3.7rem;
+  gap: .6rem;
+  align-items: center;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+.method-visual .method-plot svg { width: 100%; min-width: 0; height: 2.1rem; }
+.method-visual .method-plot b { text-align: right; }
+.method-visual .method-plot > span { display: block; text-align: center; font-size: .77rem; padding-top: .5rem; }
+@media (max-width: 48rem) {
+  .method-visual { grid-template-columns: minmax(0, 1fr); }
+  .method-visual .method-art { min-height: clamp(9.75rem, 48vw, 13.5rem); }
+  .method-visual .method-bags { min-height: 0; aspect-ratio: 520 / 188; }
+  .method-visual .method-spread img { max-width: 6.25rem; }
+  .method-visual .method-pair { grid-template-columns: repeat(2, minmax(0, 13rem)); justify-content: center; }
+  .method-visual a, .method-visual summary { padding-block: .45rem; }
+}

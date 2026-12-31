@@ -36,6 +36,8 @@
     { href: "local-model-plan.html", zh: "本地模型", en: "Local", match: ["local-model-plan.html"], group: "models" },
     { href: "edge-model-plan.html", zh: "端侧模型", en: "On-device", match: ["edge-model-plan.html"], group: "models" },
     { href: "decision-model-plan.html", zh: "决策模型", en: "Decision", match: ["decision-model-plan.html"], group: "models" },
+    { href: "security-models.html", zh: "网络安全", en: "Security", match: ["security-models.html"], group: "models" },
+    { href: "specialist-models.html", zh: "专用模型", en: "Specialists", match: ["specialist-models.html"], group: "models" },
     { href: "low-filter-api-plan.html", zh: "低过滤API", en: "Low-filter", match: ["low-filter-api-plan.html"], group: "models" },
     { href: "coding-plan.html", zh: "编程套餐", en: "Coding", match: ["coding-plan.html"], group: "plans" },
     { href: "agent-plan.html", zh: "Agent", en: "Agent", match: ["agent-plan.html"], group: "plans" },

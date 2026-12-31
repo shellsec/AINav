@@ -9,10 +9,24 @@
   <style>
     .guide-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:40px}.guide-toc{position:sticky;top:20px;align-self:start;display:grid;gap:12px;font-size:.9rem}.guide-body{min-width:0}.guide-body section{scroll-margin-top:20px;padding:8px 0 30px}.guide-body h2{font-size:1.5rem;line-height:1.4;margin:20px 0 14px}.guide-body h3{font-size:1.05rem;margin:22px 0 8px}.guide-body p,.guide-body li{max-width:75ch}.guide-body li{margin:9px 0}.guide-body .notice{padding:16px 20px;border-left:4px solid #b87713;background:var(--card)}.guide-table{overflow:auto}.guide-table table{border-collapse:collapse;width:100%;min-width:580px;font-size:.92rem}.guide-table th,.guide-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.guide-table th{background:var(--card)}.guide-checks{display:grid;gap:12px}.guide-checks label{display:flex;gap:12px;background:var(--card);padding:14px;align-items:start}.guide-checks input{margin-top:6px;flex-shrink:0;accent-color:var(--accent)}.guide-checks small{display:block;color:var(--muted)}.guide-body details{border-bottom:1px solid var(--line);padding:14px 0}.guide-body summary{cursor:pointer;font-weight:600}.guide-body textarea{width:100%;min-height:320px;resize:vertical;background:var(--card);color:var(--text);border:1px solid var(--line);padding:16px;font:inherit;line-height:1.6;border-radius:8px}.guide-body .source{font-size:.85rem;color:var(--muted)}.cp-nav{display:flex;flex-wrap:wrap;gap:8px 14px;border-bottom:1px solid var(--line);padding-bottom:18px;font-size:.85rem}.cp-nav .is-active{font-weight:700}.cp-nav-sep{display:none}.guide-lead{font-size:1.12rem}.guide-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px}#copy-status{font-size:.9rem;color:var(--muted)}@media(max-width:760px){.guide-layout{grid-template-columns:1fr;gap:10px}.guide-toc{position:static;display:flex;flex-wrap:wrap;gap:8px 15px;border-block:1px solid var(--line);padding:16px 0}.guide-body section{padding-bottom:18px}.cp-nav{max-height:120px;overflow:auto}}
   </style>
+  <link rel="stylesheet" href="method-visual.css?v=1">
 </head>
 <body><div class="content-wrap">
   <nav class="cp-nav" data-plan-nav aria-label="AINav 专题导航"><a href="index.html">AINav 首页</a><a href="coding-plan.html">编程套餐</a><a href="token-optimization.html">Token 优化</a></nav>
   <header><h1>Claude / ChatGPT 账号使用与申诉指南</h1><p class="guide-lead">先选对使用方式，再处理账号风险。减少违规与误判风险，为出现问题时留好恢复路径。</p><p>不存在官方认可的“保证不封”方案；以下区分官方要求、维护建议和未证实传言。</p></header>
+
+  <figure class="method-visual">
+    <div class="method-art method-shield">
+      <img src="art/defense.jpg" alt="透明护盾与网络设备，示意账号和数据保护" width="1536" height="1024">
+    </div>
+    <figcaption>
+      <span>材料自查 · 提交前</span>
+      <strong>申诉截图里还有哪些信息需要遮挡？</strong>
+      <p>保留错误提示和发生时间，遮住密钥、验证码和无关的客户资料。导出图片后再打开核查，确认敏感信息没有露出。</p>
+      <a href="security-models.html">了解本地脱敏和人工复核 →</a>
+    </figcaption>
+  </figure>
+
   <div class="guide-layout"><nav class="guide-toc" aria-label="本页目录"><a href="#choose">Claude 使用方式</a><a href="#chatgpt">ChatGPT 使用与申诉</a><a href="#checklist">使用前检查</a><a href="#myths">常见防封误区</a><a href="#troubleshoot">错误排查</a><a href="#appeal">申诉与模板</a><a href="#continuity">保存与恢复</a><a href="#sources">官方来源</a></nav><main class="guide-body">
   <section id="choose"><h2>Claude：你的场景，应该用哪种入口？</h2>
     <div class="guide-table" role="region" aria-label="使用方式对照" tabindex="0"><table><thead><tr><th>场景</th><th>适合的入口</th><th>凭据与边界</th></tr></thead><tbody>

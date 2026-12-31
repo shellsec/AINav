@@ -12,7 +12,7 @@
 <meta property="og:description" content="AI时代最被低估的能力：5个必答题、Plan模板、对比案例、闭环验收。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='18' width='100' height='100' fill='%23f97316'/><text x='50' y='72' font-size='48' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>Plan</text></svg>">
 <style>
-::root,html[data-theme="dark"]{--bg:#0f1419;--panel:#151b23;--card:#1c2430;--border:#2d3848;--text:#e6edf3;--muted:#8b9cb3;--accent:#58a6ff;--accent2:#3fb950;--warn:#d29922;--danger:#f85149;--hot:#ff6b6b;--af:#f97316;--af2:#06b6d2;--af3:#a78bfa}
+:root,html[data-theme="dark"]{--bg:#0f1419;--panel:#151b23;--card:#1c2430;--border:#2d3848;--text:#e6edf3;--muted:#8b9cb3;--accent:#58a6ff;--accent2:#3fb950;--warn:#d29922;--danger:#f85149;--hot:#ff6b6b;--af:#f97316;--af2:#06b6d2;--af3:#a78bfa}
 html[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0969da;--accent2:#1a7f37;--warn:#9a6700;--danger:#cf222e;--hot:#e53935;--af:#ea580c;--af2:#0891b2;--af3:#7c3aed}
 @media(prefers-color-scheme:light){html[data-theme="system"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0969da;--accent2:#1a7f37;--warn:#9a6700;--danger:#cf222e;--hot:#e53935;--af:#ea580c;--af2:#0891b2;--af3:#7c3aed}}
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
@@ -53,6 +53,7 @@ html[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;
 .tf-nav a.is-active{border-color:var(--af);color:var(--af);background:rgba(249,115,22,.06)}
 .highlight-box{padding:.6rem 1rem;border-radius:6px;font-size:.78rem;line-height:1.7;margin:.5rem 0}
 </style>
+<link rel="stylesheet" href="method-visual.css?v=1">
 </head>
 <body>
 
@@ -79,6 +80,19 @@ html[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;
   <a href="debug.html">🔧 Debug</a>
   <a href="agent.html">🤖 Agent</a>
 </div>
+
+<figure class="method-visual">
+  <div class="method-pair">
+    <div><img src="studio-examples/radio-run/model/wire.jpg" alt="收音机未上色模型，可见旋钮和扬声器孔位" width="1280" height="960">01　确认造型</div>
+    <div><img src="studio-examples/radio-run/model/hero.jpg" alt="橙色机壳与象牙白面板的收音机成图" width="1440" height="1080">02　确认材质</div>
+  </div>
+  <figcaption>
+    <span>排期示例 · 产品建模</span>
+    <strong>先用白模定尺寸，再做四个角度的成图</strong>
+    <p>第一轮核对 18 × 9 × 10 厘米的外形、旋钮和孔位。客户确认后再上色，先交一张正面图验收材质，最后补齐细节和背面。</p>
+    <a href="radio-run.html#model">查看建模过程和交付文件 →</a>
+  </figcaption>
+</figure>
 
 <!-- ==================== 痛点 ==================== -->
 <div class="cp-section-hd"><span class="cp-flag">🔥</span> 痛点 — 为什么不Plan一定翻车</div>

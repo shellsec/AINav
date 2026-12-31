@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>专用模型选型 · 本地模型实战 — AINav</title>
+  <meta name="description" content="14 款可本地部署的模型，帮你读报价单、找商品、做字幕、修三维草稿和预测销量。按交付物选工具，用自己的样本验收。">
+  <link rel="canonical" href="https://aiv123.com/specialist-models.html">
+  <meta property="og:title" content="专用模型选型 · AINav">
+  <meta property="og:description" content="14 款可本地部署的模型，帮你读报价单、找商品、做字幕、修三维草稿和预测销量。按交付物选工具，用自己的样本验收。">
+  <meta property="og:image" content="https://aiv123.com/art/specialists.jpg">
+  <meta property="og:url" content="https://aiv123.com/specialist-models.html">
+  <link rel="stylesheet" href="model-field.css?v=270101">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("ainav-theme") || "system"; } catch {}</script>
+  <script defer src="specialist-catalog.js?v=270101"></script>
+  <script defer src="model-field.js?v=270101"></script>
+</head>
+<body data-guide="specialist">
+  <header><div class="wrap top">
+    <a class="brand" href="index.html">AI<span>Nav</span></a>
+    <nav aria-label="模型指南">
+      <a href="local-model-plan.html">本地模型</a>
+      <a href="security-models.html">网络安全</a>
+      <a href="specialist-models.html" aria-current="page">专用模型</a>
+      <a href="local-hardware.html">硬件搭配</a>
+      <a href="local-ai.html">部署指南</a>
+      <a href="studio-lab.html">实战工坊</a>
+    </nav>
+    <select aria-label="页面主题" id="theme"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker">文档、音频与数据分析　/　本地模型实战</p>
+        <h1>专用模型选型</h1>
+        <p class="intro">14 款可本地部署的模型，帮你读报价单、找商品、做字幕、修三维草稿和预测销量。按交付物选工具，用自己的样本验收。</p>
+        <div class="actions"><a href="#catalog" class="primary">按设备挑模型 ↓</a><a href="#workflow">查看上新流程 →</a></div>
+      </div>
+      <figure><img src="art/specialists.jpg" width="1536" height="1024" fetchpriority="high" alt="桌面扫描仪和录音机代表文档与语音处理"><figcaption>AI 示意图</figcaption></figure>
+    </section>
+    <section id="lab" class="lab" aria-labelledby="lab-title">
+      <div class="lab-top">
+        <div><p class="kicker">预测验收实验　/　虚构样本</p><h2 id="lab-title">下周备货，预测比照抄上周准吗？</h2></div>
+        <div class="switch" role="group" aria-label="切换演示周">
+          <button type="button" aria-pressed="true" data-set="0">平常周</button>
+          <button type="button" aria-pressed="false" data-set="1">促销周</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="chart">
+          <div class="legend"><b>每日销量 · 件</b><span><i></i>实际 <i></i>预测 <i></i>上周</span></div>
+          <div id="plot"></div>
+        </div>
+        <div class="reading" aria-live="polite">
+          <p id="outcome"></p>
+          <div class="numbers" id="stats"></div>
+          <p class="fine" id="interpret"></p>
+          <a href="#catalog" data-task="4">查看本地预测模型 ↓</a>
+        </div>
+      </div>
+      <details class="explain"><summary>看逐日数据和计算方法</summary>
+        <div id="days"></div>
+        <p>把每天预测与实际相差的件数取绝对值，加总后除以实际总销量，就是加权绝对百分比误差（WAPE）。数值越小越好。上周基线直接用上周同一天的销量。</p>
+        <p>以上数字为演示计算而设，未调用模型。正式回测要冻结当时可见的数据，排除未来信息，单列促销与缺货周期，并比较连续多个星期。</p>
+      </details>
+    </section>
+    <section id="catalog" aria-labelledby="list-title">
+      <div class="headline">
+        <div><p class="kicker">模型目录　/　资料核对 2026-12-31</p><h2 id="list-title">按任务和设备选模型</h2></div>
+        <button class="download" id="save" type="button">下载筛选清单 ↓</button>
+      </div>
+      <div id="filters" role="group" aria-label="选择任务"></div>
+      <div class="controls">
+        <label>设备<select id="device"><option value="">全部设备</option><option value="0">仅 CPU</option><option value="8">8 GB 显存</option><option value="12">12 GB 显存</option><option value="16">16 GB 显存</option><option value="24">24 GB 及以上</option></select></label>
+        <input id="query" type="search" placeholder="搜模型或任务，如字幕、OCR" aria-label="搜索模型或任务">
+        <output id="count" aria-live="polite"></output>
+        <button type="button" id="clear">重置</button>
+      </div>
+      <p class="fine">按单任务、短输入给出保守试配档位。更高显存会包含低档及 CPU 方案。下载量与运行占用分开看，长文、批量和高分辨率需实测。许可为模型卡标注，商用前核对底座、依赖和素材授权。</p>
+      <div id="cards"></div>
+      <noscript>请启用 JavaScript 使用筛选和导出。可先阅读下方流程和来源。</noscript>
+    </section>
+    <section id="workflow">
+      <p class="kicker">工作室实践　/　流程示例</p>
+      <h2>给门店做一套上新服务，交付哪三份文件？</h2>
+      <div class="flow">
+        <article><span>01</span><h3>从照片到商品表</h3><p>PaddleOCR-VL 解析报价单，Qwen3-VL 在图库里找候选款式。按型号确认，输出可追溯的商品表。</p></article>
+        <article><span>02</span><h3>从录音到双语字幕</h3><p>Qwen3-ASR 转录，校对品牌与金额后用 ForcedAligner 对时，再用 Hy-MT3 翻译字幕文本。</p></article>
+        <article><span>03</span><h3>从销售表到补货单</h3><p>按款汇总销量，用 Chronos-3 做滚动回测。标清缺货和活动日，把建议量及误差一起交给店主。</p></article>
+      </div>
+      <div class="actions"><a href="security-models.html">查看客户数据防护流程 →</a><a href="local-ai.html?tool=locally-uncensored">试拆 399 元订单 →</a><a href="studio-line.html">生产与验收 →</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap">AINav · 示例和筛选在浏览器本地运行，不读取你的业务数据。模型实测均注明来源，本站未做硬件复测。<a href="contact.html">纠错反馈</a></div></footer>
+</body>
+</html>

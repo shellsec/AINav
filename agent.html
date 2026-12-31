@@ -12,7 +12,7 @@
 <meta property="og:description" content="AI时代终极形态：3个阶段、工具矩阵、5大原则、闭环演进。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='18' width='100' height='100' fill='%233fb950'/><text x='50' y='72' font-size='40' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>Agent</text></svg>">
 <style>
-::root,html[data-theme="dark"]{--bg:#0f1419;--panel:#151b23;--card:#1c2430;--border:#2d3848;--text:#e6edf3;--muted:#8b9cb3;--accent:#58a6ff;--accent2:#3fb950;--warn:#d29922;--danger:#f85149;--hot:#ff6b6b;--af:#f97316;--af2:#06b6d2;--af3:#a78bfa}
+:root,html[data-theme="dark"]{--bg:#0f1419;--panel:#151b23;--card:#1c2430;--border:#2d3848;--text:#e6edf3;--muted:#8b9cb3;--accent:#58a6ff;--accent2:#3fb950;--warn:#d29922;--danger:#f85149;--hot:#ff6b6b;--af:#f97316;--af2:#06b6d2;--af3:#a78bfa}
 html[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0969da;--accent2:#1a7f37;--warn:#9a6700;--danger:#cf222e;--hot:#e53935;--af:#ea580c;--af2:#0891b2;--af3:#7c3aed}
 @media(prefers-color-scheme:light){html[data-theme="system"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0969da;--accent2:#1a7f37;--warn:#9a6700;--danger:#cf222e;--hot:#e53935;--af:#ea580c;--af2:#0891b2;--af3:#7c3aed}}
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
@@ -53,6 +53,7 @@ html[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;
 .tf-nav a.is-active{border-color:var(--accent2);color:var(--accent2);background:rgba(63,185,80,.06)}
 .highlight-box{padding:.6rem 1rem;border-radius:6px;font-size:.78rem;line-height:1.7;margin:.5rem 0}
 </style>
+<link rel="stylesheet" href="method-visual.css?v=1">
 </head>
 <body>
 
@@ -79,6 +80,18 @@ html[data-theme="light"]{--bg:#f6f8fa;--panel:#fff;--card:#fff;--border:#d0d7de;
   <a href="debug.html">🔧 Debug</a>
   <a href="agent.html" class="is-active">🤖 Agent</a>
 </div>
+
+<figure class="method-visual">
+  <div class="method-art">
+    <img src="art/specialists.jpg" alt="扫描设备和录音机的售后工作场景示意" width="1536" height="1024">
+  </div>
+  <figcaption>
+    <span>任务分工 · 模拟售后客服</span>
+    <strong>客户问保修多久，助手什么时候该停下来？</strong>
+    <p>先问型号，再查有效手册。样例里 T1 保修 12 个月，T2 保修 24 个月。若两份条款冲突，助手整理出处，交给负责人确认。</p>
+    <a href="studio-examples/knowledge/index.html">用离线规则样例试做 30 道验收题 →</a>
+  </figcaption>
+</figure>
 
 <!-- ==================== 痛点 ==================== -->
 <div class="cp-section-hd"><span class="cp-flag">🔥</span> 痛点 — 为什么你的AI始终停在"辅助"阶段</div>

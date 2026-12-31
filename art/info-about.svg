@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 156">
+  <defs>
+    <linearGradient id="sea" x2=".8" y2="1">
+      <stop stop-color="#e6fffd"/><stop offset="1" stop-color="#80dcd3"/>
+    </linearGradient>
+    <linearGradient id="pin" x2=".7" y2="1">
+      <stop stop-color="#ffcf72"/><stop offset="1" stop-color="#ff743f"/>
+    </linearGradient>
+    <clipPath id="map"><path d="M42 74l63-27 67 15 63-24 21 68-72 28-75-17-77 21Z"/></clipPath>
+  </defs>
+  <ellipse cx="151" cy="130" rx="113" ry="11" fill="#246792" opacity=".15"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M42 74l63-27 67 15 63-24 22 73-73 29-75-18-77 21v-5Z" fill="#2676b6" stroke="#10578c" stroke-width="2"/>
+    <g clip-path="url(#map)">
+      <path fill="url(#sea)" d="M26 35h240v109H26Z"/>
+      <path fill="#fffadd" d="M22 72l76-33-15 39-26 9-3 20-29 12Zm77 19 21-10 10 6 28-17 39-9 10 28-32 3-21 33-24-6-7-13-18 1Zm108 15 17-11 6-22 23-8 7 42-49 18Z"/>
+      <path fill="none" stroke="#fff" stroke-width="5" d="m85 48 23 48 91 13 60-31m-239 42 78-40 57 11 90-41m-88 80 4-40-10-42m43-3 22 92"/>
+      <path fill="#0d86b9" opacity=".19" d="m105 47 67 15 12 72-75-17Z"/>
+      <path fill="none" stroke="#468ba1" stroke-width="1.3" d="m105 47 4 70m63-55 12 72"/>
+    </g>
+    <path d="M42 74l63-27 67 15 63-24 21 68-72 28-75-17-77 21Z" fill="none" stroke="#10578c" stroke-width="2"/>
+    <path d="M60 107q13-23 36-13t38 1q17-13 33-6t34-11" fill="none" stroke="#1662b6" stroke-width="3" stroke-dasharray="4 6"/>
+    <circle cx="60" cy="107" r="5" stroke="#1662b6" stroke-width="3" fill="white"/>
+    <ellipse cx="202" cy="80" rx="17" ry="5" fill="#125b87" opacity=".25"/>
+    <path d="M202 79q-25-25-25-43a25 25 0 1 1 50 0q0 18-25 43Z" fill="#c95732" stroke="#93422e" stroke-width="2"/>
+    <path d="M199 77q-24-25-24-42a24 24 0 1 1 48 0q0 17-24 42Z" fill="url(#pin)" stroke="#aa4e2e" stroke-width="2"/>
+    <circle cx="199" cy="35" r="10" fill="#fffaf1" stroke="#bd6038" stroke-width="2"/>
+    <path d="M181 34a18 18 0 0 1 16-17" fill="none" stroke="#ffeab9" stroke-width="3"/>
+    <g transform="translate(69 42) rotate(31)">
+      <circle r="24" fill="#1762a0" stroke="#125589" stroke-width="2"/>
+      <circle r="19" fill="#efffff" stroke="#6fc9ea" stroke-width="2"/>
+      <path fill="#ff824b" d="m0-17 6 17H-6Z"/><path d="M0 17 6 0H-6Z" fill="#1861a3"/>
+      <circle r="3" fill="#fff" stroke="#175583"/>
+    </g>
+    <path d="M130 26h12m-6-6v12m116 9h10m-5-5v10" stroke="#28b8a8" stroke-width="3"/>
+    <circle cx="33" cy="54" r="3.5" fill="#ff9657"/>
+  </g>
+</svg>

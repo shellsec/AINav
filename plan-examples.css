@@ -22,3 +22,38 @@
   .guide-actions a, .guide-actions button { font-size: .78rem; }
 }
 @media(max-width:420px) { .guide-photo { aspect-ratio: 2; } }
+
+/* Task diagrams have their own scale so the chart stays legible at narrow widths. */
+[data-visual] {
+  display: grid;
+  grid-template-columns: minmax(325px, 42%) minmax(0, 1fr);
+  align-items: center;
+  margin: 1rem 0 1.3rem;
+  border-radius: .95rem;
+  overflow: hidden;
+  background: linear-gradient(115deg, #092838, #10394b);
+  color: #f2fafe;
+}
+[data-visual]:empty { display: none; }
+.guide-graphic {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 0;
+  padding: .5rem;
+  background: radial-gradient(ellipse at 36% 15%, #12394a, #081f2f);
+}
+.guide-graphic svg { display: block; width: 100%; max-width: 430px; height: auto; font: 600 16px system-ui, "Microsoft YaHei", sans-serif; }
+[data-visual] .guide-copy { padding: 1.05rem clamp(1.1rem, 2vw, 1.95rem); }
+.guide-meta { display: block; font-size: .75rem; color: #9dd6e5; margin: 0 0 .35rem; font-weight: 600; }
+[data-visual] .guide-copy h2 { font-size: clamp(1.06rem, 1.6vw, 1.34rem); }
+[data-visual] .guide-copy p { margin: .4rem 0 .65rem; font-size: .9rem; line-height: 1.6; }
+[data-visual] .guide-actions a { display: inline-flex; align-items: center; min-height: 1.9rem; }
+[data-visual] .guide-actions a:focus-visible { outline: 2px solid #96efdd; outline-offset: 3px; }
+@media (max-width: 760px) {
+  [data-visual] { grid-template-columns: minmax(0, 1fr); }
+  [data-visual] .guide-copy { padding: .9rem 1rem; }
+  .guide-graphic { padding: .4rem .3rem; }
+  .guide-graphic svg { max-width: 390px; }
+  [data-visual] .guide-actions a { font-size: .82rem; min-height: 2.25rem; }
+}

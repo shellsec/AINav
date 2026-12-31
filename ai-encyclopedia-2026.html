@@ -60,6 +60,25 @@
     .ec-stats { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.65rem; }
     .ec-stats span { margin-right: 0.8rem; }
     .ec-stats .ec-warn { color: var(--warn); }
+    .ec-ranking { margin: 0 0 .75rem; padding: .55rem .95rem; background: var(--panel); border: 1px solid var(--border); border-radius: .65rem; }
+    .ec-rank-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; align-items: baseline; margin-bottom: .15rem; }
+    .ec-rank-head strong { font-size: .86rem; }
+    .ec-rank-head span { color: var(--muted); font-size: .75rem; font-weight: 400; }
+    .ec-rank-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,auto); grid-auto-flow: column; column-gap: clamp(1rem,4vw,4rem); }
+    .ec-rank-item { display: grid; grid-template-columns: minmax(0, min(46%,10rem)) 1fr 2.5em; align-items: center; gap: .65rem; min-height: 2rem; text-align: left; background: none; border: 0; border-radius: .25rem; padding: 0; color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; }
+    .ec-rank-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ec-rank-item b { text-align: right; font-variant-numeric: tabular-nums; }
+    .ec-rank-item i { height: .55rem; background: var(--border); border-radius: 3px; }
+    .ec-rank-item i::after { content: ""; display: block; width: var(--share); height: 100%; background: var(--accent); border-radius: inherit; }
+    .ec-rank-item:hover, .ec-rank-item[aria-pressed=true] { color: var(--accent); }
+    .ec-rank-item[aria-pressed=true] span { font-weight: bold; text-decoration: underline; text-underline-offset: .2em; }
+    .ec-rank-item[aria-pressed=true] i::after { background: var(--accent2); }
+    .ec-rank-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media(max-width: 740px) {
+      .ec-ranking { padding: .5rem .7rem; }
+      .ec-rank-list { grid-template-columns: minmax(0,1fr); grid-auto-flow: row; }
+      .ec-rank-item { gap: .5rem; min-height: 2.1rem; }
+    }
     .ec-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.85rem; margin-bottom: 0.65rem; font-size: 0.82rem; }
     .ec-controls label { display: inline-flex; gap: 0.3rem; align-items: center; cursor: pointer; }
     .ec-controls input[type=checkbox] { margin: 0; accent-color: var(--accent); }
@@ -185,6 +204,8 @@
         <a href="local-model-plan.html">本地模型</a>
         <a href="edge-model-plan.html">端侧模型</a>
         <a href="decision-model-plan.html">决策模型</a>
+        <a href="security-models.html">网络安全</a>
+        <a href="specialist-models.html">专用模型</a>
         <a href="low-filter-api-plan.html">低过滤API</a>
         <a href="coding-plan.html">编程套餐</a>
         <a href="agent-plan.html">Agent</a>
@@ -216,6 +237,13 @@
     <div class="ec-stats">
       <span>共 856 条</span><span>完全免费 196</span>
     </div>
+    <section class="ec-ranking" id="ecRanking" aria-labelledby="ecRankTitle" hidden>
+      <div class="ec-rank-head">
+        <strong id="ecRankTitle">按条目数选分类　<span lang="en">Top categories</span></strong>
+        <span>前 6 类 · 随搜索和免费条件更新</span>
+      </div>
+      <div class="ec-rank-list" id="ecRankList"></div>
+    </section>
     <div class="ec-controls" role="search" aria-label="筛选百科">
       <div class="ec-filter-wrap">
         <span class="ec-filter-icon" aria-hidden="true">🔍</span>
@@ -1200,23 +1228,62 @@
   var tableWrap = tbody.closest(".ec-table-wrap");
   var category = "";
   var filterTimer;
+  var ranking = document.getElementById("ecRanking");
+  var bars = document.getElementById("ecRankList");
+  // Keep the six leading categories, including the two tied in fifth in the initial archive.
+  function renderEcRanking(totals) {
+    var top = Array.from(totals).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
+    ranking.hidden = top.length === 0;
+    while (bars.children.length > top.length) bars.lastElementChild.remove();
+    top.forEach(function (pair, i) {
+      var bar = bars.children[i];
+      if (!bar) {
+        bar = document.createElement("button");
+        bar.type = "button";
+        bar.className = "ec-rank-item";
+        bar.setAttribute("aria-controls", "ecTbody");
+        bar.innerHTML = '<span></span><i aria-hidden="true"></i><b></b>';
+        bars.appendChild(bar);
+      }
+      bar.dataset.category = pair[0];
+      bar.title = pair[0] + " (" + pair[1] + ")";
+      bar.setAttribute("aria-pressed", String(category === pair[0]));
+      bar.style.setProperty("--share", (pair[1] / top[0][1] * 100) + "%");
+      bar.firstElementChild.textContent = pair[0];
+      bar.lastElementChild.textContent = pair[1];
+    });
+  }
+  bars.addEventListener("click", function (event) {
+    var bar = event.target.closest("button");
+    if (!bar) return;
+    var target = bar.dataset.category === category ? "" : bar.dataset.category;
+    catChips.forEach(function (chip) {
+      if (chip.dataset.category !== target) return;
+      chip.click();
+      chip.parentElement.scrollLeft = chip.offsetLeft - chip.parentElement.offsetLeft;
+    });
+  });
   function runEcFilter(updateUrl) {
     clearTimeout(filterTimer);
     var q = inp.value.trim();
     var terms = q ? q.toLowerCase().split(/\s+/) : [];
     var counts = new Map();
+    var totals = new Map();
     var visible = 0;
     allDataRows.forEach(function (row) {
       var cat = row.dataset.cat;
       var text = nameOnly.checked ? row.dataset.title.toLowerCase() : row.dataset.search;
-      var show = (!category || cat === category) && (!freeOnly.checked || row.hasAttribute("data-free"))
+      var matches = (!freeOnly.checked || row.hasAttribute("data-free"))
         && terms.every(function (term) { return text.includes(term); });
+      if (matches) totals.set(cat, (totals.get(cat) || 0) + 1);
+      var show = matches && (!category || cat === category);
       row.hidden = !show;
       if (show) {
         visible++;
         counts.set(cat, (counts.get(cat) || 0) + 1);
       }
     });
+    renderEcRanking(totals);
     catHeadings.forEach(function (heading) {
       var cat = heading.nextElementSibling.dataset.cat;
       var count = counts.get(cat);

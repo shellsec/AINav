@@ -98,6 +98,38 @@ h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.35; letter-spacing: -
 .panel { padding-top: 1.2rem; padding-bottom: 1.1rem; }
 .requirements { font-size: .91rem; color: var(--sub); }
 .requirements strong, aside strong { margin-right: .65rem; color: var(--text); }
+#model-guide { margin-top: 1.15rem; font-size: .9rem; overflow-wrap: anywhere; }
+.lu-devices { display: flex; gap: .3rem; margin: .6rem 0; flex-wrap: wrap; }
+.lu-devices button { font-size: .86rem; font-weight: 600; border-radius: .5rem; padding: .5rem .35rem; flex: 1 0 4.25rem; border: 1px solid var(--line); }
+.lu-devices button:hover { border-color: var(--teal); }
+.lu-devices [aria-pressed="true"] { background: #076e71; color: white; border-color: #076e71; }
+#lu-trial { padding: .8rem 1rem; background: var(--mint); border-radius: .55rem; }
+#lu-trial strong, .lu-row > span, .lu-bench strong { color: var(--teal); }
+#lu-trial p { margin-top: .25rem; }
+.lu-note, .lu-row p, .lu-bench p, #lu-trial p + p { color: var(--sub); font-size: .85rem; }
+.lu-note { margin: .65rem 0; }
+#model-guide details { border-top: 1px solid var(--line); }
+#lu-order { margin-top: .5rem; font-size: .9rem; overflow-wrap: anywhere; border-block: 1px solid var(--line); }
+#lu-order h4 { margin: 1rem 0 .3rem; }
+.lu-code { font-size: .86rem; background: var(--wash); white-space: pre-wrap; padding: .75rem; margin: .55rem 0; border-radius: .5rem; }
+#lu-order button { min-height: 2rem; font-weight: 650; }
+#lu-order summary, #model-guide summary { cursor: pointer; padding: .67rem .12rem; font-weight: 650; }
+#lu-order summary:hover, #model-guide summary:hover { color: var(--teal); }
+#lu-order summary small, #model-guide summary small { float: right; margin-top: .12rem; font-weight: 500; color: var(--sub); }
+.lu-row { display: grid; grid-template-columns: 7rem 1fr; gap: .25rem .65rem; padding: .62rem .7rem; }
+.lu-row:nth-of-type(odd), .lu-bench { background: var(--wash); border-radius: .5rem; }
+.lu-row > span { font-size: .85rem; font-weight: 600; }
+.lu-bench { padding: .8rem 1rem; }
+.lu-bench strong { margin-right: .35rem; }
+.lu-bench p { margin-top: .25rem; }
+#model-guide .sources { margin: .6rem 0 .85rem; gap: .35rem 1.1rem; }
+@media (max-width: 530px) {
+  .lu-row { grid-template-columns: 1fr; }
+  .lu-devices { gap: .22rem; }
+  .lu-devices button { padding: .6rem 0; font-size: .78rem; flex-basis: 3.05rem; }
+  #model-guide .sources { gap: 0 .8rem; }
+  #lu-order summary small { display: none; }
+}
 .steps-head { margin: 1.25rem 0 .4rem; }
 h3 { font-size: 1.14rem; }
 #progress { color: var(--teal); font-weight: 650; font-size: .84rem; }

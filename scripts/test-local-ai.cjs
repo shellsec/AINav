@@ -83,6 +83,35 @@ test('a single-tool export keeps individual checkmarks and privacy references', 
   }
 });
 
+test('Locally Uncensored is searchable by model and exports the selected hardware trial', () => {
+  const tool = byId.get('locally-uncensored');
+  const { devices, groups, result, links, order } = require('../local-lu-guide.js');
+  for (const q of ['LU Engine', 'heretic', 'S2V Q4', 'LTX 2.5', 'Qwen-Image 2.1']) {
+    assert.ok(filterTools({ q, platform: 'win', category: 'inference' }).includes(tool), q);
+  }
+  assert.deepEqual(devices.map(d => d.label), ['纯 CPU', '8 GB', '12 GB', '16 GB', '24 GB']);
+  for (const [i, d] of devices.entries()) {
+    const doc = markdown([tool], undefined, () => [true], i);
+    assert.ok(doc.includes(d.title) && doc.includes(d.plan) && doc.includes(d.check));
+    assert.ok(doc.includes(result) && doc.includes('非商用') && doc.includes('峰值内存'));
+    assert.ok(doc.includes('- [x] ' + tool.steps[0]));
+    assert.ok(doc.includes(order.prompt) && doc.includes('POST /chat/completions'));
+    const codeBlocks = [...doc.matchAll(/```json\n([\s\S]+?)\n```/g)].map(m => JSON.parse(m[1]));
+    assert.deepEqual(codeBlocks, [order.expected, order.body]);
+    assert.equal(order.body.messages[0].content, order.prompt);
+    for (const group of groups) for (const [, name] of group.rows) assert.ok(doc.includes(name), name);
+    for (const [href] of [...links, ...groups.flatMap(g => g.links)]) {
+      const url = new URL(href, 'https://aiv123.com/');
+      assert.ok(doc.includes(url.href));
+      if (url.hostname === 'github.com') assert.ok(url.pathname.startsWith('/' + tool.repo + '/blob/' + tool.version + '/'));
+      if (url.hostname === 'aiv123.com') assert.ok(read(url.pathname.slice(1)).includes('id="' + url.hash.slice(1) + '"'));
+    }
+  }
+  assert.ok(!markdown([byId.get('strata')], undefined, () => []).includes(result));
+  assert.match(read('local-model-plan.html'), /local-ai\.html\?tool=locally-uncensored/);
+  assert.match(read('local-ai.html'), /local-lu-guide\.js[^>]+>[\s\S]*local-ai\.js/);
+});
+
 test('each stack exports ordered checklists with per-tool progress and sources', () => {
   assert.ok(stacks.length);
   assert.equal(new Set(ids(stacks)).size, stacks.length);

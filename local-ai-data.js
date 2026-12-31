@@ -1,6 +1,6 @@
 // Shared by the static guide (including file://) and the homepage builder. Dates are UTC.
 const localCatalog = {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "categories": {
     "inference": "模型推理",
     "server": "服务部署",
@@ -119,6 +119,34 @@ const localCatalog = {
       "guide": "https://github.com/Niko1221/Strata/blob/main/docs/lang/README.zh-CN.md",
       "privacyUrl": "https://github.com/Niko1221/Strata/blob/main/docs/SAFETY.md",
       "added": "2026-12-29"
+    },
+    {
+      "id": "locally-uncensored",
+      "title": "Locally Uncensored",
+      "category": "inference",
+      "repo": "PurpleDoubleD/locally-uncensored",
+      "version": "v3.1.9",
+      "date": "2026-12-23",
+      "platforms": [
+        "win",
+        "linux",
+        "mac"
+      ],
+      "method": "桌面应用",
+      "subtitle": "按显存挑模型，用一个桌面应用拆订单、看图、做视频，也能连接已有的本地引擎",
+      "en": "Choose models for your hardware, chat, code and create images or video from one desktop app.",
+      "requires": "Windows 10/11 x64、Linux 或 Apple 芯片的 macOS 14+（测试版）。纯 CPU 可试小模型对话。下方显存建议针对 Windows / Linux 的独显工作流。",
+      "steps": [
+        "从版本页选对应系统的安装包。向导发现本机 Ollama 或 LM Studio 时可直接复用，也可选内置 LU Engine。",
+        "先只下载一个模型。确认当前提供方为本机，关闭联网搜索和工具执行，用脱敏订单做离线测试。",
+        "输入「399 元，周五前交 3 张收音机主图」，要求只返回 JSON，列出预算、期限、交付物、待确认项。看它能否追问尺寸和素材授权，不编造产品参数。",
+        "换 10 条订单，记录字段全对的条数、耗时和峰值内存。有独显再到 Create 检查 ComfyUI，用同一张自有产品图试做短镜头。"
+      ],
+      "privacy": "下载模型需要联网。LU Labs Cloud、远程引擎和部分在线编辑功能会向外发送输入。处理客户素材前先核对实际提供方和授权。",
+      "aliases": "模型管理器 LU Engine 本地工作室 GGUF ComfyUI Heretic Abliterated Uncensored Qwen4 Noct Q S2V FramePack 口播",
+      "guide": "https://locallyuncensored.com/guide/first-start/",
+      "privacyUrl": "https://github.com/PurpleDoubleD/locally-uncensored/blob/v3.1.9/README.md#optional-lu-labs-cloud",
+      "added": "2026-12-31"
     },
     {
       "id": "llmfit",

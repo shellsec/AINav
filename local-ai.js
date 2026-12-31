@@ -22,7 +22,7 @@
       if (platform && !t.platforms.includes(platform)) return false;
       if (method && method !== t.method) return false;
       const text = [t.title, t.aliases, t.subtitle, t.en, t.requires, t.method,
-        categories[t.category], environments(t), t.repo].join(" ").toLowerCase();
+        categories[t.category], environments(t), t.repo, hasGuide(t) ? guideTerms : ""].join(" ").toLowerCase();
       return words.every(w => text.includes(w));
     });
     if (sort === "date") results.sort((a, b) => b.date.localeCompare(a.date));
@@ -30,7 +30,33 @@
     return results;
   }
 
-  function markdown(items, stack, progress) {
+  const lu = typeof module !== "undefined" ? require("./local-lu-guide.js") : globalThis.luGuide;
+  const hasGuide = t => lu && t.id === "locally-uncensored";
+  const guideTerms = lu ? lu.groups.flatMap(g => g.rows.map(row => row[1])).join(" ") : "";
+
+  function modelNotes(device) {
+    const links = rows => rows.map(([url, title]) =>
+      `[${title}](${new URL(url, "https://aiv123.com/")})`).join(" · ");
+    const d = lu.devices[device] || lu.devices[0];
+    const lines = [`### 试跑建议 · ${d.label} · ${d.title}`, "", d.plan, "", d.check, "",
+      "| 版本与量化 | 输入与规格 | 首次 / 再次耗时 | 峰值内存 / 显存 | 通过 / 总数 |",
+      "|---|---|---|---|---|", "| | | | | |", "",
+      "### 选型参考", "", lu.notice, ""];
+    for (const g of lu.groups) {
+      lines.push(`#### ${g.title} · ${g.unit}`, "");
+      for (const [size, name, hint] of g.rows) lines.push(`- **${name}**（${size}）　${hint}`);
+      lines.push("", g.note, "", links(g.links), "");
+    }
+    const { order } = lu;
+    lines.push("### 项目作者实测", "", lu.result, "", links(lu.links), "",
+      "### 试拆 399 元收音机订单", "", order.prompt, "",
+      order.review, "", "```json", JSON.stringify(order.expected, null, 2), "```", "",
+      "### 通过 n8n 调用本机模型", "", order.api, "",
+      "```json", JSON.stringify(order.body, null, 2), "```", "", links(order.links), "");
+    return lines;
+  }
+
+  function markdown(items, stack, progress, device = 0) {
     const lines = [`# ${stack ? stack.name : items[0].title}部署清单`, "",
       `AINav · 资料核对于 ${checked}，所列日期为版本发布日（UTC）。`, ""];
     if (stack) lines.push(stack.note, "");
@@ -38,6 +64,7 @@
       lines.push(`## ${t.title}`, "", t.subtitle, "", `适用环境　${environments(t)}`,
         "", `运行条件　${t.requires}`, "", `[项目主页](${repo(t)}) · [安装说明](${guide(t)}) · [${t.version}，${t.date}](${release(t)})`, "");
       t.steps.forEach((step, i) => lines.push(`- [${progress(t)[i] ? "x" : " "}] ${step}`));
+      if (hasGuide(t)) lines.push("", ...modelNotes(device));
       lines.push("", `数据去向　${t.privacy}` + (t.privacyUrl ? ` [官方说明](${t.privacyUrl})` : ""), "");
     }
     return lines.join("\n");
@@ -145,6 +172,42 @@
     if (update) writeUrl();
   }
 
+  let device = 0;
+  const modelLinks = rows => `<div class="sources">${rows.map(([url, label]) =>
+      url.startsWith("https://") ? external(url, label) : `<a href="${escape(url)}">${escape(label)} →</a>`
+    ).join("")}</div>`;
+  function renderModels() {
+    $("model-guide").innerHTML = `
+      <h3 id="which-model">我的机器先跑什么？</h3>
+      <div class="lu-devices" role="group" aria-label="选择设备或独立显存">
+        ${lu.devices.map((d, i) => `<button type="button" data-device="${i}" aria-controls="lu-trial">${escape(d.label)}</button>`).join("")}
+      </div>
+      <div id="lu-trial" aria-live="polite" aria-atomic="true"></div>
+      <p class="lu-note">${escape(lu.notice)}</p>
+      ${lu.groups.map(g => `<details>
+        <summary>${escape(g.title)} <small>${escape(g.unit)}</small></summary>
+        ${g.rows.map(([size, name, hint]) => `<div class="lu-row">
+          <span>${escape(size)}</span><div><strong>${escape(name)}</strong><p>${escape(hint)}</p></div>
+        </div>`).join("")}
+        <p class="lu-note">${escape(g.note)}</p>${modelLinks(g.links)}
+      </details>`).join("")}
+      <div class="lu-bench"><strong>项目作者实测</strong> ${escape(lu.result)}
+        <p>此配置按非商用研究许可使用。本站未复测，不能直接套用到改图或社区版。</p>
+      </div>${modelLinks(lu.links)}`;
+    const group = $("model-guide").querySelector(".lu-devices");
+    function select(i) {
+      device = i;
+      const d = lu.devices[i];
+      for (const el of group.children) el.setAttribute("aria-pressed", String(Number(el.dataset.device) === i));
+      $("lu-trial").innerHTML = `<strong>${escape(d.title)}</strong><p>${escape(d.plan)}</p><p>${escape(d.check)}</p>`;
+    }
+    group.onclick = event => {
+      const button = event.target.closest("[data-device]");
+      if (button) select(Number(button.dataset.device));
+    };
+    select(device);
+  }
+
   function renderDetail() {
     const t = selected;
     for (const button of $("results").children) button.setAttribute("aria-pressed", String(button.dataset.id === t?.id));
@@ -163,11 +226,25 @@
       </div>
       <div class="panel">
         <p class="requirements"><strong>运行条件</strong>${escape(t.requires)}</p>
+        ${hasGuide(t) ? `<section id="model-guide" aria-labelledby="which-model"></section>` : ""}
         <div class="steps-head"><h3>部署清单</h3><span id="progress" role="status"></span>
           <button id="download" class="primary">${icon("download")}下载清单</button></div>
         <div class="steps">${t.steps.map((s, i) => `<label>
           <input type="checkbox" data-index="${i}" ${progress(t)[i] ? "checked" : ""}>
           <span>${escape(s)}</span></label>`).join("")}</div>
+        ${hasGuide(t) ? `<details id="lu-order">
+          <summary>试拆 399 元收音机订单 <small>提示词与 n8n</small></summary>
+          <p>把这段话发给本机对话模型，先看它会追问什么。</p>
+          <p class="lu-code" id="lu-prompt">${escape(lu.order.prompt)}</p>
+          <button type="button" class="link" data-copy="lu-prompt">复制拆单提示词</button>
+          <pre class="lu-code">${escape(JSON.stringify(lu.order.expected, null, 2))}</pre>
+          <p>${escape(lu.order.review)}</p>
+          <h4>通过 n8n 调用本机模型</h4>
+          <p>${escape(lu.order.api)}</p>
+          <pre class="lu-code" id="lu-body">${escape(JSON.stringify(lu.order.body, null, 2))}</pre>
+          <button type="button" class="link" data-copy="lu-body">复制请求正文</button>
+          ${modelLinks(lu.order.links)}
+        </details>` : ""}
         <aside>${icon("shield")}<div><strong>数据去向</strong>${escape(t.privacy)}
           ${t.privacyUrl ? external(t.privacyUrl, "官方说明") : ""}</div></aside>
         <div class="sources">${external(guide(t), "安装说明")}
@@ -176,6 +253,27 @@
           ${examples[t.id] ? `<a href="local-hardware.html?gpu=${examples[t.id][0]}&amp;model=${examples[t.id][1]}">${examples[t.id][2]}</a>` : ""}</div>
         <div class="footnote"><span id="saved"></span><button class="link" id="go-list">返回工具列表</button></div>
       </div>`;
+    if (hasGuide(t)) {
+      renderModels();
+      $("lu-order").onclick = async event => {
+        const button = event.target.closest("[data-copy]");
+        if (!button) return;
+        const block = $(button.dataset.copy);
+        const label = button.textContent;
+        button.disabled = true;
+        try {
+          await navigator.clipboard.writeText(block.textContent);
+          button.textContent = "已复制";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(block);
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+          button.textContent = "已选中，请手动复制";
+        }
+        setTimeout(() => { button.textContent = label; button.disabled = false; }, 2200);
+      };
+    }
     $("download").onclick = () => download([t]);
     $("go-list").onclick = () => {
       $("results").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
@@ -192,7 +290,7 @@
   }
 
   function download(items, group) {
-    const file = new Blob([markdown(items, group, progress)], { type: "text/markdown;charset=utf-8" });
+    const file = new Blob([markdown(items, group, progress, device)], { type: "text/markdown;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(file);
     a.download = "AINav-" + (group || items[0]).id + ".md";

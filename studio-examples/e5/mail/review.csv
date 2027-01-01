@@ -1,0 +1,21 @@
+﻿编号,模拟主题,模拟正文,业务需优先,模型分差,模型标记,附加规则命中,综合队列
+M01,Clay samples,Do you have the blue cup available for a photo shoot?,0,-9.13983,0,,常规复核
+M02,Concern about invoice,A customer reported suspected impersonation in an invoice thread.,1,-3.35351,0,impersonation,优先复核
+M03,Return request,One cup arrived with a broken handle. Can we get a replacement?,0,-6.14902,0,,常规复核
+M04,Brand report,The caller said a fake store was using our trade name.,1,4.75427,1,fake,优先复核
+M05,Order recap,We counted twenty mugs at the studio yesterday.,0,-8.60481,0,,常规复核
+M06,Service complaint,Our buyer reported an unexpected change to the beneficiary on a receipt.,1,0.21456,1,,优先复核
+M07,New colour,Will there be a smaller mug in the spring collection?,0,-5.97408,0,,常规复核
+M08,Refund ticket,The support team recorded a fraud complaint about a refund.,1,-2.77476,0,fraud,优先复核
+M09,Printing costs,What is the minimum quantity for custom packaging?,0,-6.5104,0,,常规复核
+M10,Safety concern,A buyer thinks a message signed by the shop was forged.,1,-1.81779,0,forged,优先复核
+M11,Invoice copy,Could you send a second copy of our April invoice?,0,-9.52564,0,,常规复核
+M12,Meeting,Monday afternoon works for the catalogue review.,0,-10.00778,0,,常规复核
+M13,Ticket follow up,The shop owner confirmed a report of a counterfeit support account.,1,4.03951,1,counterfeit,优先复核
+M14,Safety training,The staff fraud prevention workshop starts next week.,0,-0.095,0,fraud,优先复核
+M15,Stock check,Are the orange gift boxes still in stock?,0,-6.64235,0,,常规复核
+M16,Buyer concern,The customer reported a suspicious message about their shipment.,1,0.26831,1,suspicious,优先复核
+M17,Callback,The parcel arrived. Thank you for checking.,0,-5.41393,0,,常规复核
+M18,Workshop,Will the ceramics course include a glazing demo?,0,-7.07539,0,,常规复核
+M19,Ticket handover,A buyer reported an unknown sender posing as our supplier.,1,3.52474,1,posing as,优先复核
+M20,Packaging,Can we use recycled cartons for the next shipment?,0,-9.69885,0,,常规复核

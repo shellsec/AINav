@@ -1,0 +1,11 @@
+﻿编号,虚构原文,标注片段,模型遮盖草稿,完整覆盖数,标注数,多遮非空字符
+R01,Reviewer Mina Alder sent the receipt from mina@example.org.,Mina Alder / mina@example.org,Reviewer███████████ sent the receipt from█████████████████.,2,2,0
+R02,"For the pending approval, contact Drew Cove at 202-555-0125.",Drew Cove / 202-555-0125,"For the pending approval, contact██████████ at ████████████.",2,2,0
+R03,交接人林小溪已提交留存记录，邮箱 creek@example.com。,林小溪 / creek@example.com,交接人███已提交留存记录，邮箱██████████████████。,2,2,0
+R04,Receipt filed by Kai Harbor. Phone: +1 202-555-0137.,Kai Harbor / +1 202-555-0137,Receipt filed by███████████. Phone:████████████████.,2,2,0
+R05,负责人程雨舟尚未补交材料，请联系 boat@example.net。,程雨舟 / boat@example.net,负责人█████████，请联系█████████████████。,2,2,6
+R06,"Contact: Rue Alder, rue@example.com, 202-555-0184.",Rue Alder / rue@example.com / 202-555-0184,"Contact:██████████,████████████████, ████████████.",3,3,0
+R07,培训签到表由叶小舟整理，回拨电话 202-555-0107。,叶小舟 / 202-555-0107,培训签到表由███整理，回拨电话 ████████████。,2,2,0
+R08,Morgan Clearwater filed the index. Contact index@example.org for changes.,Morgan Clearwater / index@example.org,█████████████████ filed the index. Contact index@example.org for changes.,1,2,0
+R09,交接备注已登记，等待补件。,,交接备注已登记，等待补件。,0,0,0
+R10,The review receipt was filed with the control owner.,,The review receipt was filed with the control owner.,0,0,0

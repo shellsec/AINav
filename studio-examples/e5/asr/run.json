@@ -1,0 +1,28 @@
+{
+  "started": "2027-01-01T08:43:10.331+08:00",
+  "finished": "2027-01-01T08:43:15.718+08:00",
+  "seconds": 5.387487,
+  "stages": {
+    "imports": 1.217559,
+    "load": 3.312645,
+    "prepare": 0.077252,
+    "infer": 0.776758,
+    "score_export": 0.003182
+  },
+  "model": "iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-onnx",
+  "file": "model_quant.onnx",
+  "onnxruntime": "1.20.1",
+  "provider": "CPUExecutionProvider",
+  "threads": 8,
+  "audioSeconds": 30.0,
+  "cueSeconds": 18.871,
+  "segments": 6,
+  "matched": 1,
+  "edits": 10,
+  "characters": 64,
+  "cer": 0.15625,
+  "timecodes": "supplied",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "sha256": "c3a06538f867c8e3d9bb9c9e1b44b126a50d732862f6c428b1b5896ee9be65c5"
+}

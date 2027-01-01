@@ -1,2 +1,3 @@
 # Preserve the exact bytes of the measured delivery and its run records.
 studio-examples/radio-run/** -text
+studio-examples/e5/** -text

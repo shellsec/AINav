@@ -1,0 +1,100 @@
+#cpu-runs { position:relative; margin-bottom:1.65rem; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+#cpu-runs > .fine,.e5-research > .fine { margin-top:.62rem }
+#cpu-runs > .e5-anchor { position:absolute; top:0; left:0 }
+.e5-revisit { display:block; font-size:.84rem; margin:.2rem 0 .5rem }
+.e5-other,#e5-detail { font-size:.91rem }
+#e5-tabs,.e5-layout,.e5-delivery,.e5-metrics,.e5-fields,.e5-cost,.e5-tiles,.e5-pii { display:grid; gap:.75rem }
+#e5-tabs { grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; margin:1.25rem 0 .9rem }
+#e5-tabs button { display:flex; align-items:center; justify-content:space-between; gap:.4rem; flex-wrap:wrap; padding:.85rem 1rem; border-radius:12px }
+#e5-tabs small { font-size:.82rem; font-weight:500 }
+#e5-tabs button[aria-pressed=true] small { color:#cefff0 }
+.e5-order { font-size:1.02rem; font-weight:650; margin:1.3rem 0 1rem; padding-left:.8rem; border-left:4px solid var(--teal) }
+.e5-layout { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(1.1rem,3vw,2.4rem); align-items:start }
+.e5-record,.e5-quote { min-width:0 }
+.e5-record h3 { font-size:1.58rem; color:var(--teal) }
+.e5-record small,.e5-quote small { font-size:.82rem; color:var(--sub); font-weight:500 }
+.e5-record .fine { margin-top:.6rem }
+.e5-record .lab-top a,.e5-downloads,.e5-delivery a { font-size:.85rem }
+.e5-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); margin:1rem 0; font-size:.82rem; color:var(--sub) }
+.e5-metrics > div { padding-left:.8rem; border-left:2px solid var(--line) }
+.e5-metrics b { display:block; font-size:clamp(1.18rem,2vw,1.55rem); color:var(--ink); line-height:1.24 }
+.e5-sample { padding:1rem 1.15rem; border-radius:12px; background:var(--soft); font-size:.86rem; color:var(--sub) }
+.e5-sample p { margin-top:.6rem }
+.e5-sample details p { margin:0 0 .5rem }
+.e5-sample summary { padding:.53rem 0; font-size:.86rem }
+.e5-legend { font-weight:650; color:var(--ink); margin-bottom:.5rem }
+.e5-sample strong { color:var(--teal) }
+.e5-legend span,.e5-bar span,.e5-sample p span { color:var(--amber) }
+.e5-bar { display:grid; grid-template-columns:3.2rem minmax(0,1fr) 3.6rem 3.6rem; gap:.4rem; line-height:1.85; align-items:center; text-align:right }
+.e5-bar b { font-weight:500; text-align:left }
+.e5-bar u,.e5-time b { display:block; background:var(--teal); height:6px; border-radius:3px }
+.e5-bar u + u { background:var(--amber); margin-top:3px }
+.e5-sample audio { display:block; width:100%; height:36px; margin:.5rem 0 .1rem }
+.e5-tiles,.e5-pii { gap:.32rem; grid-template-columns:repeat(10, minmax(0,1fr)); margin:.2rem 0 .6rem }
+.e5-tiles b,.e5-pii div { text-align:center; border-radius:6px; font-size:.8rem; padding:.45rem 0 }
+.e5-pii { grid-template-columns:repeat(5,minmax(0,1fr)) }
+.e5-pii b { display:block; font-size:.95rem }
+.e5-key { display:flex; flex-wrap:wrap; gap:.2rem .75rem; font-size:.79rem }
+.e5-key i { display:inline-block; width:.65rem; height:.65rem; margin-right:.3rem; border-radius:2px }
+.e5-sample .hit { color:white; background:#006b65 }
+.e5-sample .fix { color:white; background:#4c6399 }
+.e5-sample .flag { color:white; background:#a54508 }
+.e5-sample .other { color:var(--sub); background:var(--paper); box-shadow:inset 0 0 0 1px var(--line) }
+.e5-sample .clean { color:var(--teal); background:var(--mint) }
+.e5-warning { margin:.8rem 0; font-size:.86rem; color:var(--amber) }
+.e5-downloads { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; margin:1rem 0 }
+.e5-downloads .primary { padding:.55rem .85rem }
+.e5-time > div { display:grid; grid-template-columns:7.2rem 1fr 4.8rem; align-items:center; text-align:right; gap:.35rem; font-size:.8rem; line-height:2 }
+.e5-time span:first-child { text-align:left }
+.e5-time i { background:var(--soft); border-radius:5px }
+.e5-time b { min-width:1px }
+.e5-time p { margin-bottom:.6rem }
+.e5-quote { padding:1.2rem 1.35rem; background:var(--soft); border-radius:14px }
+.e5-quote details { margin-top:.8rem }
+.e5-quote details p { margin-bottom:.55rem }
+.e5-fields { grid-template-columns:repeat(2,minmax(0,1fr)); margin:.8rem 0 }
+.e5-fields input { display:block; width:100%; min-width:0; padding:.5rem .6rem; margin-top:.2rem; font-size:1rem; font-weight:650 }
+.e5-fields label,.e5-cost,.e5-balance { font-size:.85rem }
+#e5-export { padding:.5rem .75rem; margin:.85rem .65rem 0 0; color:var(--teal); font-size:.85rem }
+.e5-balance { padding:.85rem 1rem; display:flex; gap:.65rem; flex-wrap:wrap; justify-content:space-between; color:var(--teal); background:var(--mint); border-radius:10px }
+.e5-balance.e5-loss { color:var(--amber); background:var(--warm) }
+.e5-balance b { display:block; font-weight:750; font-size:1.32rem; line-height:1.4 }
+.e5-balance > div:last-child { color:var(--ink) }
+.e5-cost { margin:.85rem 0 .6rem; grid-template-columns:minmax(0,1fr) auto; gap:.25rem .6rem; color:var(--sub) }
+.e5-cost b,.e5-cost strong:last-child { text-align:right }
+.e5-cost strong { color:var(--ink); padding-top:.3rem }
+.e5-delivery { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; padding:1.2rem 0 .6rem; border-top:1px solid var(--line); margin-top:1.1rem }
+.e5-delivery p { margin:.4rem 0; color:var(--sub) }
+.e5-delivery b { color:var(--ink); font-size:.98rem }
+.e5-research { margin-bottom:1.65rem }
+.e5-research .flow { margin:1rem 0; align-items:stretch }
+@media (max-width:940px) {
+  .e5-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem }
+  .e5-tiles { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .e5-sample,.e5-quote { padding:1rem }
+  .e5-metrics { gap:.25rem }
+  .e5-metrics > div { padding-left:.36rem }
+  .e5-delivery { gap:1rem }
+}
+@media (max-width:800px) {
+  .e5-layout,.e5-delivery { grid-template-columns:minmax(0,1fr) }
+  .e5-delivery { gap:.68rem }
+  #e5-tabs { gap:.4rem }
+  #e5-tabs button { justify-content:center; text-align:center; padding:.7rem .35rem; font-size:.9rem }
+  .e5-time summary { padding-bottom:.1rem }
+}
+@media (max-width:520px) {
+  .e5-metrics,.e5-record .lab-top a,.e5-downloads { font-size:.79rem }
+  #e5-tabs button { font-size:.83rem; gap:.25rem; padding:.65rem .1rem }
+  #e5-tabs small { display:block; width:100%; font-size:.76rem }
+  .e5-bar { grid-template-columns:2.8rem 1fr 2.9rem 2.9rem; font-size:.77rem }
+  .e5-record h3 { font-size:1.38rem }
+  .e5-quote,.e5-sample { padding:.8rem }
+  .e5-record .lab-top { gap:.2rem .6rem }
+  .e5-metrics b { font-size:clamp(.9rem,4.3vw,1.15rem) }
+  .e5-pii div,.e5-pii b { font-size:.75rem }
+  .e5-balance { padding:.65rem }
+  .e5-balance b { font-size:1.12rem }
+  .e5-downloads { gap:.6rem }
+  .e5-fields { gap:.5rem }
+}

@@ -1,0 +1,199 @@
+{
+  "model": "amazon/chronos-3-tiny",
+  "device": "cpu",
+  "dtype": "float32",
+  "seed": 270101,
+  "synthetic": true,
+  "started": "2027-01-01T08:43:17.450+08:00",
+  "threads": 8,
+  "steps": [
+    {
+      "id": "input",
+      "name": "生成并导出 252 条模拟日销量",
+      "started": "2027-01-01T08:43:17.450+08:00",
+      "ended": "2027-01-01T08:43:17.451+08:00",
+      "seconds": 0.001693
+    },
+    {
+      "id": "imports",
+      "name": "初始化 PyTorch 与 Chronos",
+      "started": "2027-01-01T08:43:17.451+08:00",
+      "ended": "2027-01-01T08:43:24.518+08:00",
+      "seconds": 7.066897
+    },
+    {
+      "id": "load",
+      "name": "读取本地权重并加载 CPU 模型",
+      "started": "2027-01-01T08:43:24.518+08:00",
+      "ended": "2027-01-01T08:43:24.713+08:00",
+      "seconds": 0.194475
+    },
+    {
+      "id": "forecast",
+      "name": "四次逐周预测与基线配对",
+      "started": "2027-01-01T08:43:24.713+08:00",
+      "ended": "2027-01-01T08:43:24.933+08:00",
+      "seconds": 0.22006
+    },
+    {
+      "id": "export",
+      "name": "核算误差并生成交付文件",
+      "started": "2027-01-01T08:43:24.933+08:00",
+      "ended": "2027-01-01T08:43:24.935+08:00",
+      "seconds": 0.002524
+    }
+  ],
+  "apiCostCny": 0,
+  "python": "3.13.5",
+  "libraries": {
+    "torch": "2.9.1",
+    "chronos-forecasting": "3.0.0",
+    "transformers": "5.7.0",
+    "numpy": "2.3.1",
+    "pandas": "2.3.3"
+  },
+  "windows": [
+    {
+      "week": 9,
+      "historyDays": 56,
+      "historyEnd": "2026-11-29",
+      "firstDay": "2026-11-30",
+      "lastDay": "2026-12-06",
+      "seconds": 0.063235
+    },
+    {
+      "week": 10,
+      "historyDays": 63,
+      "historyEnd": "2026-12-06",
+      "firstDay": "2026-12-07",
+      "lastDay": "2026-12-13",
+      "seconds": 0.050511
+    },
+    {
+      "week": 11,
+      "historyDays": 70,
+      "historyEnd": "2026-12-13",
+      "firstDay": "2026-12-14",
+      "lastDay": "2026-12-20",
+      "seconds": 0.050909
+    },
+    {
+      "week": 12,
+      "historyDays": 77,
+      "historyEnd": "2026-12-20",
+      "firstDay": "2026-12-21",
+      "lastDay": "2026-12-27",
+      "seconds": 0.054467
+    }
+  ],
+  "overall": {
+    "count": 84,
+    "actual": 1993,
+    "modelAbs": 290.0,
+    "baselineAbs": 358,
+    "wapePct": 14.550928248871049,
+    "baselineWapePct": 17.962870045158052,
+    "deltaPp": 3.4119417962870044
+  },
+  "bySku": [
+    {
+      "sku": "ORANGE",
+      "name": "带叶小蜜橘",
+      "count": 28,
+      "actual": 1027,
+      "modelAbs": 161.0,
+      "baselineAbs": 215,
+      "wapePct": 15.676728334956183,
+      "baselineWapePct": 20.934761441090554,
+      "deltaPp": 5.258033106134372
+    },
+    {
+      "sku": "PEAR",
+      "name": "青皮香梨",
+      "count": 28,
+      "actual": 440,
+      "modelAbs": 69.0,
+      "baselineAbs": 78,
+      "wapePct": 15.681818181818182,
+      "baselineWapePct": 17.727272727272727,
+      "deltaPp": 2.0454545454545454
+    },
+    {
+      "sku": "PEACH",
+      "name": "软心蜜桃",
+      "count": 28,
+      "actual": 526,
+      "modelAbs": 60.0,
+      "baselineAbs": 65,
+      "wapePct": 11.406844106463879,
+      "baselineWapePct": 12.357414448669202,
+      "deltaPp": 0.9505703422053232
+    }
+  ],
+  "byWeek": [
+    {
+      "week": 9,
+      "count": 21,
+      "actual": 466,
+      "modelAbs": 53.0,
+      "baselineAbs": 54,
+      "wapePct": 11.373390557939913,
+      "baselineWapePct": 11.587982832618026,
+      "deltaPp": 0.2145922746781116
+    },
+    {
+      "week": 10,
+      "count": 21,
+      "actual": 483,
+      "modelAbs": 54.0,
+      "baselineAbs": 67,
+      "wapePct": 11.180124223602485,
+      "baselineWapePct": 13.871635610766045,
+      "deltaPp": 2.691511387163561
+    },
+    {
+      "week": 11,
+      "count": 21,
+      "actual": 558,
+      "modelAbs": 112.0,
+      "baselineAbs": 117,
+      "wapePct": 20.07168458781362,
+      "baselineWapePct": 20.967741935483872,
+      "deltaPp": 0.8960573476702509
+    },
+    {
+      "week": 12,
+      "count": 21,
+      "actual": 486,
+      "modelAbs": 71.0,
+      "baselineAbs": 120,
+      "wapePct": 14.609053497942387,
+      "baselineWapePct": 24.691358024691358,
+      "deltaPp": 10.08230452674897
+    }
+  ],
+  "ended": "2027-01-01T08:43:24.935+08:00",
+  "wallSeconds": 7.486046,
+  "activeSeconds": 7.485649,
+  "inferenceSeconds": 0.219122,
+  "exclusions": "环境安装、下载、外层 Python 进程启动与退出、校验值、计时记录写入、压缩和人工复核",
+  "files": {
+    "predictions.csv": {
+      "bytes": 6936,
+      "sha256": "9439a268b52e7e3c3d2a2818b87e4562ee18361ce2a3395bbffbd65b36ac97d1"
+    },
+    "README.md": {
+      "bytes": 1542,
+      "sha256": "4ac5a5310d0d2c057077f28c64e34e33f9a5a43ef3588236682e84e135655684"
+    },
+    "sales.csv": {
+      "bytes": 11449,
+      "sha256": "35849432fb793f9328c0cf1e399c62c2fa02013a0179d108990bbc1f4da18964"
+    },
+    "scorecard.csv": {
+      "bytes": 815,
+      "sha256": "643127b26c0f1b7bf0a023c970636ab3b7914aded3c7754f11f66fcbd1578143"
+    }
+  },
+  "modelSha256": "cb2bcc4c3fdd82bf1a76c19f1265c2eea42eb0639f010239e5f35bd9417ed582"
+}

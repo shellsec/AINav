@@ -104,17 +104,37 @@
   const device = $("device"), query = $("query");
   filters.innerHTML = ["全部任务", ...categories].map((c,i)=>`<button type="button" data-task="${i-1}">${c}</button>`).join("");
   const link = (url,label) => `<a href="${url}" rel="noopener noreferrer" target="_blank">${label} ↗</a>`;
+  const guideLinks = security ? {
+    mail:["mail","E5 实测 · 20 条工单分拣"],
+    privacy:["pii","E5 实测 · 评估报告台账"],
+    secgpt:["pentest-report","延伸阅读 · 渗透测试研究"]
+  } : {
+    emb:["faq","E5 实测 · INT8 检索验收"],
+    asr:["asr","同类 CPU 案例 · Paraformer 字幕"],
+    chronos:["demand","同系列 CPU 案例 · Tiny 版回测"]
+  };
+  function example(model) {
+    const guide=guideLinks[model.id];
+    if (!guide) return "";
+    const [key,label]=guide;
+    return `<a class="e5-revisit" href="#${key==="pentest-report"?key:"cpu-"+key}">${label} ↑</a>`;
+  }
   function render() {
     for (const b of filters.children) b.setAttribute("aria-pressed",String(+b.dataset.task===group));
     rows = match(models, group, device.value, query.value);
     $("count").textContent = rows.length + " / " + models.length + " 款";
     $("save").disabled = !rows.length;
-    $("cards").innerHTML = rows.map(m=>`
+    const research=security && /渗透|pentest|pen[- ]?strategist/i.test(query.value);
+    const extra=research ? '<p class="empty">模型目录只列防护工具。<a href="#pentest-report">查看渗透测试专项模型、Agent 与评测导读 ↑</a></p>'
+      : !security && /paraformer|字幕|tiny|销量/i.test(query.value)
+        ? '<p class="empty"><a href="#cpu-runs">查看独立 CPU 案例 · Chronos-3 Tiny、Paraformer 与 Qwen3-Embedding ↑</a></p>' : "";
+    $("cards").innerHTML = extra + rows.map(m=>`
       <article class="model" id="model-${m.id}">
         <div class="task"><span>${m.task}</span><b>${tier(m)}</b></div>
         <h3>${m.title}</h3><p class="spec">${m.spec}</p>
         <p>${m.use}</p>
         <details><summary>怎么验收 · 数据与限制</summary><p>${m.test}</p><p>${m.limit}</p></details>
+        ${example(m)}
         <div class="sources">${link(source(m),"模型卡")}${m.evidence?link(m.evidence,m.proof):""}<small>${m.license}</small></div>
       </article>`).join("") || '<p class="empty">当前组合没有推荐项。换个任务、提高试配档位或清除搜索词。</p>';
   }

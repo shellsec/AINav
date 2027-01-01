@@ -1,0 +1,29 @@
+{
+  "started": "2027-01-01T08:45:32.855+08:00",
+  "finished": "2027-01-01T08:45:37.117+08:00",
+  "seconds": 4.263003,
+  "stages": {
+    "imports": 0.353487,
+    "load": 0.410578,
+    "prepare": 0.003761,
+    "infer": 3.18409,
+    "score_export": 0.311026
+  },
+  "model": "Project-Bastion/phishing-email-classifier",
+  "hashes": {
+    "model_quantized.onnx": "78fa21917aa40db07222c9a090f36a949443db65eac70d24d31df9d112f492db"
+  },
+  "threads": 8,
+  "provider": "CPUExecutionProvider",
+  "numpy": "1.26.4",
+  "tokenizers": "0.23.3",
+  "onnxruntime": "1.23.2",
+  "total": 20,
+  "tp": 5,
+  "tn": 12,
+  "fp": 0,
+  "fn": 3,
+  "added": 3,
+  "combinedMiss": 0,
+  "combinedFalse": 1
+}

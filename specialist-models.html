@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>专用模型选型 · 本地模型实战 — AINav</title>
-  <meta name="description" content="14 款可本地部署的模型，帮你读报价单、找商品、做字幕、修三维草稿和预测销量。按交付物选工具，用自己的样本验收。">
+  <meta name="description" content="双路 E5 纯 CPU 实跑销量预测、商品字幕和客服知识库检索。听配音、查错例、算报价，另收录 14 款本地专用模型。">
   <link rel="canonical" href="https://aiv123.com/specialist-models.html">
   <meta property="og:title" content="专用模型选型 · AINav">
-  <meta property="og:description" content="14 款可本地部署的模型，帮你读报价单、找商品、做字幕、修三维草稿和预测销量。按交付物选工具，用自己的样本验收。">
+  <meta property="og:description" content="双路 E5 纯 CPU 实跑销量预测、商品字幕和客服知识库检索。听配音、查错例、算报价，另收录 14 款本地专用模型。">
   <meta property="og:image" content="https://aiv123.com/art/specialists.jpg">
   <meta property="og:url" content="https://aiv123.com/specialist-models.html">
   <link rel="stylesheet" href="model-field.css?v=270101">
+  <link rel="stylesheet" href="e5-cases.css?v=270101a">
+  <script defer src="e5-results.js?v=270101a"></script>
+  <script defer src="e5-cases.js?v=270101a"></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("ainav-theme") || "system"; } catch {}</script>
   <script defer src="specialist-catalog.js?v=270101"></script>
-  <script defer src="model-field.js?v=270101"></script>
+  <script defer src="model-field.js?v=270101b"></script>
 </head>
 <body data-guide="specialist">
   <header><div class="wrap top">
@@ -33,14 +36,24 @@
       <div>
         <p class="kicker">文档、音频与数据分析　/　本地模型实战</p>
         <h1>专用模型选型</h1>
-        <p class="intro">14 款可本地部署的模型，帮你读报价单、找商品、做字幕、修三维草稿和预测销量。按交付物选工具，用自己的样本验收。</p>
-        <div class="actions"><a href="#catalog" class="primary">按设备挑模型 ↓</a><a href="#workflow">查看上新流程 →</a></div>
+        <p class="intro">双路 E5 纯 CPU 实跑销量预测、商品字幕和客服知识库检索。听配音、查错例、算报价，另收录 14 款本地专用模型。</p>
+        <div class="actions"><a href="#cpu-runs" class="primary">3 个 CPU 接单实测 ↓</a><a href="#catalog">按设备挑模型</a><a href="#workflow">查看上新流程 →</a></div>
       </div>
       <figure><img src="art/specialists.jpg" width="1536" height="1024" fetchpriority="high" alt="桌面扫描仪和录音机代表文档与语音处理"><figcaption>AI 示意图</figcaption></figure>
     </section>
+    <section id="cpu-runs" class="lab" aria-labelledby="cpu-title">
+      <span class="e5-anchor" id="cpu-demand"></span><span class="e5-anchor" id="cpu-asr"></span><span class="e5-anchor" id="cpu-faq"></span>
+      <div class="lab-top">
+        <div><p class="kicker">双路 E5 实测　/　2027-01-01</p><h2 id="cpu-title">从样品到报价，哪种小单值得接？</h2></div>
+        <a class="e5-other" href="security-models.html#cpu-runs">再看邮件分拣与报告脱敏 →</a>
+      </div>
+      <p class="fine">2 × Xeon E5-2699 v3 · 128 GiB · CPU 推理 8 线程 · 无显卡加速。本站用模拟数据和两段 Kokoro 合成配音实跑，未接客户单，实收 ¥0。</p>
+      <div id="e5-tabs" role="group" aria-label="选择实跑案例"></div>
+      <div id="e5-detail"><p><a href="studio-examples/e5/demand.zip">销量回测样件</a>　<a href="studio-examples/e5/asr.zip">字幕校对样件</a>　<a href="studio-examples/e5/faq.zip">知识库验收样件</a></p></div>
+    </section>
     <section id="lab" class="lab" aria-labelledby="lab-title">
       <div class="lab-top">
-        <div><p class="kicker">预测验收实验　/　虚构样本</p><h2 id="lab-title">下周备货，预测比照抄上周准吗？</h2></div>
+        <div><p class="kicker">预测算法演示　/　手填示例，未调用模型</p><h2 id="lab-title">下周备货，预测比照抄上周准吗？</h2></div>
         <div class="switch" role="group" aria-label="切换演示周">
           <button type="button" aria-pressed="true" data-set="0">平常周</button>
           <button type="button" aria-pressed="false" data-set="1">促销周</button>
@@ -91,6 +104,6 @@
       <div class="actions"><a href="security-models.html">查看客户数据防护流程 →</a><a href="local-ai.html?tool=locally-uncensored">试拆 399 元订单 →</a><a href="studio-line.html">生产与验收 →</a></div>
     </section>
   </main>
-  <footer><div class="wrap">AINav · 示例和筛选在浏览器本地运行，不读取你的业务数据。模型实测均注明来源，本站未做硬件复测。<a href="contact.html">纠错反馈</a></div></footer>
+  <footer><div class="wrap">AINav · 试算和筛选在浏览器本地运行，不读取你的业务数据。仅「双路 E5 实测」为本站跑分，目录中的设备建议需自行验证。<a href="contact.html">纠错反馈</a></div></footer>
 </body>
 </html>

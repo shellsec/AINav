@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>网络安全与 AI 防护 · 本地模型实战 — AINav</title>
-  <meta name="description" content="12 款本地防护模型，覆盖异常域名、邮件初筛、告警分流、隐私脱敏和内容审核。通过两组公开评测，看懂误报和漏报如何影响值班工作。">
+  <meta name="description" content="在双路 E5 上跑一次英文邮件分拣和授权报告脱敏，查看样件、耗时与接单成本。另收录 12 款防护模型和渗透测试研究导读。">
   <link rel="canonical" href="https://aiv123.com/security-models.html">
   <meta property="og:title" content="网络安全与 AI 防护 · AINav">
-  <meta property="og:description" content="12 款本地防护模型，覆盖异常域名、邮件初筛、告警分流、隐私脱敏和内容审核。通过两组公开评测，看懂误报和漏报如何影响值班工作。">
+  <meta property="og:description" content="在双路 E5 上跑一次英文邮件分拣和授权报告脱敏，查看样件、耗时与接单成本。另收录 12 款防护模型和渗透测试研究导读。">
   <meta property="og:image" content="https://aiv123.com/art/defense.jpg">
   <meta property="og:url" content="https://aiv123.com/security-models.html">
   <link rel="stylesheet" href="model-field.css?v=270101">
+  <link rel="stylesheet" href="e5-cases.css?v=270101a">
+  <script defer src="e5-results.js?v=270101a"></script>
+  <script defer src="e5-cases.js?v=270101a"></script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("ainav-theme") || "system"; } catch {}</script>
   <script defer src="security-catalog.js?v=270101"></script>
-  <script defer src="model-field.js?v=270101"></script>
+  <script defer src="model-field.js?v=270101b"></script>
 </head>
 <body data-guide="security">
   <header><div class="wrap top">
@@ -33,14 +36,35 @@
       <div>
         <p class="kicker">安全运营与内容审核　/　本地模型实战</p>
         <h1>网络安全与 AI 防护</h1>
-        <p class="intro">12 款本地防护模型，覆盖异常域名、邮件初筛、告警分流、隐私脱敏和内容审核。通过两组公开评测，看懂误报和漏报如何影响值班工作。</p>
-        <div class="actions"><a href="#catalog" class="primary">按设备挑模型 ↓</a><a href="#workflow">查看审单流程 →</a></div>
+        <p class="intro">在双路 E5 上跑一次英文邮件分拣和授权报告脱敏，查看样件、耗时与接单成本。另收录 12 款防护模型和渗透测试研究导读。</p>
+        <div class="actions"><a href="#cpu-runs" class="primary">2 个 CPU 接单实测 ↓</a><a href="#pentest-report">渗透测试研究</a><a href="#catalog">按设备挑模型</a><a href="#workflow">查看审单流程 →</a></div>
       </div>
       <figure><img src="art/defense.jpg" width="1536" height="1024" fetchpriority="high" alt="网线连接桌面网络设备，玻璃盾牌代表防护"><figcaption>AI 示意图</figcaption></figure>
     </section>
+    <section id="cpu-runs" class="lab" aria-labelledby="cpu-title">
+      <span class="e5-anchor" id="cpu-mail"></span><span class="e5-anchor" id="cpu-pii"></span>
+      <div class="lab-top">
+        <div><p class="kicker">双路 E5 实测　/　2027-01-01</p><h2 id="cpu-title">一份安全整理单，能交出什么？</h2></div>
+        <a class="e5-other" href="specialist-models.html#cpu-runs">再看预测、字幕与检索 →</a>
+      </div>
+      <p class="fine">2 × Xeon E5-2699 v3 · 128 GiB · CPU 推理 8 线程 · 无显卡加速。本站用虚构材料实跑，未接客户单，实收 ¥0。</p>
+      <div id="e5-tabs" role="group" aria-label="选择实跑案例"></div>
+      <div id="e5-detail"><p><a href="studio-examples/e5/mail.zip">邮件分拣样件</a>　<a href="studio-examples/e5/pii.zip">报告脱敏样件</a></p></div>
+    </section>
+    <section id="pentest-report" class="lab e5-research" aria-labelledby="pentest-title">
+      <p class="kicker">授权安全评估　/　研究导读</p>
+      <h2 id="pentest-title">搜到「渗透测试模型」，先看它做哪件事</h2>
+      <div class="flow">
+        <article><span>01　专项模型</span><h3><a href="https://arxiv.org/abs/2605.04499">Pen-Strategist ↗</a></h3><p>论文介绍了面向渗透测试策略分析的微调模型。论文里的任务成绩只适用于相应实验，不能用来承诺项目覆盖率。目录中的 SecGPT-7B 则是安全领域语言模型。</p></article>
+        <article><span>02　Agent 框架</span><h3><a href="https://www.usenix.org/conference/usenixsecurity24/presentation/deng">PentestGPT ↗</a></h3><p>研究系统用多个模块分工，协调语言模型和上下文。框架名不能告诉你底层用了哪些权重、需要多少内存，也不能替代测试人员签字。</p></article>
+        <article><span>03　评测基准</span><h3><a href="https://arxiv.org/abs/2512.14233">PentestEval ↗</a></h3><p>基准把评估拆成六个阶段。看结果时分别问清单项得分、完整任务表现和人工参与程度。它是一套考题，没有可直接推理的模型权重。</p></article>
+      </div>
+      <p class="fine">这台 E5 实跑的是评估后的报告脱敏和资料归档。以上三项仅作研究导读。接单先确认书面授权、允许处理的材料、接收人和销毁日期，用编号追踪待补件，技术复测和结论由获授权的评估方负责。本次没有连接或测试任何客户系统。</p>
+      <div class="actions"><a href="#cpu-pii">查看模拟整改台账与报价 ↑</a><a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115 评估指南 ↗</a></div>
+    </section>
     <section id="lab" class="lab" aria-labelledby="lab-title">
       <div class="lab-top">
-        <div><p class="kicker">告警分流实验　/　作者实测</p><h2 id="lab-title">模型标出的告警，有多少值得跟进？</h2></div>
+        <div><p class="kicker">告警分流实验　/　RAGraph 作者数据</p><h2 id="lab-title">模型标出的告警，有多少值得跟进？</h2></div>
         <div class="switch" role="group" aria-label="切换评测集">
           <button type="button" aria-pressed="true" data-set="0">实验室 w6</button>
           <button type="button" aria-pressed="false" data-set="1">DEDALE 第 3–4 周</button>
@@ -77,7 +101,7 @@
       <div id="filters" role="group" aria-label="选择任务"></div>
       <div class="controls">
         <label>设备<select id="device"><option value="">全部设备</option><option value="0">仅 CPU</option><option value="8">8 GB 显存</option><option value="12">12 GB 显存</option><option value="16">16 GB 显存</option><option value="24">24 GB 及以上</option></select></label>
-        <input id="query" type="search" placeholder="搜模型或任务，如脱敏、告警" aria-label="搜索模型或任务">
+        <input id="query" type="search" placeholder="搜模型或任务，如脱敏、渗透测试" aria-label="搜索模型或任务">
         <output id="count" aria-live="polite"></output>
         <button type="button" id="clear">重置</button>
       </div>
@@ -96,6 +120,6 @@
       <div class="actions"><a href="specialist-models.html">查 OCR、检索与翻译模型 →</a><a href="local-ai.html?tool=locally-uncensored">试拆 399 元订单 →</a><a href="studio-line.html">生产与验收 →</a></div>
     </section>
   </main>
-  <footer><div class="wrap">AINav · 示例和筛选在浏览器本地运行，不读取你的业务数据。模型实测均注明来源，本站未做硬件复测。<a href="contact.html">纠错反馈</a></div></footer>
+  <footer><div class="wrap">AINav · 试算和筛选在浏览器本地运行，不读取你的业务数据。仅「双路 E5 实测」为本站跑分，目录中的设备建议需自行验证。<a href="contact.html">纠错反馈</a></div></footer>
 </body>
 </html>

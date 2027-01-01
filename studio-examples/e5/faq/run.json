@@ -1,0 +1,43 @@
+{
+  "started": "2027-01-01T08:46:54.597+08:00",
+  "finished": "2027-01-01T08:47:00.185+08:00",
+  "seconds": 5.587565,
+  "stages": {
+    "imports": 0.313085,
+    "load": 2.272012,
+    "prepare": 0.007979,
+    "infer": 2.979231,
+    "score_export": 0.015139
+  },
+  "model": "onnx-community/Qwen3-Embedding-0.6B-ONNX",
+  "file": "onnx/model_int8.onnx",
+  "onnxruntime": "1.23.2",
+  "provider": "CPUExecutionProvider",
+  "threads": 8,
+  "batchSize": 4,
+  "numpy": "1.26.4",
+  "tokenizers": "0.23.3",
+  "documents": 30,
+  "total": 20,
+  "top1": 17,
+  "top3": 20,
+  "misses": [
+    "1",
+    "9",
+    "10"
+  ],
+  "dimensions": 1024,
+  "pooling": "last_token",
+  "metric": "cosine",
+  "instruction": "Given a customer support question, retrieve the relevant manual passage that answers it.",
+  "filter": "supplied_model",
+  "sha256": "6d0ea863f78b4a84afa3c7fcba1ec341572b5e28121aef77b7092b1dfdf679c7",
+  "tokenizerSha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+  "configSha256": "66a10929782f3c9a3cd5dec90e2a95c60e05736134a63cd54479eeae80bed175",
+  "files": {
+    "queries.csv": "684865249da37bfb87732804bc7e90aa88340666fdb986d71ec180cdbcd7ca3e",
+    "candidates.csv": "06071bdbbfb0d5052418497d60f8613a6de16208bc98e9a3b0a0951580f1f189",
+    "results.csv": "3edda07bc2b00303c292eec3ef5727ac1f83d13d702ebc1b78df33856e5da6bd",
+    "README.md": "784370e0dc5d8019c338d80a2a120e0e4c1f65daec22a1aa787ce2e491e3cd8e"
+  }
+}

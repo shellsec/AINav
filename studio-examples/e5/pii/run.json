@@ -1,0 +1,27 @@
+{
+  "started": "2027-01-01T08:59:37.833+08:00",
+  "finished": "2027-01-01T08:59:43.223+08:00",
+  "seconds": 5.391237,
+  "stages": {
+    "imports": 0.275826,
+    "load": 1.35547,
+    "prepare": 0.001458,
+    "infer": 1.046187,
+    "score_export": 2.71224
+  },
+  "model": "openai/privacy-filter",
+  "hashes": {
+    "model_q4.onnx": "8f7dee8b46d096f052b359375dfba5d983cc4d18c44a783bf548615c472f8dea",
+    "model_q4.onnx_data": "f30998e28c71c5374cc7e8b7de8f0f83e981592c0c2d652d2ad4928454dbb496"
+  },
+  "threads": 8,
+  "provider": "CPUExecutionProvider",
+  "numpy": "1.26.4",
+  "tokenizers": "0.23.3",
+  "onnxruntime": "1.23.2",
+  "total": 17,
+  "covered": 16,
+  "extraChars": 6,
+  "records": 10,
+  "pending": 4
+}
